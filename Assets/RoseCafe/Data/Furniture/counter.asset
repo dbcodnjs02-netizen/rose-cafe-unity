@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c6231079c2df54caae393ed0050811, type: 3}
+  m_Name: counter
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.FurnitureDefinition
+  id: counter
+  displayName: "\uCE74\uC6B4\uD130"
+  category: 2
+  size: {x: 3, y: 1}
+  prefab: {fileID: 8510940996256688306, guid: 4e7f2648ce4330746824ef0beac3012b, type: 3}
+  icon: {fileID: 21300000, guid: 6c5f03c7e558df1419df72b6eb57773a, type: 3}
+  needsAccess: 1
+  startingStock: 2
+  price: 300

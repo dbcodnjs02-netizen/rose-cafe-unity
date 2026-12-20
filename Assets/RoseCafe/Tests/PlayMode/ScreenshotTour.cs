@@ -1,0 +1,121 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace RoseCafe.Tests
+{
+    /// <summary>
+    /// 실제 Main 씬을 여러 화면 비율로 찍는다. HUD도 같이 찍히도록 잠깐 카메라 기준 캔버스로 바꾼다.
+    /// 실행: -testFilter RoseCafe.Tests.ScreenshotTour  (결과는 프로젝트의 Logs/Screenshots)
+    /// </summary>
+    [Category("Screenshots"), Explicit("스크린샷용")]
+    public class ScreenshotTour
+    {
+        static readonly string Folder = Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/Screenshots"));
+        string save;
+        GameRoot game;
+
+        [SetUp] public void SetUp()
+        {
+            Directory.CreateDirectory(Folder);
+            save = Path.Combine(Path.GetTempPath(), "rosecafe_shots.json");
+            if (File.Exists(save)) File.Delete(save);
+            SaveService.PathOverride = save;
+        }
+        [TearDown] public void TearDown() { SaveService.PathOverride = null; if (File.Exists(save)) File.Delete(save); }
+
+        IEnumerator Open()
+        {
+            yield return SceneManager.LoadSceneAsync("Main");
+            yield return null; yield return null;
+            game = Object.FindAnyObjectByType<GameRoot>();
+        }
+
+        IEnumerator Shot(string name, int w, int h)
+        {
+            var cam = game.CameraRig.Camera;
+            var canvas = game.Hud.GetComponent<Canvas>();
+            var rt = new RenderTexture(w, h, 24) { antiAliasing = 4 };
+            cam.targetTexture = rt;
+            canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = cam; canvas.planeDistance = 1f;
+            var safe = canvas.transform.GetChild(0) as RectTransform; // SafeArea는 실제 화면 기준이라 촬영 중에는 전체로 둔다
+            safe.GetComponent<SafeArea>().enabled = false; safe.anchorMin = Vector2.zero; safe.anchorMax = Vector2.one; safe.offsetMin = safe.offsetMax = Vector2.zero;
+            yield return null; yield return null;
+            game.CameraRig.SendMessage("LateUpdate");
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0); tex.Apply();
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(Folder, name + ".png"), tex.EncodeToPNG());
+            Object.Destroy(tex);
+            cam.targetTexture = null; rt.Release(); Object.Destroy(rt);
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            safe.GetComponent<SafeArea>().enabled = true;
+            yield return null;
+        }
+
+        FurnitureDefinition Def(string id) => game.Catalog.FindFurniture(id);
+
+        [UnityTest] public IEnumerator 화면_모음()
+        {
+            yield return Open();
+            Assert.AreEqual(0, game.Room.Placed.Count);
+            yield return Shot("01_start_16x9", 1920, 1080);
+
+            // 꾸미기: 놓을 수 있는 자리(초록)
+            game.Hud.DecorateButton.onClick.Invoke();
+            game.Hud.Cards.First(c => c.Definition.id == "counter").Button.onClick.Invoke();
+            game.Decorate.MoveHeldTo(new Vector2Int(1, 7)); yield return null;
+            yield return Shot("02_decorate_valid", 1920, 1080);
+            game.Hud.ConfirmButton.onClick.Invoke();
+            game.Room.Place(Def("coffee_machine"), new GridPose(new Vector2Int(4, 7), 0));
+            game.Room.Place(Def("coffee_machine"), new GridPose(new Vector2Int(0, 7), 1));
+
+            // 겹치는 자리(빨강)
+            game.Hud.Cards.First(c => c.Definition.id == "table").Button.onClick.Invoke();
+            game.Decorate.MoveHeldTo(new Vector2Int(2, 7)); yield return null;
+            Assert.AreEqual(PlacementResult.Occupied, game.Decorate.HeldResult);
+            yield return Shot("03_decorate_invalid", 1920, 1080);
+            game.Decorate.MoveHeldTo(new Vector2Int(9, 4)); yield return null;
+            Assert.AreEqual(PlacementResult.BlocksEntrance, game.Decorate.HeldResult);
+            yield return Shot("04_decorate_entrance", 1920, 1080);
+            game.Hud.CancelButton.onClick.Invoke();
+
+            foreach (var (x, y) in new[] { (2, 3), (5, 3), (2, 0), (5, 0) })
+            {
+                game.Room.Place(Def("table"), new GridPose(new Vector2Int(x, y + 1), 0));
+                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x - 1, y + 1), 1));
+                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x + 1, y + 1), 3));
+            }
+            game.Hud.DoneButton.onClick.Invoke(); yield return null;
+            int count = game.Room.Placed.Count;
+            yield return Shot("05_furnished", 1920, 1080);
+
+            // 다시 켜도 그대로
+            yield return Open();
+            Assert.AreEqual(count, game.Room.Placed.Count);
+            yield return Shot("06_after_restart", 1920, 1080);
+
+            // 휴대폰과 태블릿 비율
+            yield return Shot("07_phone_20x9", 2400, 1080);
+            game.Hud.DecorateButton.onClick.Invoke(); yield return null;
+            yield return Shot("08_phone_20x9_decorate", 2400, 1080);
+            yield return Shot("09_tablet_4x3_decorate", 2048, 1536);
+            game.Hud.DoneButton.onClick.Invoke();
+
+            // 가장 멀리 / 가장 가까이
+            game.CameraRig.ZoomAt(.01f, new Vector2(Screen.width, Screen.height) * .5f);
+            game.CameraRig.MoveFocus(new Vector3(1.5f, 0, 0f));
+            yield return Shot("10_zoom_out", 1920, 1080);
+            game.CameraRig.ZoomAt(100f, new Vector2(Screen.width, Screen.height) * .5f);
+            game.CameraRig.MoveFocus(new Vector3(3.45f, 0, -3.1f));
+            yield return Shot("11_zoom_in", 1920, 1080);
+        }
+    }
+}

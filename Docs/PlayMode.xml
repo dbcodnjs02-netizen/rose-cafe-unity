@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Skipped:Ignored" total="11" passed="8" failed="0" inconclusive="0" skipped="3" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:50Z" duration="8.4120097">
+  <test-suite type="TestSuite" id="1022" name="Rose Cafe" fullname="Rose Cafe" runstate="Runnable" testcasecount="11" result="Skipped" label="Ignored" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:50Z" duration="8.412010" total="11" passed="8" failed="0" inconclusive="0" skipped="3" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1010" name="RoseCafe.PlayTests.dll" fullname="C:/Users/dbcod/RoseCafe/Library/ScriptAssemblies/RoseCafe.PlayTests.dll" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:49Z" duration="8.223284" total="7" passed="6" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="3012" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1011" name="RoseCafe" fullname="RoseCafe" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:49Z" duration="8.221199" total="7" passed="6" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1012" name="Tests" fullname="RoseCafe.Tests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:49Z" duration="8.219764" total="7" passed="6" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CafePlayTests" fullname="RoseCafe.Tests.CafePlayTests" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:49Z" duration="8.212312" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="마우스로_화면을_옮기고_확대하며_범위를_벗어나지_않는다" fullname="RoseCafe.Tests.CafePlayTests.마우스로_화면을_옮기고_확대하며_범위를_벗어나지_않는다" methodname="마우스로_화면을_옮기고_확대하며_범위를_벗어나지_않는다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="203050339" result="Passed" start-time="2026-12-20 20:41:41Z" end-time="2026-12-20 20:41:47Z" duration="5.589430" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="버튼과_끌기로_놓고_돌리고_옮기고_보관하면_재실행_뒤에도_남는다" fullname="RoseCafe.Tests.CafePlayTests.버튼과_끌기로_놓고_돌리고_옮기고_보관하면_재실행_뒤에도_남는다" methodname="버튼과_끌기로_놓고_돌리고_옮기고_보관하면_재실행_뒤에도_남는다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="567931364" result="Passed" start-time="2026-12-20 20:41:47Z" end-time="2026-12-20 20:41:48Z" duration="1.482034" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="상점_건물을_바꾸고_매장을_넓혀도_가구가_남는다" fullname="RoseCafe.Tests.CafePlayTests.상점_건물을_바꾸고_매장을_넓혀도_가구가_남는다" methodname="상점_건물을_바꾸고_매장을_넓혀도_가구가_남는다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="841247065" result="Passed" start-time="2026-12-20 20:41:48Z" end-time="2026-12-20 20:41:49Z" duration="0.184736" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="옮기다_취소하면_원래_자리에_남는다" fullname="RoseCafe.Tests.CafePlayTests.옮기다_취소하면_원래_자리에_남는다" methodname="옮기다_취소하면_원래_자리에_남는다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="1699749776" result="Passed" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:49Z" duration="0.166623" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="첫_실행은_빈_매장이고_그리드가_숨겨져_있다" fullname="RoseCafe.Tests.CafePlayTests.첫_실행은_빈_매장이고_그리드가_숨겨져_있다" methodname="첫_실행은_빈_매장이고_그리드가_숨겨져_있다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="670649256" result="Passed" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:49Z" duration="0.127661" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="터치로_끌고_두_손가락으로_확대한다" fullname="RoseCafe.Tests.CafePlayTests.터치로_끌고_두_손가락으로_확대한다" methodname="터치로_끌고_두_손가락으로_확대한다" classname="RoseCafe.Tests.CafePlayTests" runstate="Runnable" seed="1055828564" result="Passed" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:49Z" duration="0.617819" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1008" name="ScreenshotTour" fullname="RoseCafe.Tests.ScreenshotTour" classname="RoseCafe.Tests.ScreenshotTour" runstate="Explicit" testcasecount="1" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:49Z" duration="0.003820" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Screenshots" />
+              <property name="_SKIPREASON" value="스크린샷용" />
+            </properties>
+            <reason>
+              <message><![CDATA[스크린샷용]]></message>
+            </reason>
+            <test-case id="1009" name="화면_모음" fullname="RoseCafe.Tests.ScreenshotTour.화면_모음" methodname="화면_모음" classname="RoseCafe.Tests.ScreenshotTour" runstate="Runnable" seed="2131778666" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <reason>
+                <message><![CDATA[스크린샷용]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1018" name="Unity.InputSystem.IntegrationTests.dll" fullname="C:/Users/dbcod/RoseCafe/Library/ScriptAssemblies/Unity.InputSystem.IntegrationTests.dll" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:50Z" duration="0.159570" total="4" passed="2" failed="0" inconclusive="0" skipped="2" asserts="0">
+      <properties>
+        <property name="_PID" value="3012" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestFixture" id="1013" name="IntegrationTests" fullname="IntegrationTests" classname="IntegrationTests" runstate="Runnable" testcasecount="4" result="Skipped" label="Ignored" start-time="2026-12-20 20:41:49Z" end-time="2026-12-20 20:41:50Z" duration="0.152729" total="4" passed="2" failed="0" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-case id="1015" name="Integration_CanChangeInputBackendPlayerSettingInEditor" fullname="IntegrationTests.Integration_CanChangeInputBackendPlayerSettingInEditor" methodname="Integration_CanChangeInputBackendPlayerSettingInEditor" classname="IntegrationTests" runstate="Runnable" seed="1916697010" result="Passed" start-time="2026-12-20 20:41:50Z" end-time="2026-12-20 20:41:50Z" duration="0.011960" asserts="0">
+          <properties>
+            <property name="Category" value="Integration" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="Integration_CanSendAndReceiveEvents" fullname="IntegrationTests.Integration_CanSendAndReceiveEvents" methodname="Integration_CanSendAndReceiveEvents" classname="IntegrationTests" runstate="Runnable" seed="1682415941" result="Passed" start-time="2026-12-20 20:41:50Z" end-time="2026-12-20 20:41:50Z" duration="0.122098" asserts="0">
+          <properties>
+            <property name="Category" value="Integration" />
+            <property name="retryIteration" value="0" />
+            <property name="repeatIteration" value="0" />
+          </properties>
+        </test-case>
+        <test-case id="1017" name="WindowsInput_MouseMovements_AreDetected" fullname="IntegrationTests.WindowsInput_MouseMovements_AreDetected" methodname="WindowsInput_MouseMovements_AreDetected" classname="IntegrationTests" runstate="Ignored" seed="1759144700" result="Skipped" label="Ignored" start-time="2026-12-20 20:41:50Z" end-time="2026-12-20 20:41:50Z" duration="0.000393" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Category" value="Integration" />
+            <property name="_SKIPREASON" value="Unstable due to 1252825" />
+          </properties>
+          <reason>
+            <message><![CDATA[Unstable due to 1252825]]></message>
+          </reason>
+        </test-case>
+        <test-case id="1016" name="WindowsInput_RemoteDesktopMouseMovements_AreDetected" fullname="IntegrationTests.WindowsInput_RemoteDesktopMouseMovements_AreDetected" methodname="WindowsInput_RemoteDesktopMouseMovements_AreDetected" classname="IntegrationTests" runstate="Ignored" seed="729557865" result="Skipped" label="Ignored" start-time="2026-12-20 20:41:50Z" end-time="2026-12-20 20:41:50Z" duration="0.000003" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+            <property name="Category" value="Integration" />
+            <property name="_SKIPREASON" value="Unstable due to 1252825" />
+          </properties>
+          <reason>
+            <message><![CDATA[Unstable due to 1252825]]></message>
+          </reason>
+          <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/dbcod/AppData/LocalLow/RoseCafe/Rose Cafe\TestResults.xml
+]]></output>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

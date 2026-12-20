@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6d094b9bc885646ab2ff84217b21ef, type: 3}
+  m_Name: GameCatalog
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.GameCatalog
+  playerStart: {fileID: 11400000, guid: 53f1b4eea4fe3e64e9a9e8b0b6bca989, type: 2}
+  layouts:
+  - {fileID: 11400000, guid: e140cd3fb3ecb984aa5cb19fd67027ec, type: 2}
+  furniture:
+  - {fileID: 11400000, guid: 4dccfa5e0e66399449d08196e53e53ca, type: 2}
+  - {fileID: 11400000, guid: caf26713e25b4b54fbfeaf7e03fb1b59, type: 2}
+  - {fileID: 11400000, guid: 971a53bcecac1554d8e0f0e0e246e18d, type: 2}
+  - {fileID: 11400000, guid: 521b8f2eb92597f42add90a433a4314c, type: 2}
+  shops:
+  - {fileID: 11400000, guid: dbf2347d17f72004386397b55a3d567c, type: 2}
+  - {fileID: 11400000, guid: 44a6e999654ddc84ab02ebc27653dd6e, type: 2}
+  - {fileID: 11400000, guid: 63a51ddee5cf26949be6b1753b088734, type: 2}
+  - {fileID: 11400000, guid: bce2b8d49566ae0499b3e7726feb2166, type: 2}
+  blocks:
+  - {fileID: 11400000, guid: 7c47193c6e6fbf44e9d84e92adc41a59, type: 2}
+  characters: []

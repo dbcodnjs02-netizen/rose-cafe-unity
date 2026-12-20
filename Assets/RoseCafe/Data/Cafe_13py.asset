@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e12f7468b0f159449cf79d0c9bca09b, type: 3}
+  m_Name: Cafe_13py
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.CafeLayoutDefinition
+  id: cafe_13py
+  level: 1
+  areaPyeong: 13
+  cellSize: 0.68
+  origin: {x: 0.05218, y: 0, z: -6.17218}
+  zones:
+  - zone: 5
+    cells:
+      x: 0
+      y: -3
+      width: 13
+      height: 12
+  - zone: 2
+    cells:
+      x: -1
+      y: 0
+      width: 1
+      height: 10
+  - zone: 2
+    cells:
+      x: 0
+      y: 9
+      width: 11
+      height: 1
+  - zone: 4
+    cells:
+      x: 1
+      y: 10
+      width: 12
+      height: 2
+  - zone: 4
+    cells:
+      x: 12
+      y: 4
+      width: 2
+      height: 2
+  - zone: 1
+    cells:
+      x: 0
+      y: 0
+      width: 10
+      height: 9
+  - zone: 3
+    cells:
+      x: 9
+      y: 4
+      width: 1
+      height: 2
+  shellPrefab: {fileID: 4104168916876372162, guid: 1ffee6341eb4abd43a9c1a612b14d4e9, type: 3}

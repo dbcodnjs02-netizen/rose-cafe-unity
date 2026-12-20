@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.4890706">
+  <test-suite type="TestSuite" id="1000" name="Rose Cafe" fullname="Rose Cafe" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.489071" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1018" name="RoseCafe.EditTests.dll" fullname="C:/Users/dbcod/RoseCafe/Library/ScriptAssemblies/RoseCafe.EditTests.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.459770" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9780" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1019" name="RoseCafe" fullname="RoseCafe" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.456907" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1020" name="Tests" fullname="RoseCafe.Tests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.455567" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1002" name="CafeGridTests" fullname="RoseCafe.Tests.CafeGridTests" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.224739" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="겹치면_막고_자기_자신과는_겹치지_않는다" fullname="RoseCafe.Tests.CafeGridTests.겹치면_막고_자기_자신과는_겹치지_않는다" methodname="겹치면_막고_자기_자신과는_겹치지_않는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1702282231" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.111748" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="구역이_나뉘어_있다" fullname="RoseCafe.Tests.CafeGridTests.구역이_나뉘어_있다" methodname="구역이_나뉘어_있다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="266813061" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001545" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="길은_가구를_돌아간다" fullname="RoseCafe.Tests.CafeGridTests.길은_가구를_돌아간다" methodname="길은_가구를_돌아간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1123362604" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.021840" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="바닥은_10x9칸이고_한칸은_068m다" fullname="RoseCafe.Tests.CafeGridTests.바닥은_10x9칸이고_한칸은_068m다" methodname="바닥은_10x9칸이고_한칸은_068m다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1053631070" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.008093" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="벽_바깥_출입구에는_놓을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.벽_바깥_출입구에는_놓을_수_없다" methodname="벽_바깥_출입구에는_놓을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="588747337" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001151" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="이미_놓인_가구를_가두는_배치를_막는다" fullname="RoseCafe.Tests.CafeGridTests.이미_놓인_가구를_가두는_배치를_막는다" methodname="이미_놓인_가구를_가두는_배치를_막는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1857197743" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001558" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="출입구_앞을_모두_막을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.출입구_앞을_모두_막을_수_없다" methodname="출입구_앞을_모두_막을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="688757857" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.000971" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="칸과_좌표가_서로_맞는다" fullname="RoseCafe.Tests.CafeGridTests.칸과_좌표가_서로_맞는다" methodname="칸과_좌표가_서로_맞는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="704419688" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.005338" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="칸은_모델_바닥의_테두리_안쪽에_들어간다" fullname="RoseCafe.Tests.CafeGridTests.칸은_모델_바닥의_테두리_안쪽에_들어간다" methodname="칸은_모델_바닥의_테두리_안쪽에_들어간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="200367959" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.017423" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="회전하면_차지하는_칸이_바뀐다" fullname="RoseCafe.Tests.CafeGridTests.회전하면_차지하는_칸이_바뀐다" methodname="회전하면_차지하는_칸이_바뀐다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="59255990" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.001197" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1013" name="SaveAndDataTests" fullname="RoseCafe.Tests.SaveAndDataTests" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.225697" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="가구_모델은_차지하는_칸_안에_들어간다" fullname="RoseCafe.Tests.SaveAndDataTests.가구_모델은_차지하는_칸_안에_들어간다" methodname="가구_모델은_차지하는_칸_안에_들어간다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="977792935" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.138439" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="깨진_세이브는_보관하고_새로_시작한다" fullname="RoseCafe.Tests.SaveAndDataTests.깨진_세이브는_보관하고_새로_시작한다" methodname="깨진_세이브는_보관하고_새로_시작한다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="251325087" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.037830" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[세이브를 읽지 못해 새로 시작합니다. 원본은 C:\Users\dbcod\AppData\Local\Temp\rosecafe_edit_test.json.broken에 보관합니다. (JSON parse error: Missing a name for object member.)
+]]></output>
+            </test-case>
+            <test-case id="1016" name="목록의_데이터가_모두_채워져_있다" fullname="RoseCafe.Tests.SaveAndDataTests.목록의_데이터가_모두_채워져_있다" methodname="목록의_데이터가_모두_채워져_있다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="1285806028" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.011983" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="저장한_내용을_그대로_읽는다" fullname="RoseCafe.Tests.SaveAndDataTests.저장한_내용을_그대로_읽는다" methodname="저장한_내용을_그대로_읽는다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="1703365082" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.030723" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+Saving results to: C:/Users/dbcod/AppData/LocalLow/RoseCafe/Rose Cafe\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

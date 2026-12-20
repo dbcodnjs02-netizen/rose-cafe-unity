@@ -1,0 +1,213 @@
+using System.Collections;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+namespace RoseCafe.Tests
+{
+    /// <summary>Main 씬을 실제로 켜고 가상 마우스와 터치로 조작한다. 세이브는 임시 파일을 쓴다.</summary>
+    public class CafePlayTests : InputTestFixture
+    {
+        GameRoot game;
+        Mouse mouse;
+        string save;
+
+        public override void Setup()
+        {
+            base.Setup();
+            mouse = InputSystem.AddDevice<Mouse>();
+            save = Path.Combine(Path.GetTempPath(), "rosecafe_play_test.json");
+            if (File.Exists(save)) File.Delete(save);
+            SaveService.PathOverride = save;
+        }
+
+        public override void TearDown()
+        {
+            if (File.Exists(save)) File.Delete(save);
+            SaveService.PathOverride = null;
+            base.TearDown();
+        }
+
+        IEnumerator Open()
+        {
+            yield return SceneManager.LoadSceneAsync("Main", LoadSceneMode.Single);
+            yield return null; yield return null;
+            game = Object.FindAnyObjectByType<GameRoot>();
+        }
+
+        FurnitureDefinition Def(string id) => game.Catalog.FindFurniture(id);
+        Vector2 ScreenOf(Vector2Int cell) => game.CameraRig.Camera.WorldToScreenPoint(game.Room.transform.TransformPoint(game.Room.Grid.CellCenter(cell)));
+        IEnumerator DragMouse(Vector2 a, Vector2 b)
+        {
+            Set(mouse.position, a); yield return null;
+            Press(mouse.leftButton); yield return null;
+            for (int i = 1; i <= 8; i++) { Set(mouse.position, Vector2.Lerp(a, b, i / 8f)); yield return null; }
+            Release(mouse.leftButton); yield return null;
+        }
+        IEnumerator Tap(Vector2 p)
+        {
+            Set(mouse.position, p); yield return null;
+            Press(mouse.leftButton); yield return null;
+            Release(mouse.leftButton); yield return null; yield return null;
+        }
+        IEnumerator Click(Button b) { Assert.IsTrue(b.isActiveAndEnabled && b.interactable, b.name); yield return Tap(RectTransformUtility.WorldToScreenPoint(null, b.transform.TransformPoint(((RectTransform)b.transform).rect.center))); }
+
+        [UnityTest] public IEnumerator 첫_실행은_빈_매장이고_그리드가_숨겨져_있다()
+        {
+            yield return Open();
+            Assert.AreEqual(0, game.Room.Placed.Count);
+            Assert.IsFalse(Object.FindAnyObjectByType<GridView>().IsVisible);
+            Assert.IsTrue(game.CameraRig.Camera.orthographic);
+            var center = game.CameraRig.Camera.WorldToViewportPoint(new Vector3(3.45f, 0, -3.1f));
+            Assert.AreEqual(.5f, center.x, .02f); Assert.AreEqual(.5f, center.y, .02f);
+            Assert.IsNull(GameObject.Find("Belvedere")); Assert.IsNull(GameObject.Find("Pier"));
+            Assert.AreEqual(1, Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Count(t => t.name == "Yacht"));
+        }
+
+        [UnityTest] public IEnumerator 마우스로_화면을_옮기고_확대하며_범위를_벗어나지_않는다()
+        {
+            yield return Open();
+            var rig = game.CameraRig; var c = new Vector2(Screen.width, Screen.height) * .5f;
+            var before = rig.Focus; var rotation = rig.Camera.transform.rotation;
+            var grabbed = rig.ScreenToGround(c);
+            yield return DragMouse(c, c + new Vector2(Screen.width * .1f, 0));
+            Assert.Greater((rig.Focus - before).magnitude, .5f);
+            Assert.Less((rig.ScreenToGround(c + new Vector2(Screen.width * .1f, 0)) - grabbed).magnitude, .05f, "잡은 곳이 손가락을 따라와야 한다");
+            for (int i = 0; i < 12; i++) yield return DragMouse(c, c + new Vector2(Screen.width * .4f, 0));
+            var b = rig.Bounds;
+            Assert.IsTrue(rig.Focus.x >= b.xMin - .01f && rig.Focus.x <= b.xMax + .01f && rig.Focus.z >= b.yMin - .01f && rig.Focus.z <= b.yMax + .01f);
+            for (int i = 0; i < 30; i++) { Set(mouse.scroll, new Vector2(0, 1)); yield return null; Set(mouse.scroll, Vector2.zero); yield return null; }
+            Assert.AreEqual(rig.MinSize, rig.Size, .001f);
+            for (int i = 0; i < 40; i++) { Set(mouse.scroll, new Vector2(0, -1)); yield return null; Set(mouse.scroll, Vector2.zero); yield return null; }
+            Assert.AreEqual(rig.MaxSize, rig.Size, .001f);
+            yield return null;
+            var tower = GameObject.Find("TowerHill").GetComponentInChildren<Renderer>().bounds;
+            var top = rig.Camera.WorldToViewportPoint(new Vector3(tower.center.x, tower.max.y, tower.center.z));
+            Assert.IsTrue(top.y > 0 && top.y < 1 && top.x > 0 && top.x < 1, "가장 멀리 축소하면 타워 꼭대기까지 보여야 한다: " + top);
+            var cafe = rig.Camera.WorldToViewportPoint(new Vector3(3.45f, 0, -3.1f));
+            Assert.IsTrue(cafe.y > 0 && cafe.y < 1, "매장도 화면 안에 있어야 한다: " + cafe);
+            Assert.AreEqual(rotation, rig.Camera.transform.rotation);
+        }
+
+        [UnityTest] public IEnumerator 터치로_끌고_두_손가락으로_확대한다()
+        {
+            var touch = InputSystem.AddDevice<Touchscreen>();
+            yield return Open();
+            var rig = game.CameraRig; var c = new Vector2(Screen.width, Screen.height) * .5f; float u = Screen.height * .1f;
+            var before = rig.Focus;
+            BeginTouch(1, c, screen: touch); yield return null;
+            for (int i = 1; i <= 5; i++) { MoveTouch(1, c + new Vector2(u * i * .4f, 0), screen: touch); yield return null; }
+            EndTouch(1, c + new Vector2(u * 2, 0), screen: touch); yield return null; yield return null;
+            Assert.Greater((rig.Focus - before).magnitude, .5f, "한 손가락 이동");
+            float size = rig.Size;
+            BeginTouch(2, c - new Vector2(u, 0), screen: touch); BeginTouch(3, c + new Vector2(u, 0), screen: touch); yield return null;
+            for (int i = 1; i <= 5; i++)
+            {
+                MoveTouch(2, c - new Vector2(u * (1 + i * .1f), 0), screen: touch); MoveTouch(3, c + new Vector2(u * (1 + i * .1f), 0), screen: touch); yield return null;
+            }
+            Assert.AreEqual(size / 1.5f, rig.Size, .05f, "벌린 만큼 확대");
+            EndTouch(3, c, screen: touch); yield return null;
+            var focus = rig.Focus;
+            MoveTouch(2, c + new Vector2(u * 3, 0), screen: touch); yield return null;
+            Assert.Less((rig.Focus - focus).magnitude, .001f, "한 손가락만 남았을 때 튀지 않는다");
+            EndTouch(2, c, screen: touch); yield return null;
+        }
+
+        [UnityTest] public IEnumerator 버튼과_끌기로_놓고_돌리고_옮기고_보관하면_재실행_뒤에도_남는다()
+        {
+            yield return Open();
+            var hud = game.Hud; var edit = game.Decorate;
+            yield return Click(hud.DecorateButton);
+            Assert.IsTrue(edit.IsEditing);
+            Assert.IsTrue(Object.FindAnyObjectByType<GridView>().IsVisible);
+
+            // 카운터를 골라 끌어 옮기고, 돌리고, 놓는다
+            yield return Click(hud.Cards.First(x => x.Definition.id == "counter").Button);
+            Assert.AreEqual("counter", edit.HeldDefinition.id);
+            var focus = game.CameraRig.Focus;
+            var from = edit.HeldPose.cell + new Vector2Int(1, 0);
+            yield return DragMouse(ScreenOf(from), ScreenOf(new Vector2Int(3, 6)));
+            Assert.AreEqual(new Vector2Int(2, 6), edit.HeldPose.cell);
+            Assert.AreEqual(focus, game.CameraRig.Focus, "가구를 끄는 동안 화면은 멈춰 있다");
+            yield return Click(hud.RotateButton);
+            Assert.AreEqual(1, edit.HeldPose.rotation);
+            Assert.AreEqual(new Vector2Int(3, 5), edit.HeldPose.cell);
+            yield return Click(hud.ConfirmButton);
+            Assert.AreEqual(1, game.Room.Placed.Count);
+            Assert.IsFalse(edit.IsHolding);
+
+            // 겹치는 자리에는 놓을 수 없다
+            yield return Click(hud.Cards.First(x => x.Definition.id == "table").Button);
+            edit.MoveHeldTo(new Vector2Int(3, 6)); yield return null;
+            Assert.AreEqual(PlacementResult.Occupied, edit.HeldResult);
+            Assert.IsFalse(hud.ConfirmButton.interactable);
+            Assert.IsFalse(edit.Confirm());
+            edit.MoveHeldTo(new Vector2Int(6, 2)); yield return null;
+            yield return Click(hud.ConfirmButton);
+            Assert.AreEqual(2, game.Room.Placed.Count);
+
+            // 놓인 테이블을 바로 끌어 옮긴다
+            yield return DragMouse(ScreenOf(new Vector2Int(6, 2)), ScreenOf(new Vector2Int(8, 1)));
+            Assert.IsTrue(edit.IsMovingExisting);
+            Assert.AreEqual(new Vector2Int(8, 1), edit.HeldPose.cell);
+            yield return Click(hud.ConfirmButton);
+            Assert.AreEqual(new Vector2Int(8, 1), game.Room.Placed.First(p => p.Definition.id == "table").Pose.cell);
+
+            // 의자를 놓았다가 보관한다
+            yield return Click(hud.Cards.First(x => x.Definition.id == "chair").Button);
+            yield return Click(hud.ConfirmButton);
+            int stored = game.Room.StoredCount(Def("chair"));
+            edit.BeginMove(game.Room.Placed.First(p => p.Definition.id == "chair")); yield return null;
+            yield return Click(hud.StashButton);
+            Assert.AreEqual(stored + 1, game.Room.StoredCount(Def("chair")));
+            Assert.AreEqual(2, game.Room.Placed.Count);
+
+            yield return Click(hud.DoneButton);
+            Assert.IsFalse(edit.IsEditing);
+
+            // 씬을 다시 열어 세이브에서 복원되는지 본다
+            yield return Open();
+            Assert.AreEqual(2, game.Room.Placed.Count);
+            var counter = game.Room.Placed.First(p => p.Definition.id == "counter");
+            Assert.AreEqual(new Vector2Int(3, 5), counter.Pose.cell);
+            Assert.AreEqual(1, counter.Pose.rotation);
+            Assert.AreEqual(new Vector2Int(8, 1), game.Room.Placed.First(p => p.Definition.id == "table").Pose.cell);
+        }
+
+        [UnityTest] public IEnumerator 옮기다_취소하면_원래_자리에_남는다()
+        {
+            yield return Open();
+            var item = game.Room.Place(Def("table"), new GridPose(new Vector2Int(2, 2), 0));
+            game.Decorate.SetEditing(true);
+            game.Decorate.BeginMove(item);
+            game.Decorate.MoveHeldTo(new Vector2Int(5, 5)); yield return null;
+            game.Decorate.SetEditing(false); yield return null;
+            Assert.IsTrue(item.gameObject.activeInHierarchy);
+            Assert.AreEqual(new Vector2Int(2, 2), item.Pose.cell);
+            Assert.AreEqual(1, game.Room.Placed.Count);
+        }
+
+        [UnityTest] public IEnumerator 상점_건물을_바꾸고_매장을_넓혀도_가구가_남는다()
+        {
+            yield return Open();
+            var lot = game.World.HomeBlock.Lots[0]; var other = game.Catalog.FindShop("florist");
+            var old = lot.Building;
+            lot.SetShop(other); yield return null;
+            Assert.IsTrue(old == null); Assert.AreEqual(other, lot.Definition); Assert.NotNull(lot.Building);
+
+            game.Room.Place(Def("chair"), new GridPose(new Vector2Int(1, 1), 2));
+            var bigger = Object.Instantiate(game.Room.Layout);
+            bigger.id = "cafe_test_big"; bigger.shellPrefab = null;
+            bigger.zones.Add(new ZoneRect(GridZone.Floor, 0, -2, 10, 2));
+            game.Room.ApplyLayout(bigger); yield return null;
+            Assert.AreEqual(11, game.Room.Grid.FloorBounds.height);
+            Assert.AreEqual(new Vector2Int(1, 1), game.Room.Placed.Single().Pose.cell);
+            Assert.AreEqual(PlacementResult.Ok, game.Room.Evaluate(Def("chair"), new GridPose(new Vector2Int(0, -2), 0)));
+        }
+    }
+}

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b7f029ec867a254ba4faee119a363d7, type: 3}
+  m_Name: CoffeeShop
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.ShopDefinition
+  id: coffeeshop
+  displayName: "\uCEE4\uD53C\uC20D"
+  prefab: {fileID: 2592766694938956880, guid: f7b7574cd47c3f349af20a083717e547, type: 3}

@@ -1,0 +1,1015 @@
+{
+ "source": "Rose_Bistro.blend",
+ "sha256": "0ac64e596279a82b2969b40e838ff4b049bcf490c3abc50b410ba11622e80157",
+ "camera": {
+  "pos": [
+   29.83896827697754,
+   22.66029167175293,
+   -22.28362274169922
+  ],
+  "elevation": 35.047736938324505,
+  "azimuth": -45.00000125223908,
+  "ortho_width": 41.63161849975586,
+  "aspect": 1.5602836879432624
+ },
+ "shops": [
+  {
+   "id": "Bistro",
+   "pos": [
+    -4.561,
+    -0.492,
+    -4.833
+   ],
+   "yaw": -90.0
+  },
+  {
+   "id": "Florist",
+   "pos": [
+    -4.561,
+    -0.492,
+    0.452
+   ],
+   "yaw": -90.0
+  },
+  {
+   "id": "Gelateria",
+   "pos": [
+    0.568,
+    -0.492,
+    5.26
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "CoffeeShop",
+   "pos": [
+    5.802,
+    -0.492,
+    5.26
+   ],
+   "yaw": -0.0
+  }
+ ],
+ "props": [
+  {
+   "id": "Tree_A",
+   "pos": [
+    -6.265,
+    -1.1,
+    -8.62
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Tree_B",
+   "pos": [
+    9.343,
+    -1.1,
+    5.951
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Tree_Plaza",
+   "pos": [
+    -4.239,
+    -0.49,
+    4.793
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Planter",
+   "pos": [
+    -2.401,
+    -1.1,
+    -5.99
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Planter",
+   "pos": [
+    -2.551,
+    -1.1,
+    1.866
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Planter",
+   "pos": [
+    7.746,
+    -1.1,
+    3.343
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Planter",
+   "pos": [
+    -1.657,
+    -1.1,
+    3.154
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Bench",
+   "pos": [
+    -4.061,
+    -1.1,
+    -8.237
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "Bench",
+   "pos": [
+    8.976,
+    -1.1,
+    3.83
+   ],
+   "yaw": 90.0
+  },
+  {
+   "id": "StreetLamp",
+   "pos": [
+    -2.696,
+    -1.1,
+    -8.716
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "StreetLamp",
+   "pos": [
+    9.35,
+    -1.1,
+    2.25
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "StreetLamp",
+   "pos": [
+    -2.692,
+    -1.1,
+    3.047
+   ],
+   "yaw": -0.0
+  },
+  {
+   "id": "Yacht",
+   "pos": [
+    13.1043,
+    -1.84,
+    0.57965
+   ],
+   "yaw": -90.0
+  }
+ ],
+ "pieces": [
+  {
+   "id": "Env_Plaza",
+   "folder": "Environment",
+   "objects": [
+    "Town square • plinth",
+    "Town square • pavers",
+    "Masonry • lower face",
+    "Quay • granite 0",
+    "Bollards • 0",
+    "Quay • granite 1",
+    "Bollards • 1",
+    "Quay • granite 2",
+    "Raised walk • west"
+   ]
+  },
+  {
+   "id": "Env_EastQuay",
+   "folder": "Environment",
+   "objects": [
+    "East quay • stonework",
+    "East quay • bronze posts",
+    "East quay • harbor lights"
+   ]
+  },
+  {
+   "id": "Env_Water",
+   "folder": "Environment",
+   "objects": [
+    "Lagoon • ceramic water"
+   ]
+  },
+  {
+   "id": "Env_WaterGlints",
+   "folder": "Environment",
+   "objects": [
+    "Lagoon • light on water"
+   ]
+  },
+  {
+   "id": "Cafe_Shell",
+   "folder": "Cafe",
+   "objects": [
+    "Lantern railing",
+    "Lantern railing.001",
+    "Cutaway foundation",
+    "Bonded brickwork 00",
+    "Bonded brickwork 01",
+    "Bonded brickwork 02",
+    "Bonded brickwork 03",
+    "Bonded brickwork 04",
+    "Hand set polygonal terrace"
+   ]
+  },
+  {
+   "id": "Cafe_Floor",
+   "folder": "Cafe",
+   "objects": [
+    "Honey limestone • dining floor"
+   ]
+  },
+  {
+   "id": "Cafe_Walls",
+   "folder": "Cafe",
+   "objects": [
+    "Window wall",
+    "Kitchen wall",
+    "Garden window"
+   ]
+  },
+  {
+   "id": "Cafe_Stairs",
+   "folder": "Cafe",
+   "objects": [
+    "Staircase • outside wall"
+   ]
+  },
+  {
+   "id": "Cafe_Steps",
+   "folder": "Cafe",
+   "objects": [
+    "Shop to esplanade • stone steps"
+   ]
+  }
+ ],
+ "korea": [
+  {
+   "id": "UtilityPole",
+   "pos": [
+    -3.72,
+    -0.49,
+    -2.18
+   ],
+   "yaw": -45
+  },
+  {
+   "id": "UtilityPole",
+   "pos": [
+    3.19,
+    -0.49,
+    4.55
+   ],
+   "yaw": -45
+  },
+  {
+   "id": "PowerLines",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Pojangmacha",
+   "pos": [
+    10.55,
+    -1.1,
+    -0.1
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "DeliveryScooter",
+   "pos": [
+    1.2,
+    -1.1,
+    -8.85
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "PostBox",
+   "pos": [
+    6.1,
+    -1.1,
+    -8.75
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "BackStreet",
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Villa_A",
+   "pos": [
+    -11.1,
+    -1.1,
+    -6.4
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Villa_B",
+   "pos": [
+    -11.1,
+    -1.1,
+    -2.5
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Villa_B",
+   "pos": [
+    5.2,
+    -1.1,
+    11.6
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Villa_C",
+   "pos": [
+    9.0,
+    -1.1,
+    11.6
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "Apartment_101",
+   "pos": [
+    -11.3,
+    -1.1,
+    2.4
+   ],
+   "yaw": 90
+  },
+  {
+   "id": "Apartment_102",
+   "pos": [
+    0.2,
+    -1.1,
+    11.7
+   ],
+   "yaw": 0
+  },
+  {
+   "id": "TowerHill",
+   "pos": [
+    -10.2,
+    -1.1,
+    10.4
+   ],
+   "yaw": 0
+  }
+ ],
+ "models": {
+  "Shop_Bistro": {
+   "tris": 38544,
+   "min": [
+    -2.475,
+    0.0,
+    -1.214
+   ],
+   "max": [
+    2.471,
+    7.74,
+    3.291
+   ]
+  },
+  "Shop_Florist": {
+   "tris": 51324,
+   "min": [
+    -2.475,
+    0.0,
+    -1.28
+   ],
+   "max": [
+    2.471,
+    8.214,
+    3.293
+   ]
+  },
+  "Shop_Gelateria": {
+   "tris": 25854,
+   "min": [
+    -2.475,
+    0.0,
+    -1.431
+   ],
+   "max": [
+    2.471,
+    8.214,
+    3.291
+   ]
+  },
+  "Shop_CoffeeShop": {
+   "tris": 24970,
+   "min": [
+    -2.475,
+    0.0,
+    -1.95
+   ],
+   "max": [
+    2.471,
+    7.681,
+    3.291
+   ]
+  },
+  "Tree_A": {
+   "tris": 5520,
+   "min": [
+    -1.634,
+    0.0,
+    -1.619
+   ],
+   "max": [
+    1.66,
+    4.719,
+    1.65
+   ]
+  },
+  "Tree_B": {
+   "tris": 5520,
+   "min": [
+    -1.634,
+    0.0,
+    -1.619
+   ],
+   "max": [
+    1.66,
+    4.719,
+    1.65
+   ]
+  },
+  "Tree_Plaza": {
+   "tris": 2608,
+   "min": [
+    -2.319,
+    0.0,
+    -2.307
+   ],
+   "max": [
+    2.573,
+    7.484,
+    2.307
+   ]
+  },
+  "Planter": {
+   "tris": 272,
+   "min": [
+    -0.356,
+    0.0,
+    -0.356
+   ],
+   "max": [
+    0.356,
+    1.522,
+    0.356
+   ]
+  },
+  "Bench": {
+   "tris": 180,
+   "min": [
+    -0.986,
+    0.013,
+    -0.369
+   ],
+   "max": [
+    0.986,
+    1.142,
+    0.518
+   ]
+  },
+  "StreetLamp": {
+   "tris": 344,
+   "min": [
+    -0.335,
+    0.0,
+    -0.335
+   ],
+   "max": [
+    0.335,
+    3.394,
+    0.335
+   ]
+  },
+  "Env_Plaza": {
+   "tris": 18328,
+   "min": [
+    -8.484,
+    -2.536,
+    -10.066
+   ],
+   "max": [
+    10.784,
+    -0.496,
+    9.189
+   ]
+  },
+  "Env_EastQuay": {
+   "tris": 5308,
+   "min": [
+    10.788,
+    -2.004,
+    -6.242
+   ],
+   "max": [
+    12.207,
+    0.859,
+    9.189
+   ]
+  },
+  "Env_Water": {
+   "tris": 1166,
+   "min": [
+    -8.484,
+    -2.552,
+    -12.777
+   ],
+   "max": [
+    26.033,
+    -1.829,
+    9.189
+   ]
+  },
+  "Env_WaterGlints": {
+   "tris": 1950,
+   "min": [
+    -8.485,
+    -1.826,
+    -12.571
+   ],
+   "max": [
+    25.424,
+    -1.796,
+    8.827
+   ]
+  },
+  "Cafe_Shell": {
+   "tris": 7536,
+   "min": [
+    -0.265,
+    -1.1,
+    -7.909
+   ],
+   "max": [
+    8.589,
+    1.619,
+    0.265
+   ]
+  },
+  "Cafe_Floor": {
+   "tris": 1128,
+   "min": [
+    -0.0,
+    -0.062,
+    -6.224
+   ],
+   "max": [
+    6.904,
+    0.0,
+    -0.0
+   ]
+  },
+  "Cafe_Walls": {
+   "tris": 576,
+   "min": [
+    -0.274,
+    0.0,
+    -6.254
+   ],
+   "max": [
+    6.934,
+    3.113,
+    0.273
+   ]
+  },
+  "Cafe_Stairs": {
+   "tris": 2664,
+   "min": [
+    0.346,
+    -1.099,
+    0.185
+   ],
+   "max": [
+    8.575,
+    3.915,
+    1.662
+   ]
+  },
+  "Cafe_Steps": {
+   "tris": 544,
+   "min": [
+    8.533,
+    -1.1,
+    -3.784
+   ],
+   "max": [
+    9.907,
+    0.534,
+    -2.032
+   ]
+  },
+  "Yacht": {
+   "tris": 3045,
+   "min": [
+    -1.624,
+    -0.184,
+    -0.568
+   ],
+   "max": [
+    1.672,
+    2.969,
+    1.094
+   ]
+  },
+  "Furn_Table": {
+   "tris": 252,
+   "min": [
+    -0.325,
+    0.0,
+    -0.325
+   ],
+   "max": [
+    0.325,
+    0.885,
+    0.325
+   ]
+  },
+  "Furn_Chair": {
+   "tris": 352,
+   "min": [
+    -0.21,
+    0.0,
+    -0.21
+   ],
+   "max": [
+    0.21,
+    0.86,
+    0.21
+   ]
+  },
+  "Furn_Counter": {
+   "tris": 520,
+   "min": [
+    -1.01,
+    0.0,
+    -0.315
+   ],
+   "max": [
+    1.01,
+    1.18,
+    0.315
+   ]
+  },
+  "Furn_CoffeeMachine": {
+   "tris": 636,
+   "min": [
+    -0.32,
+    0.0,
+    -0.31
+   ],
+   "max": [
+    0.32,
+    1.39,
+    0.31
+   ]
+  },
+  "UtilityPole": {
+   "tris": 412,
+   "min": [
+    -0.65,
+    0.0,
+    -0.19
+   ],
+   "max": [
+    0.65,
+    6.6,
+    0.19
+   ]
+  },
+  "PowerLines": {
+   "tris": 552,
+   "min": [
+    -4.412,
+    4.057,
+    -4.904
+   ],
+   "max": [
+    6.003,
+    5.884,
+    5.112
+   ]
+  },
+  "Pojangmacha": {
+   "tris": 5696,
+   "min": [
+    -0.914,
+    0.0,
+    -1.17
+   ],
+   "max": [
+    0.915,
+    2.07,
+    0.63
+   ]
+  },
+  "DeliveryScooter": {
+   "tris": 2264,
+   "min": [
+    -0.77,
+    0.0,
+    -0.3
+   ],
+   "max": [
+    0.725,
+    1.08,
+    0.3
+   ]
+  },
+  "PostBox": {
+   "tris": 2976,
+   "min": [
+    -0.24,
+    0.0,
+    -0.21
+   ],
+   "max": [
+    0.24,
+    1.1,
+    0.21
+   ]
+  },
+  "BackStreet": {
+   "tris": 336,
+   "min": [
+    -13.4,
+    -2.5,
+    -9.15
+   ],
+   "max": [
+    10.695,
+    -1.088,
+    13.45
+   ]
+  },
+  "Villa_A": {
+   "tris": 1152,
+   "min": [
+    -1.56,
+    0.0,
+    -1.61
+   ],
+   "max": [
+    1.56,
+    8.83,
+    1.61
+   ]
+  },
+  "Villa_B": {
+   "tris": 1356,
+   "min": [
+    -1.71,
+    0.0,
+    -1.56
+   ],
+   "max": [
+    1.71,
+    10.33,
+    1.56
+   ]
+  },
+  "Villa_C": {
+   "tris": 1152,
+   "min": [
+    -1.66,
+    0.0,
+    -1.51
+   ],
+   "max": [
+    1.66,
+    8.83,
+    1.51
+   ]
+  },
+  "Apartment_101": {
+   "tris": 3916,
+   "min": [
+    -2.34,
+    0.0,
+    -1.315
+   ],
+   "max": [
+    2.34,
+    14.35,
+    1.315
+   ]
+  },
+  "Apartment_102": {
+   "tris": 4484,
+   "min": [
+    -2.44,
+    0.0,
+    -1.315
+   ],
+   "max": [
+    2.44,
+    13.3,
+    1.315
+   ]
+  },
+  "TowerHill": {
+   "tris": 480,
+   "min": [
+    -3.367,
+    0.0,
+    -3.101
+   ],
+   "max": [
+    3.268,
+    14.112,
+    3.3
+   ]
+  }
+ },
+ "palette": {
+  "cloud": 0,
+  "leaf": 1,
+  "olive": 2,
+  "green": 3,
+  "laurel": 4,
+  "snow": 5,
+  "blush": 6,
+  "peony": 7,
+  "oak": 8,
+  "wood": 9,
+  "chalk": 10,
+  "navySign": 11,
+  "bronzeWarm": 12,
+  "cornice": 13,
+  "terracotta": 14,
+  "herb2": 15,
+  "herb": 16,
+  "awnMint": 17,
+  "ruby": 18,
+  "mintDeep": 19,
+  "gilt": 20,
+  "wallBistro": 21,
+  "shadow": 22,
+  "glassBlue": 23,
+  "cream": 24,
+  "glassLight": 25,
+  "roofA2": 26,
+  "daisy": 27,
+  "gold": 28,
+  "glassSky": 29,
+  "roofA4": 30,
+  "roofA1": 31,
+  "roofA3": 32,
+  "lit": 33,
+  "lacquer": 34,
+  "lamp": 35,
+  "pewterWarm": 36,
+  "kRed": 37,
+  "kPoleDark": 38,
+  "wallFlorist": 39,
+  "pinkDeep": 40,
+  "roofB1": 41,
+  "steel": 42,
+  "lilacFlower": 43,
+  "roofB4": 44,
+  "roofB2": 45,
+  "roofB3": 46,
+  "pinkSoft": 47,
+  "kGreen": 48,
+  "wallGelato": 49,
+  "gelatoTrim": 50,
+  "roofC2": 51,
+  "roofC1": 52,
+  "roofC3": 53,
+  "silver": 54,
+  "berryMilk": 55,
+  "vanilla": 56,
+  "pistachio": 57,
+  "mocha": 58,
+  "orange": 59,
+  "rose": 60,
+  "glass": 61,
+  "bronze": 62,
+  "cone": 63,
+  "waffle": 64,
+  "kBlue": 65,
+  "coffee": 66,
+  "latte": 67,
+  "wallEspresso": 68,
+  "roofD2": 69,
+  "roofD3": 70,
+  "roofD1": 71,
+  "kInk": 72,
+  "brown": 73,
+  "bark": 74,
+  "mint": 75,
+  "tip": 76,
+  "iron": 77,
+  "stoneEdge": 78,
+  "mortar": 79,
+  "path2": 80,
+  "path4": 81,
+  "path5": 82,
+  "path1": 83,
+  "path3": 84,
+  "wet": 85,
+  "granite2": 86,
+  "granite": 87,
+  "granite3": 88,
+  "mooring": 89,
+  "polished": 90,
+  "cleat": 91,
+  "rope": 92,
+  "waterSide": 93,
+  "waterC": 94,
+  "waterA": 95,
+  "waterB": 96,
+  "waterD": 97,
+  "foamW": 98,
+  "black": 99,
+  "brass": 100,
+  "grout": 101,
+  "joint": 102,
+  "brick4": 103,
+  "brick2": 104,
+  "brick3": 105,
+  "brick": 106,
+  "stone3": 107,
+  "stone7": 108,
+  "stone2": 109,
+  "stone6": 110,
+  "stone5": 111,
+  "stone": 112,
+  "stone4": 113,
+  "tile3": 114,
+  "tile2": 115,
+  "tile": 116,
+  "tile4": 117,
+  "border": 118,
+  "shell": 119,
+  "walnut": 120,
+  "sage2": 121,
+  "sage3": 122,
+  "sage": 123,
+  "honey": 124,
+  "stepEdge": 125,
+  "stepStone": 126,
+  "hullNavy": 127,
+  "hullMint": 128,
+  "deckWood": 129,
+  "sailCoral": 130,
+  "fWoodDark": 131,
+  "fWood": 132,
+  "fMarble": 133,
+  "fMint": 134,
+  "fPink": 135,
+  "fCream": 136,
+  "fDark": 137,
+  "fSteel": 138,
+  "fGold": 139,
+  "kPole": 140,
+  "kYellow": 141,
+  "kRoofEdge": 142,
+  "kWire": 143,
+  "kRedDark": 144,
+  "kTank": 145,
+  "kAsphalt": 146,
+  "kLine": 147,
+  "kBrick": 148,
+  "kRoof": 149,
+  "kGlass": 150,
+  "kBrick2": 151,
+  "kTankB": 152,
+  "kAptA": 153,
+  "kAptB": 154,
+  "kAptBand": 155,
+  "kHill": 156,
+  "kHill2": 157
+ }
+}
