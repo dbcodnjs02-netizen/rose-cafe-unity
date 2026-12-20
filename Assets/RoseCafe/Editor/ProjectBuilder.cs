@@ -292,6 +292,22 @@ namespace RoseCafe.Editor
             return d;
         }
 
+        /// <summary>Data/Books/*.json (Tools/export_books.cjs가 북카페 타이쿤에서 옮긴 것)을 BookDefinition 에셋으로 만든다</summary>
+        static List<BookDefinition> BuildBooks()
+        {
+            var books = new List<BookDefinition>();
+            foreach (var id in new[] { "unsu", "oz" })
+            {
+                var json = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + $"Data/Books/{id}.json");
+                if (!json) throw new System.Exception($"책 데이터 없음: {id}.json");
+                var b = Asset<BookDefinition>($"Data/Books/{id}.asset");
+                JsonUtility.FromJsonOverwrite(json.text, b);
+                b.name = id;
+                books.Add(b);
+            }
+            return books;
+        }
+
         static GameCatalog BuildCatalog(List<ShopDefinition> shops, List<FurnitureDefinition> furniture, MapBlockDefinition block)
         {
             var shell = new GameObject("Cafe_13py");
@@ -307,7 +323,7 @@ namespace RoseCafe.Editor
                 new ZoneRect(GridZone.Floor, 0, 0, 10, 9), new ZoneRect(GridZone.Entrance, 9, 4, 1, 2) };
             var start = Asset<PlayerStartData>("Data/PlayerStart.asset");
             var c = Asset<GameCatalog>("Data/GameCatalog.asset");
-            c.playerStart = start; c.layouts = new List<CafeLayoutDefinition> { l }; c.furniture = furniture; c.shops = shops;
+            c.playerStart = start; c.layouts = new List<CafeLayoutDefinition> { l }; c.furniture = furniture; c.shops = shops; c.books = BuildBooks();
             c.blocks = new List<MapBlockDefinition> { block };
             return c;
         }

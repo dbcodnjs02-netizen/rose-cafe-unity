@@ -209,5 +209,56 @@ namespace RoseCafe.Tests
             Assert.AreEqual(new Vector2Int(1, 1), game.Room.Placed.Single().Pose.cell);
             Assert.AreEqual(PlacementResult.Ok, game.Room.Evaluate(Def("chair"), new GridPose(new Vector2Int(0, -2), 0)));
         }
+
+        [UnityTest] public IEnumerator 서가에서_책에_들어가_끝까지_겪으면_별1이_되고_재실행_뒤에도_남는다()
+        {
+            yield return Open();
+            var hud = game.Hud; var books = hud.Books; var unsu = game.Shelf.Find("unsu");
+            Assert.IsFalse(books.AnyOpen);
+            yield return Click(hud.BooksButton);
+            Assert.IsTrue(books.ShelfOpen);
+            yield return Click(books.EnterButton(unsu));
+            Assert.IsTrue(books.NoticeOpen, "들어가기 전 안내");
+            yield return Click(books.NoticeEnter);
+            Assert.IsTrue(books.StoryOpen);
+
+            // 첫 장면 중간에 책을 덮었다가 다시 켜면 그 줄부터 이어 읽는다
+            yield return Click(books.NextButton);
+            var line = books.LineText;
+            yield return Click(books.LeaveButton);
+            yield return Open();
+            hud = game.Hud; books = hud.Books;
+            int xpBefore = game.Profile.Level * 100000 + game.Profile.Experience;
+            Assert.AreEqual("unsu", game.Shelf.Run.bookId);
+            yield return Click(hud.BooksButton);
+            yield return Click(books.EnterButton(unsu));
+            Assert.IsFalse(books.NoticeOpen, "이어 읽을 때는 안내를 다시 띄우지 않는다");
+            Assert.AreEqual(line, books.LineText);
+
+            // 첫 번째 이탈을 골라 페이지 하나를 찢고, 그다음엔 원작대로 끝까지
+            bool tore = false;
+            for (int guard = 0; !books.ResultOpen; guard++)
+            {
+                Assert.Less(guard, 300, "끝나지 않는다");
+                if (books.NextButton.gameObject.activeSelf) { yield return Click(books.NextButton); continue; }
+                var run = game.Shelf.Run; var sc = game.Shelf.RunBook.Scene(run.node);
+                int pick = !tore ? sc.choices.FindIndex(c => c.Kind == ChoiceKind.Break) : -1;
+                if (pick >= 0) tore = true; else pick = 0;
+                bool broke = sc.choices[pick].Kind == ChoiceKind.Break;
+                yield return Click(books.VisibleChoices.ElementAt(pick));
+                if (broke) { Assert.AreEqual(unsu.pages - 1, game.Shelf.Run.pages); StringAssert.Contains("원작에 없는 장면", books.WhoText); }
+            }
+            Assert.IsTrue(tore);
+            StringAssert.Contains("서가에 꽂았어요", books.ResultTitle);
+            Assert.AreEqual(1, game.Shelf.Level(unsu));
+            Assert.Greater(game.Profile.Level * 100000 + game.Profile.Experience, xpBefore, "경험치를 받는다");
+            yield return Click(books.ResultClose);
+            Assert.IsTrue(books.ShelfOpen);
+
+            yield return Open();
+            Assert.AreEqual(1, game.Shelf.Level(unsu));
+            Assert.IsNull(game.Shelf.Run);
+            Assert.AreEqual(1, game.Shelf.CollectedCount);
+        }
     }
 }

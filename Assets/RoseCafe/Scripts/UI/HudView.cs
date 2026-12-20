@@ -18,6 +18,8 @@ namespace RoseCafe
         [SerializeField] Button decorateButton;
         [SerializeField] Button storeButton;
         [SerializeField] Button questButton;
+        [SerializeField] Button booksButton;
+        [SerializeField] BookPanelView bookPanel;
         [Header("꾸미기")]
         [SerializeField] GameObject decoratePanel;
         [SerializeField] GameObject tray;
@@ -45,6 +47,8 @@ namespace RoseCafe
         public Button DecorateButton => decorateButton;
         public Button StoreButton => storeButton;
         public Button QuestButton => questButton;
+        public Button BooksButton => booksButton;
+        public BookPanelView Books => bookPanel;
         public Button DoneButton => doneButton;
         public Button RotateButton => rotateButton;
         public Button ConfirmButton => confirmButton;
@@ -71,6 +75,8 @@ namespace RoseCafe
             cancelButton.onClick.AddListener(game.Decorate.Cancel);
             storeButton.onClick.AddListener(() => ShowNotice("상점", "새 가구를 들여올 준비를 하고 있어요."));
             questButton.onClick.AddListener(() => ShowNotice("퀘스트", "첫 손님이 오면 부탁이 생길 거예요."));
+            bookPanel.Initialize(game);
+            booksButton.onClick.AddListener(bookPanel.OpenShelf);
             noticeClose.onClick.AddListener(() => notice.SetActive(false));
             notice.SetActive(false);
 

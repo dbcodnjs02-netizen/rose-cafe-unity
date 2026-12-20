@@ -116,6 +116,33 @@ namespace RoseCafe.Tests
             game.CameraRig.ZoomAt(100f, new Vector2(Screen.width, Screen.height) * .5f);
             game.CameraRig.MoveFocus(new Vector3(3.45f, 0, -3.1f));
             yield return Shot("11_zoom_in", 1920, 1080);
+
+            // 책 모으기: 서가 → 들어가기 전 안내 → 책 속 → 선택 → 찢어진 페이지 → 결과
+            var books = game.Hud.Books; var shelf = game.Shelf; var unsu = shelf.Find("unsu");
+            game.Hud.BooksButton.onClick.Invoke(); yield return null;
+            yield return Shot("12_shelf", 1920, 1080);
+            books.EnterButton(unsu).onClick.Invoke(); yield return null;
+            yield return Shot("13_before_entering", 1920, 1080);
+            books.NoticeEnter.onClick.Invoke(); yield return null;
+            books.NextButton.onClick.Invoke(); yield return null;
+            yield return Shot("14_story_line", 1920, 1080);
+            while (books.NextButton.gameObject.activeSelf) { books.NextButton.onClick.Invoke(); yield return null; }
+            yield return Shot("15_story_choices", 1920, 1080);
+            int brk = shelf.RunBook.Scene(shelf.Run.node).choices.FindIndex(c => c.Kind == ChoiceKind.Break);
+            books.VisibleChoices.ElementAt(brk).onClick.Invoke(); yield return null;
+            yield return Shot("16_story_torn", 1920, 1080);
+            for (int guard = 0; !books.ResultOpen && guard < 300; guard++)
+            {
+                if (books.NextButton.gameObject.activeSelf) books.NextButton.onClick.Invoke();
+                else books.VisibleChoices.First(b => b.interactable).onClick.Invoke();
+                if (shelf.Run != null && shelf.Run.node == "s7" && StoryEngine.Now(shelf.RunBook, shelf.Run).choosing && !shelf.Run.hasAside)
+                { yield return null; yield return Shot("17_story_emotion", 1920, 1080); }
+                yield return null;
+            }
+            yield return Shot("18_result", 1920, 1080);
+            yield return Shot("19_result_phone_20x9", 2400, 1080);
+            books.ResultClose.onClick.Invoke(); yield return null;
+            yield return Shot("20_shelf_after", 1920, 1080);
         }
     }
 }

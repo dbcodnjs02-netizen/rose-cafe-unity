@@ -24,6 +24,17 @@ namespace RoseCafe.Tests
             Assert.AreEqual(JsonUtility.ToJson(d), JsonUtility.ToJson(r));
         }
 
+        [Test] public void 버전1_세이브는_책_기록_없이_그대로_읽힌다()
+        {
+            File.WriteAllText(path, "{\"version\":1,\"player\":{\"level\":2,\"experience\":5,\"gold\":900,\"gems\":20},\"layoutId\":\"cafe_13py\",\"furniture\":[{\"id\":\"table\",\"x\":3,\"y\":4,\"rotation\":1}],\"owned\":[{\"id\":\"table\",\"count\":2}]}");
+            var d = new SaveService(path).Load();
+            Assert.AreEqual(1, d.version);
+            Assert.AreEqual((2, 900, "table", 3), (d.player.level, d.player.gold, d.furniture[0].id, d.furniture[0].x));
+            CollectionAssert.IsEmpty(d.books);
+            Assert.IsFalse(d.hasRun);
+            Assert.AreEqual(SaveData.CurrentVersion, new SaveData().version, "다시 저장하면 새 버전으로 쓴다");
+        }
+
         [Test] public void 깨진_세이브는_보관하고_새로_시작한다()
         {
             File.WriteAllText(path, "{ 깨짐");

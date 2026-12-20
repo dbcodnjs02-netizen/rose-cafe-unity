@@ -12,6 +12,7 @@ namespace RoseCafe
         public List<FurnitureDefinition> furniture = new List<FurnitureDefinition>();
         public List<ShopDefinition> shops = new List<ShopDefinition>();
         public List<MapBlockDefinition> blocks = new List<MapBlockDefinition>();
+        public List<BookDefinition> books = new List<BookDefinition>();
         public List<CharacterDefinition> characters = new List<CharacterDefinition>();
 
         public FurnitureDefinition FindFurniture(string id) => furniture.Find(f => f && f.id == id);

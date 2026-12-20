@@ -110,6 +110,7 @@ namespace RoseCafe.Editor
             // 아래: 퀘스트 / 상점, 꾸미기
             var main = Stretch("Main Buttons", safe);
             var quest = Big("Quest", main, new Vector2(0, 0), new Vector2(34, 34), "Quest", "퀘스트", Butter);
+            var books = Big("Books", main, new Vector2(0, 0), new Vector2(204, 34), "Book", "서가", new Color(.55f, .62f, .86f));
             var store = Big("Store", main, new Vector2(1, 0), new Vector2(-204, 34), "Store", "상점", Mint);
             var deco = Big("Decorate", main, new Vector2(1, 0), new Vector2(-34, 34), "Brush", "꾸미기", Coral);
 
@@ -134,7 +135,12 @@ namespace RoseCafe.Editor
             var nb = Label("Body", box, new Vector2(0, 24), new Vector2(640, 90), "", 34, Soft);
             var close = Pill("Close", box, new Vector2(220, 88), null, "알겠어요", Coral); ((RectTransform)close.transform).anchoredPosition = new Vector2(0, -108);
 
-            ProjectBuilder.Set(hud, ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
+            // 서가와 책 속 화면 (화면 요소는 BookPanelView가 시작할 때 만든다)
+            var bookRoot = Stretch("Books", go.transform);
+            var bookPanel = bookRoot.gameObject.AddComponent<BookPanelView>();
+            ProjectBuilder.Set(bookPanel, ("font", font), ("round", S("Round")));
+
+            ProjectBuilder.Set(hud, ("booksButton", books), ("bookPanel", bookPanel), ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
                 ("mainButtons", main.gameObject), ("decorateButton", deco), ("storeButton", store), ("questButton", quest),
                 ("decoratePanel", panel.gameObject), ("tray", tray.gameObject), ("cardRoot", cards), ("cardPrefab", card), ("doneButton", done),
                 ("actionBar", actions.gameObject), ("rotateButton", rotate), ("confirmButton", confirm), ("stashButton", stash), ("cancelButton", cancel),

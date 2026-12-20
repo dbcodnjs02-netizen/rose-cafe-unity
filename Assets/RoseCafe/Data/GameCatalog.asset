@@ -27,4 +27,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bce2b8d49566ae0499b3e7726feb2166, type: 2}
   blocks:
   - {fileID: 11400000, guid: 7c47193c6e6fbf44e9d84e92adc41a59, type: 2}
+  books:
+  - {fileID: 11400000, guid: eaf4d8a1044bbb04192df88f18319c46, type: 2}
+  - {fileID: 11400000, guid: 0d1358d70d454e94a928dadf17887f0a, type: 2}
   characters: []

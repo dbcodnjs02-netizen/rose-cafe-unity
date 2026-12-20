@@ -23,6 +23,9 @@ namespace RoseCafe
         public DecorateController Decorate => decorate;
         public HudView Hud => hud;
         public PlayerProfile Profile { get; private set; }
+        public BookShelf Shelf { get; private set; }
+        /// <summary>책 속 인물이 부르는 이름. 닉네임 입력은 다음 단계에서 붙인다.</summary>
+        public string Nickname { get; private set; } = "점장";
 
         void Start()
         {
@@ -31,6 +34,8 @@ namespace RoseCafe
             var data = saves.Load();
 
             Profile = new PlayerProfile(catalog.playerStart, data?.player);
+            Shelf = new BookShelf(catalog.books, Profile, data);
+            if (!string.IsNullOrEmpty(data?.nickname)) Nickname = data.nickname;
             foreach (var f in catalog.furniture) room.SetOwned(f.id, f.startingStock);
             if (data != null) foreach (var o in data.owned) room.SetOwned(o.id, o.count);
 
@@ -45,6 +50,7 @@ namespace RoseCafe
             room.Changed += Save;
             room.LayoutChanged += Save;
             Profile.Changed += Save;
+            Shelf.Changed += Save;
         }
 
         void Restore(SaveData data)
@@ -63,7 +69,8 @@ namespace RoseCafe
         public void Save()
         {
             if (saves == null || Profile == null) return;
-            var data = new SaveData { player = Profile.Export(), layoutId = room.Layout.id };
+            var data = new SaveData { player = Profile.Export(), layoutId = room.Layout.id, nickname = Nickname };
+            Shelf.Export(data);
             foreach (var (def, pose) in room.Export())
                 data.furniture.Add(new FurnitureSave { id = def.id, x = pose.cell.x, y = pose.cell.y, rotation = pose.rotation });
             foreach (var f in catalog.furniture) data.owned.Add(new OwnedSave { id = f.id, count = room.OwnedCount(f) });

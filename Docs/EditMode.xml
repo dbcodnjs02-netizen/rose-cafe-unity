@@ -1,92 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.4890706">
-  <test-suite type="TestSuite" id="1000" name="Rose Cafe" fullname="Rose Cafe" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.489071" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+<test-run id="2" testcasecount="27" result="Passed" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.714686">
+  <test-suite type="TestSuite" id="1000" name="Rose Cafe" fullname="Rose Cafe" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.714686" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
     <properties>
       <property name="platform" value="EditMode" />
     </properties>
-    <test-suite type="Assembly" id="1018" name="RoseCafe.EditTests.dll" fullname="C:/Users/dbcod/RoseCafe/Library/ScriptAssemblies/RoseCafe.EditTests.dll" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.459770" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1032" name="RoseCafe.EditTests.dll" fullname="C:/Users/dbcod/RoseCafe/Library/ScriptAssemblies/RoseCafe.EditTests.dll" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.686409" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
-        <property name="_PID" value="9780" />
+        <property name="_PID" value="2648" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
         <property name="platform" value="EditMode" />
         <property name="EditorOnly" value="True" />
       </properties>
-      <test-suite type="TestSuite" id="1019" name="RoseCafe" fullname="RoseCafe" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.456907" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <test-suite type="TestSuite" id="1033" name="RoseCafe" fullname="RoseCafe" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.681021" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
         <properties />
-        <test-suite type="TestSuite" id="1020" name="Tests" fullname="RoseCafe.Tests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.455567" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <test-suite type="TestSuite" id="1034" name="Tests" fullname="RoseCafe.Tests" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.676040" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
           <properties />
-          <test-suite type="TestFixture" id="1002" name="CafeGridTests" fullname="RoseCafe.Tests.CafeGridTests" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.224739" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1002" name="CafeGridTests" fullname="RoseCafe.Tests.CafeGridTests" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.189637" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1008" name="겹치면_막고_자기_자신과는_겹치지_않는다" fullname="RoseCafe.Tests.CafeGridTests.겹치면_막고_자기_자신과는_겹치지_않는다" methodname="겹치면_막고_자기_자신과는_겹치지_않는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1702282231" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.111748" asserts="0">
+            <test-case id="1008" name="겹치면_막고_자기_자신과는_겹치지_않는다" fullname="RoseCafe.Tests.CafeGridTests.겹치면_막고_자기_자신과는_겹치지_않는다" methodname="겹치면_막고_자기_자신과는_겹치지_않는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="874189592" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.088700" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1005" name="구역이_나뉘어_있다" fullname="RoseCafe.Tests.CafeGridTests.구역이_나뉘어_있다" methodname="구역이_나뉘어_있다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="266813061" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001545" asserts="0">
+            <test-case id="1005" name="구역이_나뉘어_있다" fullname="RoseCafe.Tests.CafeGridTests.구역이_나뉘어_있다" methodname="구역이_나뉘어_있다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="461816995" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.001544" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1012" name="길은_가구를_돌아간다" fullname="RoseCafe.Tests.CafeGridTests.길은_가구를_돌아간다" methodname="길은_가구를_돌아간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1123362604" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.021840" asserts="0">
+            <test-case id="1012" name="길은_가구를_돌아간다" fullname="RoseCafe.Tests.CafeGridTests.길은_가구를_돌아간다" methodname="길은_가구를_돌아간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1428536354" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.019534" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1003" name="바닥은_10x9칸이고_한칸은_068m다" fullname="RoseCafe.Tests.CafeGridTests.바닥은_10x9칸이고_한칸은_068m다" methodname="바닥은_10x9칸이고_한칸은_068m다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1053631070" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.008093" asserts="0">
+            <test-case id="1003" name="바닥은_10x9칸이고_한칸은_068m다" fullname="RoseCafe.Tests.CafeGridTests.바닥은_10x9칸이고_한칸은_068m다" methodname="바닥은_10x9칸이고_한칸은_068m다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="42551586" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.006038" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1007" name="벽_바깥_출입구에는_놓을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.벽_바깥_출입구에는_놓을_수_없다" methodname="벽_바깥_출입구에는_놓을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="588747337" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001151" asserts="0">
+            <test-case id="1007" name="벽_바깥_출입구에는_놓을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.벽_바깥_출입구에는_놓을_수_없다" methodname="벽_바깥_출입구에는_놓을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="759013581" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.001284" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1011" name="이미_놓인_가구를_가두는_배치를_막는다" fullname="RoseCafe.Tests.CafeGridTests.이미_놓인_가구를_가두는_배치를_막는다" methodname="이미_놓인_가구를_가두는_배치를_막는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1857197743" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.001558" asserts="0">
+            <test-case id="1011" name="이미_놓인_가구를_가두는_배치를_막는다" fullname="RoseCafe.Tests.CafeGridTests.이미_놓인_가구를_가두는_배치를_막는다" methodname="이미_놓인_가구를_가두는_배치를_막는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="90767273" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.001223" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1010" name="출입구_앞을_모두_막을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.출입구_앞을_모두_막을_수_없다" methodname="출입구_앞을_모두_막을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="688757857" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.000971" asserts="0">
+            <test-case id="1010" name="출입구_앞을_모두_막을_수_없다" fullname="RoseCafe.Tests.CafeGridTests.출입구_앞을_모두_막을_수_없다" methodname="출입구_앞을_모두_막을_수_없다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="1569266289" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.001269" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1006" name="칸과_좌표가_서로_맞는다" fullname="RoseCafe.Tests.CafeGridTests.칸과_좌표가_서로_맞는다" methodname="칸과_좌표가_서로_맞는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="704419688" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:34Z" duration="0.005338" asserts="0">
+            <test-case id="1006" name="칸과_좌표가_서로_맞는다" fullname="RoseCafe.Tests.CafeGridTests.칸과_좌표가_서로_맞는다" methodname="칸과_좌표가_서로_맞는다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="37082795" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.004391" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1004" name="칸은_모델_바닥의_테두리_안쪽에_들어간다" fullname="RoseCafe.Tests.CafeGridTests.칸은_모델_바닥의_테두리_안쪽에_들어간다" methodname="칸은_모델_바닥의_테두리_안쪽에_들어간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="200367959" result="Passed" start-time="2026-12-20 20:40:34Z" end-time="2026-12-20 20:40:35Z" duration="0.017423" asserts="0">
+            <test-case id="1004" name="칸은_모델_바닥의_테두리_안쪽에_들어간다" fullname="RoseCafe.Tests.CafeGridTests.칸은_모델_바닥의_테두리_안쪽에_들어간다" methodname="칸은_모델_바닥의_테두리_안쪽에_들어간다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="659258602" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.016008" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1009" name="회전하면_차지하는_칸이_바뀐다" fullname="RoseCafe.Tests.CafeGridTests.회전하면_차지하는_칸이_바뀐다" methodname="회전하면_차지하는_칸이_바뀐다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="59255990" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.001197" asserts="0">
+            <test-case id="1009" name="회전하면_차지하는_칸이_바뀐다" fullname="RoseCafe.Tests.CafeGridTests.회전하면_차지하는_칸이_바뀐다" methodname="회전하면_차지하는_칸이_바뀐다" classname="RoseCafe.Tests.CafeGridTests" runstate="Runnable" seed="980198262" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.001121" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
           </test-suite>
-          <test-suite type="TestFixture" id="1013" name="SaveAndDataTests" fullname="RoseCafe.Tests.SaveAndDataTests" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.225697" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <test-suite type="TestFixture" id="1013" name="SaveAndDataTests" fullname="RoseCafe.Tests.SaveAndDataTests" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.283100" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
             <properties />
-            <test-case id="1017" name="가구_모델은_차지하는_칸_안에_들어간다" fullname="RoseCafe.Tests.SaveAndDataTests.가구_모델은_차지하는_칸_안에_들어간다" methodname="가구_모델은_차지하는_칸_안에_들어간다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="977792935" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.138439" asserts="0">
+            <test-case id="1018" name="가구_모델은_차지하는_칸_안에_들어간다" fullname="RoseCafe.Tests.SaveAndDataTests.가구_모델은_차지하는_칸_안에_들어간다" methodname="가구_모델은_차지하는_칸_안에_들어간다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="629692616" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.137716" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1015" name="깨진_세이브는_보관하고_새로_시작한다" fullname="RoseCafe.Tests.SaveAndDataTests.깨진_세이브는_보관하고_새로_시작한다" methodname="깨진_세이브는_보관하고_새로_시작한다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="251325087" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.037830" asserts="0">
+            <test-case id="1016" name="깨진_세이브는_보관하고_새로_시작한다" fullname="RoseCafe.Tests.SaveAndDataTests.깨진_세이브는_보관하고_새로_시작한다" methodname="깨진_세이브는_보관하고_새로_시작한다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="901881858" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.042615" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
@@ -94,13 +94,94 @@
               <output><![CDATA[세이브를 읽지 못해 새로 시작합니다. 원본은 C:\Users\dbcod\AppData\Local\Temp\rosecafe_edit_test.json.broken에 보관합니다. (JSON parse error: Missing a name for object member.)
 ]]></output>
             </test-case>
-            <test-case id="1016" name="목록의_데이터가_모두_채워져_있다" fullname="RoseCafe.Tests.SaveAndDataTests.목록의_데이터가_모두_채워져_있다" methodname="목록의_데이터가_모두_채워져_있다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="1285806028" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.011983" asserts="0">
+            <test-case id="1017" name="목록의_데이터가_모두_채워져_있다" fullname="RoseCafe.Tests.SaveAndDataTests.목록의_데이터가_모두_채워져_있다" methodname="목록의_데이터가_모두_채워져_있다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="753732175" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.011625" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />
               </properties>
             </test-case>
-            <test-case id="1014" name="저장한_내용을_그대로_읽는다" fullname="RoseCafe.Tests.SaveAndDataTests.저장한_내용을_그대로_읽는다" methodname="저장한_내용을_그대로_읽는다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="1703365082" result="Passed" start-time="2026-12-20 20:40:35Z" end-time="2026-12-20 20:40:35Z" duration="0.030723" asserts="0">
+            <test-case id="1015" name="버전1_세이브는_책_기록_없이_그대로_읽힌다" fullname="RoseCafe.Tests.SaveAndDataTests.버전1_세이브는_책_기록_없이_그대로_읽힌다" methodname="버전1_세이브는_책_기록_없이_그대로_읽힌다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="95153867" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.031825" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="저장한_내용을_그대로_읽는다" fullname="RoseCafe.Tests.SaveAndDataTests.저장한_내용을_그대로_읽는다" methodname="저장한_내용을_그대로_읽는다" classname="RoseCafe.Tests.SaveAndDataTests" runstate="Runnable" seed="2069783103" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.051796" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1019" name="StoryTests" fullname="RoseCafe.Tests.StoryTests" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.195319" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1022" name="감정_조각_세_개를_한_번에_모을_수는_없다" fullname="RoseCafe.Tests.StoryTests.감정_조각_세_개를_한_번에_모을_수는_없다" methodname="감정_조각_세_개를_한_번에_모을_수는_없다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1514628189" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.034584" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="글을_다_읽기_전에는_고를_수_없고_고를_때는_넘어가지_않는다" fullname="RoseCafe.Tests.StoryTests.글을_다_읽기_전에는_고를_수_없고_고를_때는_넘어가지_않는다" methodname="글을_다_읽기_전에는_고를_수_없고_고를_때는_넘어가지_않는다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1988795957" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.007078" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="끝까지_겪으면_별1_다시_들어가면_놓친_장면과_조각이_더해진다" fullname="RoseCafe.Tests.StoryTests.끝까지_겪으면_별1_다시_들어가면_놓친_장면과_조각이_더해진다" methodname="끝까지_겪으면_별1_다시_들어가면_놓친_장면과_조각이_더해진다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1220273911" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.012314" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="모든_길이_원작의_결말까지_이어지고_모든_장면에_갈_수_있다" fullname="RoseCafe.Tests.StoryTests.모든_길이_원작의_결말까지_이어지고_모든_장면에_갈_수_있다" methodname="모든_길이_원작의_결말까지_이어지고_모든_장면에_갈_수_있다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1397797009" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.028392" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="목록에_책_두_권이_들어_있다" fullname="RoseCafe.Tests.StoryTests.목록에_책_두_권이_들어_있다" methodname="목록에_책_두_권이_들어_있다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1709961198" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.007462" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="서가는_정산하고_경험치를_주고_세이브로_이어진다" fullname="RoseCafe.Tests.StoryTests.서가는_정산하고_경험치를_주고_세이브로_이어진다" methodname="서가는_정산하고_경험치를_주고_세이브로_이어진다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1463086987" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.016845" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="오즈_지혜_퍼즐은_틀려도_찢어지지_않고_힌트를_준다" fullname="RoseCafe.Tests.StoryTests.오즈_지혜_퍼즐은_틀려도_찢어지지_않고_힌트를_준다" methodname="오즈_지혜_퍼즐은_틀려도_찢어지지_않고_힌트를_준다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1944048590" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.007341" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="오즈는_은_구두를_쓰고_영화의_요소를_쓰지_않는다" fullname="RoseCafe.Tests.StoryTests.오즈는_은_구두를_쓰고_영화의_요소를_쓰지_않는다" methodname="오즈는_은_구두를_쓰고_영화의_요소를_쓰지_않는다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="495639290" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.018209" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="운수_좋은_날의_손찌검은_선택지가_아니라_서술이다" fullname="RoseCafe.Tests.StoryTests.운수_좋은_날의_손찌검은_선택지가_아니라_서술이다" methodname="운수_좋은_날의_손찌검은_선택지가_아니라_서술이다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="1357787275" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.007874" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="원작을_벗어나면_페이지가_찢어지고_모두_찢어지면_책을_얻지_못한다" fullname="RoseCafe.Tests.StoryTests.원작을_벗어나면_페이지가_찢어지고_모두_찢어지면_책을_얻지_못한다" methodname="원작을_벗어나면_페이지가_찢어지고_모두_찢어지면_책을_얻지_못한다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="890769348" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.009752" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="읽던_줄을_저장했다가_이어_읽고_깨진_기록은_버린다" fullname="RoseCafe.Tests.StoryTests.읽던_줄을_저장했다가_이어_읽고_깨진_기록은_버린다" methodname="읽던_줄을_저장했다가_이어_읽고_깨진_기록은_버린다" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="2061796283" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.007964" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="책_한_권은_선택_순간_5개_숨은_장면은_1에서_2개" fullname="RoseCafe.Tests.StoryTests.책_한_권은_선택_순간_5개_숨은_장면은_1에서_2개" methodname="책_한_권은_선택_순간_5개_숨은_장면은_1에서_2개" classname="RoseCafe.Tests.StoryTests" runstate="Runnable" seed="228188181" result="Passed" start-time="2026-12-20 21:08:13Z" end-time="2026-12-20 21:08:13Z" duration="0.027181" asserts="0">
               <properties>
                 <property name="retryIteration" value="0" />
                 <property name="repeatIteration" value="0" />

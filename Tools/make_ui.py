@@ -42,3 +42,8 @@ save(im, 'Close')
 im, d = canvas(96); d.rounded_rectangle(s(12, 20, 84, 40), 6 * K, fill=W); d.rounded_rectangle(s(18, 44, 78, 82), 6 * K, fill=W); d.rounded_rectangle(s(36, 52, 60, 60), 4 * K, fill=BR); save(im, 'Box')
 im, d = canvas(96)
 poly(d, [(48 + (40 if i % 2 == 0 else 19) * math.sin(i * math.pi / 5), 50 - (40 if i % 2 == 0 else 19) * math.cos(i * math.pi / 5)) for i in range(10)], W); save(im, 'Star')
+# 서가: 펼친 책
+im, d = canvas(96)
+poly(d, [(8, 26), (46, 20), (46, 80), (8, 84)], W); poly(d, [(50, 20), (88, 26), (88, 84), (50, 80)], W)
+for y in (36, 48, 60): d.line(s(16, y, 38, y - 3), fill=BR, width=3 * K); d.line(s(58, y - 3, 80, y), fill=BR, width=3 * K)
+save(im, 'Book')
