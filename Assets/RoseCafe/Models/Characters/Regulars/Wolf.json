@@ -1,0 +1,87 @@
+{
+ "source": "Wolf.blend",
+ "sha256": "a0dac2cb482135a19810798bb3d0c470dc880da1cbadd081446f0c5ff7444fb1",
+ "height": 2.485,
+ "quads": 746,
+ "bones": [
+  "Root",
+  "Body",
+  "Head",
+  "Ear.L",
+  "Ear.R",
+  "Arm.L",
+  "Arm.R",
+  "Tail.01",
+  "Tail.02",
+  "Tail.03",
+  "Foot.L",
+  "Foot.R"
+ ],
+ "whiskers": false,
+ "walk_units_per_second": 1.2,
+ "clips": {
+  "Idle": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.5451,
+   "ends_off_rest": 0
+  },
+  "Walk": {
+   "frames": 24,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.5828,
+   "ends_off_rest": 0
+  },
+  "Wait": {
+   "frames": 132,
+   "loop": true,
+   "min_z": -0.0011,
+   "max_z": 2.5541,
+   "ends_off_rest": 0
+  },
+  "Order": {
+   "frames": 45,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.5397,
+   "ends_off_rest": 0.0
+  },
+  "Happy": {
+   "frames": 36,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.7853,
+   "ends_off_rest": 0.0
+  },
+  "Disappointed": {
+   "frames": 54,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.485,
+   "ends_off_rest": 0.0
+  },
+  "Leave": {
+   "frames": 27,
+   "loop": false,
+   "min_z": -0.0015,
+   "max_z": 2.549,
+   "ends_off_rest": 0.0
+  },
+  "Sit": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0156,
+   "max_z": 2.5603,
+   "ends_off_rest": 0
+  },
+  "Trait": {
+   "frames": 120,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.4893,
+   "ends_off_rest": 0.0
+  }
+ }
+}

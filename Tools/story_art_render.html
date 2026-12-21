@@ -1,0 +1,32 @@
+<script>
+// Rose Cafe로 옮길 그림을 PNG로 뽑는다 (이 사본에서만 실행)
+window.addEventListener('load', async () => {
+  const out = { bg: {}, cast: {} };
+  const svgPng = (svg, w, h) => new Promise((ok) => {
+    if (!/width=/.test(svg.slice(0, 200))) svg = svg.replace('<svg ', `<svg width="${w}" height="${h}" `);
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); ok(c.toDataURL('image/png')); };
+    img.onerror = () => ok('ERR');
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+  const ratio = (svg) => { const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return m ? m[2] / m[1] : 1; };
+  const faces = {};
+  for (const b of StoryBooks.BOOKS) for (const s of Object.values(b.scenes)) {
+    if (!out.bg[s.bg]) out.bg[s.bg] = await svgPng(StoryArt.background(s.bg), 1600, 840);
+    for (const [id, , o = {}] of s.cast) { (faces[id] = faces[id] || new Set(['idle', 'talk'])); if (o.face) faces[id].add(o.face); }
+  }
+  for (const id of Object.keys(faces)) {
+    const art = id === 'me' ? null : StoryArt.figure(id);
+    if (art) { const r = ratio(art); out.cast[id] = { svg: await svgPng(art, 600, Math.round(600 * r)) }; continue; }
+    const look = id === 'me' ? avatarLook() : StoryArt.CAST[id].look;
+    out.cast[id] = {};
+    for (const f of faces[id]) {
+      const c = document.createElement('canvas'); c.width = 660; c.height = 840;
+      drawChar(c.getContext('2d'), 330, 808, 10, look, { t: 0.6, expr: f === 'idle' ? undefined : f });
+      out.cast[id][f] = c.toDataURL('image/png');
+    }
+  }
+  document.body.innerHTML = '<pre id="out"></pre>';
+  document.getElementById('out').textContent = JSON.stringify(out);
+});
+</script>

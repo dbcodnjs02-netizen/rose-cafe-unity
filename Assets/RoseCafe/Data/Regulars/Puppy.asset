@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea96bbf5c882ff49a0a0b40e6e80ba4, type: 3}
+  m_Name: Puppy
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.RegularCustomerData
+  customerId: puppy
+  characterName: "\uBCF4\uB9AC"
+  species: "\uAC15\uC544\uC9C0"
+  personality: "\uD65C\uBC1C\uD558\uACE0 \uB2E4\uC815\uD574\uC694. \uAE08\uBC29 \uCE5C\uD574\uC9C0\uACE0 \uAF2C\uB9AC\uB97C \uC228\uAE30\uC9C0 \uBABB\uD574\uC694."
+  characterPrefab: {fileID: 4261144207685682338, guid: ce5b40350fd109a47a2e3d60c47877c1, type: 3}
+  profileImage: {fileID: 21300000, guid: 4c68c66def0b56e48b79b8078ce89987, type: 3}
+  silhouette: {fileID: 21300000, guid: b804ad4826eccab478a5d1a34b2c138c, type: 3}
+  favoriteMenu: barley
+  favoriteChance: 0.35
+  lovesNewMenu: 0
+  spawnWeight: 4
+  friendVisitBonus: 0
+  visitCooldown: 90
+  unlockCondition:
+    playerLevel: 1
+    served: 0
+  patienceMultiplier: 0.9
+  affinityMultiplier: 1.5
+  moveSpeedMultiplier: 1.2
+  dialogue:
+    greetings:
+    - id: puppy_hi1
+      minLevel: 1
+      text: "\uC548\uB155\uD558\uC138\uC694! \uC800 \uBCF4\uB9AC\uC608\uC694! \uC5EC\uAE30 \uC88B\uC740 \uB0C4\uC0C8 \uB098\uC694!"
+    - id: puppy_hi2
+      minLevel: 2
+      text: "\uC810\uC7A5\uB2D8! \uC800 \uAE30\uC5B5\uD558\uC8E0? \uBCF4\uB9AC\uC608\uC694, \uBCF4\uB9AC!"
+    - id: puppy_hi4
+      minLevel: 4
+      text: "\uB6F0\uC5B4\uC654\uC5B4\uC694! \uBE68\uB9AC \uBCF4\uACE0 \uC2F6\uC5B4\uC11C\uC694!"
+    - id: puppy_hi6
+      minLevel: 6
+      text: "\uC810\uC7A5\uB2D8\uC740 \uB0B4 \uC81C\uC77C \uCE5C\uD55C \uCE5C\uAD6C\uC608\uC694! \uBA4D!"
+    specials:
+    - id: puppy_sp3
+      minLevel: 3
+      text: "\uC624\uB298 \uC0B0\uCC45\uD558\uB2E4\uAC00 \uB098\uBB47\uAC00\uC9C0\uB97C \uC138 \uAC1C\uB098 \uCC3E\uC558\uC5B4\uC694!"
+    - id: puppy_sp5
+      minLevel: 5
+      text: "\uC810\uC7A5\uB2D8 \uBC1C\uC18C\uB9AC\uB294 \uBA40\uB9AC\uC11C\uB3C4 \uC54C\uC544\uC694!"
+    favorite: "\uBCF4\uB9AC\uCC28\uB2E4! \uBCF4\uB9AC\uAC00 \uBCF4\uB9AC\uCC28\uB97C \uB9C8\uC154\uC694!"
+    happy: "\uB9DB\uC788\uC5B4\uC694! \uD55C \uC794 \uB354 \uB9C8\uC2E4 \uC218 \uC788\uC5B4\uC694!"
+    sad: "\uD788\uC789\u2026 \uADF8\uB798\uB3C4 \uC810\uC7A5\uB2D8\uC740 \uC88B\uC544\uC694."
+    timeout: "\uB108\uBB34 \uC624\uB798 \uAE30\uB2E4\uB838\uC5B4\uC694\u2026 \uD788\uC789."
+    leave: "\uB0B4\uC77C\uB3C4 \uC62C\uAC8C\uC694! \uBAA8\uB808\uB3C4\uC694!"
+    stories:
+    - id: puppy_story1
+      minLevel: 4
+      title: "\uC783\uC5B4\uBC84\uB9B0 \uBE68\uAC04 \uACF5"
+      text: "\uBCF4\uB9AC\uB294 \uC5B4\uB9B4 \uB54C \uC783\uC5B4\uBC84\uB9B0 \uBE68\uAC04 \uACF5\uC744 \uC544\uC9C1\uB3C4 \uCC3E\uACE0 \uC788\uC5B4\uC694. \uADF8\uB798\uC11C \uB0A0\uB9C8\uB2E4 \uC628 \uB3D9\uB124\uB97C \uB6F0\uC5B4\uB2E4\uB140\uC694. \uB355\uBD84\uC5D0 \uCE5C\uAD6C\uAC00 \uBC31 \uBA85\uCBE4 \uC0DD\uACBC\uB300\uC694."
+    - id: puppy_story2
+      minLevel: 6
+      title: "\uACF5\uBCF4\uB2E4 \uC88B\uC740 \uAC83"
+      text: "\uB4DC\uB514\uC5B4 \uAC15\uAC00\uC5D0\uC11C \uBE68\uAC04 \uACF5\uC744 \uCC3E\uC558\uC5B4\uC694. \uADF8\uB7F0\uB370 \uBCF4\uB9AC\uB294 \uACF5\uC744 \uCE74\uD398\uC5D0 \uB450\uACE0 \uAC14\uC5B4\uC694. \u201C\uC5EC\uAE30 \uB450\uBA74 \uB9E4\uC77C \uAC00\uC9C0\uB7EC \uC62C \uC218 \uC788\uC796\uC544\uC694!\u201D"
+    specialOrder:
+      minLevel: 5
+      chance: 0.35
+      line: "\uC624\uB298 \uC2EC\uBD80\uB984 \uC798\uD588\uB2E4\uACE0 \uC6A9\uB3C8 \uBC1B\uC558\uC5B4\uC694! \uC81C \uC774\uB984\uC774\uB791 \uB611\uAC19\uC740 \uADF8\uAC70 \uC8FC\uC138\uC694!"
+      bonusCoins: 30

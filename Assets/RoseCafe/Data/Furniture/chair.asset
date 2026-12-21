@@ -19,5 +19,5 @@ MonoBehaviour:
   prefab: {fileID: 5830597797344096113, guid: b4c86c3e1a064664687e0cb31850cfee, type: 3}
   icon: {fileID: 21300000, guid: e05b534184a70b64f88ecf602edb7fd1, type: 3}
   needsAccess: 1
-  startingStock: 8
+  startingStock: 2
   price: 60

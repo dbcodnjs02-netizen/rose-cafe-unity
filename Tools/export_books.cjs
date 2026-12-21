@@ -14,9 +14,12 @@ const out = BOOKS.map((b) => ({
   scenes: Object.entries(b.scenes).map(([id, s]) => ({
     id, title: s.title, hidden: Boolean(s.hidden), prompt: s.prompt || '', memory: s.memory || '', ask: s.ask || '', money: s.money || 0, next: s.next || '',
     onStage: (s.cast || []).map((c) => c[0]),
+    bg: s.bg || '', fx: s.fx || '',
+    stage: (s.cast || []).map(([id, x, o = {}]) => ({ id, x, bottom: o.bottom ?? 5, size: o.size || 19, face: o.face || '' })),
+    spots: Object.entries(s.spots || {}).map(([id, p]) => ({ id, x: p.x, y: p.y, w: p.w, h: p.h })),
     step: s.hud ? (b.hud === 'day' ? s.hud.time : s.hud.place) : 0, party: (s.hud && s.hud.party) || [],
     lines: s.lines.map(([who, text]) => ({ who, text })),
-    choices: (s.choices || []).map((c) => ({ kind: c.kind, emotion: c.emotion || '', label: c.label, to: c.to || '', text: c.text || '' })),
+    choices: (s.choices || []).map((c) => ({ kind: c.kind, emotion: c.emotion || '', label: c.label, target: c.target || '', tag: c.tag || '', to: c.to || '', text: c.text || '' })),
   })),
 }));
 // 책마다 파일 하나: ProjectBuilder가 JsonUtility.FromJsonOverwrite로 BookDefinition 에셋에 그대로 덮어쓴다

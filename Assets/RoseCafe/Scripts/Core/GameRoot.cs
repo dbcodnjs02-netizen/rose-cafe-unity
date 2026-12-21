@@ -13,6 +13,9 @@ namespace RoseCafe
         [SerializeField] IsoCameraController cameraRig;
         [SerializeField] DecorateController decorate;
         [SerializeField] HudView hud;
+        [SerializeField] PlayerAvatar avatar;
+        [SerializeField] AvatarStudio studio;
+        [SerializeField] CustomerManager customers;
 
         SaveService saves;
 
@@ -22,9 +25,17 @@ namespace RoseCafe
         public IsoCameraController CameraRig => cameraRig;
         public DecorateController Decorate => decorate;
         public HudView Hud => hud;
+        public PlayerAvatar Avatar => avatar;
+        public AvatarStudio Studio => studio;
+        public CustomerManager Customers => customers;
+        /// <summary>가입과 캐릭터 만들기를 마쳤는가</summary>
+        public bool Created { get; private set; }
+        public CharacterLook Look { get; private set; } = new CharacterLook();
+        public int TutorialStep { get; private set; }
+        public bool TutorialDone { get; private set; }
         public PlayerProfile Profile { get; private set; }
         public BookShelf Shelf { get; private set; }
-        /// <summary>책 속 인물이 부르는 이름. 닉네임 입력은 다음 단계에서 붙인다.</summary>
+        /// <summary>점장 이름. 책 속 인물과 튜토리얼이 이 이름으로 부른다.</summary>
         public string Nickname { get; private set; } = "점장";
 
         void Start()
@@ -36,6 +47,11 @@ namespace RoseCafe
             Profile = new PlayerProfile(catalog.playerStart, data?.player);
             Shelf = new BookShelf(catalog.books, Profile, data);
             if (!string.IsNullOrEmpty(data?.nickname)) Nickname = data.nickname;
+            Created = data != null && data.created && !string.IsNullOrEmpty(data.nickname);
+            if (data?.look != null) Look = data.look.Clamped();
+            TutorialStep = data?.tutorialStep ?? 0;
+            TutorialDone = data != null && data.tutorialDone;
+            studio.SetLook(Look);
             foreach (var f in catalog.furniture) room.SetOwned(f.id, f.startingStock);
             if (data != null) foreach (var o in data.owned) room.SetOwned(o.id, o.count);
 
@@ -44,13 +60,46 @@ namespace RoseCafe
             if (data != null) Restore(data);
 
             world.Initialize(cameraRig);
+            avatar.Initialize(Look);
+            customers.Initialize(this, data);
             hud.Initialize(this);
             decorate.SetEditing(false);
+            hud.Tutorial.Initialize(this, (step, done) => { TutorialStep = step; TutorialDone = done; Save(); });
+            hud.Onboarding.Initialize(this);
+            hud.Recommend.Initialize(this);
+            hud.Bubbles.Initialize(this);
+            customers.Talk += hud.Recommend.Show;
+            if (!Created) hud.Onboarding.Show("", Look, CreateCharacter);
+            else if (!TutorialDone) hud.Tutorial.Begin(TutorialStep);
 
             room.Changed += Save;
             room.LayoutChanged += Save;
             Profile.Changed += Save;
             Shelf.Changed += Save;
+            customers.Changed += Save;
+        }
+
+        void Update()
+        {
+            // 책을 읽거나 다른 창이 열려 있는 동안 손님은 기다린다
+            customers.Hold = hud.Books.AnyOpen || hud.Recommend.Visible || hud.Album.Visible || hud.Onboarding.Visible;
+        }
+
+        /// <summary>가입을 마치면: 이름과 생김새를 저장하고 튜토리얼을 시작한다</summary>
+        public void CreateCharacter(string nickname, CharacterLook look)
+        {
+            Nickname = nickname;
+            SetLook(look);
+            Created = true;
+            Save();
+            if (!TutorialDone) hud.Tutorial.Begin(0);
+        }
+
+        public void SetLook(CharacterLook look)
+        {
+            Look = look.Clamped();
+            studio.SetLook(Look);
+            avatar.SetLook(Look);
         }
 
         void Restore(SaveData data)
@@ -69,8 +118,10 @@ namespace RoseCafe
         public void Save()
         {
             if (saves == null || Profile == null) return;
-            var data = new SaveData { player = Profile.Export(), layoutId = room.Layout.id, nickname = Nickname };
+            var data = new SaveData { player = Profile.Export(), layoutId = room.Layout.id, nickname = Nickname,
+                created = Created, look = Look.Copy(), tutorialStep = TutorialStep, tutorialDone = TutorialDone };
             Shelf.Export(data);
+            customers.Export(data);
             foreach (var (def, pose) in room.Export())
                 data.furniture.Add(new FurnitureSave { id = def.id, x = pose.cell.x, y = pose.cell.y, rotation = pose.rotation });
             foreach (var f in catalog.furniture) data.owned.Add(new OwnedSave { id = f.id, count = room.OwnedCount(f) });

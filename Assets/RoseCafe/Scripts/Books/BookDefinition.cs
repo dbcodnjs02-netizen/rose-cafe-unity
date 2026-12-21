@@ -7,8 +7,14 @@ namespace RoseCafe
     public enum ChoiceKind { Path, Emotion, Break, Try }
 
     [Serializable] public class StoryLine { public string who; [TextArea] public string text; }
-    [Serializable] public class StoryChoice { public string kind; public string emotion; public string label; public string to; [TextArea] public string text;
+    [Serializable] public class StoryChoice { public string kind; public string emotion; public string label;
+        [Tooltip("무대에서 눌러 고르는 대상: 인물 id 또는 spots의 id")] public string target; public string tag; public string to; [TextArea] public string text;
         public ChoiceKind Kind => kind == "emotion" ? ChoiceKind.Emotion : kind == "break" ? ChoiceKind.Break : kind == "try" ? ChoiceKind.Try : ChoiceKind.Path; }
+    /// <summary>무대 위 인물 하나. x는 가운데의 가로 위치(%), bottom은 바닥에서의 높이(%), size는 무대 너비에 대한 폭(%)</summary>
+    [Serializable] public class StageCast { public string id; public float x, bottom = 5, size = 19; public string face; }
+    /// <summary>무대에서 눌러 고르는 곳 (왼쪽 위 기준 %, 무대 크기 대비)</summary>
+    [Serializable] public class StageSpot { public string id; public float x, y, w, h; }
+
     [Serializable] public class StoryScene
     {
         public string id, title;
@@ -16,6 +22,10 @@ namespace RoseCafe
         public string prompt, memory, ask, next;
         public int money, step;
         public List<string> party = new List<string>();
+        [Tooltip("배경 그림 id (UI/Story/bg_<id>.png)")] public string bg;
+        [Tooltip("rain, rain-door, wind, glow")] public string fx;
+        public List<StageCast> stage = new List<StageCast>();
+        public List<StageSpot> spots = new List<StageSpot>();
         [Tooltip("장면에 나오는 인물 (me는 플레이어)")] public List<string> onStage = new List<string>();
         public List<StoryLine> lines = new List<StoryLine>();
         public List<StoryChoice> choices = new List<StoryChoice>();

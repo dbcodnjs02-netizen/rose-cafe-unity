@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea96bbf5c882ff49a0a0b40e6e80ba4, type: 3}
+  m_Name: Fox
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.RegularCustomerData
+  customerId: fox
+  characterName: "\uB8E8\uBE44"
+  species: "\uC5EC\uC6B0"
+  personality: "\uC601\uB9AC\uD558\uACE0 \uD638\uAE30\uC2EC\uC774 \uB9CE\uC544\uC694. \uC548 \uB9C8\uC154 \uBCF8 \uBA54\uB274\uBD80\uD130 \uCC3E\uC544\uC694."
+  characterPrefab: {fileID: 6852837191540901732, guid: 11290ebc721b2ae419f4fef369e4b1e4, type: 3}
+  profileImage: {fileID: 21300000, guid: 81ca918c47fd9a9468b8cb0f75ff7dcb, type: 3}
+  silhouette: {fileID: 21300000, guid: f00fb9f4f7385e149a3bc7ae7a9c0847, type: 3}
+  favoriteMenu: yuja
+  favoriteChance: 0.35
+  lovesNewMenu: 1
+  spawnWeight: 4
+  friendVisitBonus: 0
+  visitCooldown: 90
+  unlockCondition:
+    playerLevel: 1
+    served: 0
+  patienceMultiplier: 1
+  affinityMultiplier: 1
+  moveSpeedMultiplier: 1
+  dialogue:
+    greetings:
+    - id: fox_hi1
+      minLevel: 1
+      text: "\uC5EC\uAE30\uAC00 \uC18C\uBB38\uB09C \uADF8 \uCE74\uD398\uAD70\uC694? \uD081\uD081."
+    - id: fox_hi2
+      minLevel: 2
+      text: "\uC624\uB298\uC740 \uC0C8\uB85C\uC6B4 \uAC70 \uC5C6\uC5B4\uC694? \uAD81\uAE08\uD574\uC11C \uC654\uC5B4\uC694."
+    - id: fox_hi4
+      minLevel: 4
+      text: "\uC810\uC7A5\uB2D8, \uC7AC\uBC0C\uB294 \uC18C\uC2DD \uD558\uB098 \uBB3C\uC5B4 \uC654\uC5B4\uC694!"
+    - id: fox_hi6
+      minLevel: 6
+      text: "\uC138\uC0C1 \uAD6C\uACBD \uB2E4 \uD574 \uBD10\uB3C4 \uC5EC\uAE30\uAC00 \uC81C\uC77C \uC7AC\uBC0C\uC5B4\uC694."
+    specials:
+    - id: fox_sp3
+      minLevel: 3
+      text: "\uBA54\uB274\uD310 \uC21C\uC11C, \uC5B4\uC81C\uB791 \uB2EC\uB77C\uC84C\uC8E0? \uC800\uB294 \uB2E4 \uC54C\uC544\uC694."
+    - id: fox_sp5
+      minLevel: 5
+      text: "\uC81C \uBE44\uBC00 \uC218\uCCA9\uC5D0 \uC774 \uCE74\uD398\uB9CC \uC138 \uCABD\uC774\uC5D0\uC694."
+    favorite: "\uC720\uC790\uCC28! \uC0C1\uD07C\uD55C \uAC8C \uADC0 \uB05D\uAE4C\uC9C0 \uCC0C\uB9BF\uD574\uC694."
+    happy: "\uC624, \uC774 \uB9DB\uC740 \uC218\uCCA9\uC5D0 \uC801\uC5B4 \uB46C\uC57C\uACA0\uC5B4\uC694."
+    sad: "\uC74C, \uC608\uC0C1\uC774 \uBE57\uB098\uAC14\uB124\uC694. \uC774\uAC83\uB3C4 \uBC1C\uACAC\uC774\uC8E0."
+    timeout: "\uAD81\uAE08\uD55C \uAC8C \uB108\uBB34 \uB9CE\uC544\uC11C \uB354\uB294 \uBABB \uAE30\uB2E4\uB9AC\uACA0\uC5B4\uC694!"
+    leave: "\uC624\uB298\uB3C4 \uC0C8\uB85C\uC6B4 \uAC78 \uC54C\uC544 \uAC00\uC694!"
+    stories:
+    - id: fox_story1
+      minLevel: 4
+      title: "\uACE8\uBAA9 \uC9C0\uB3C4 \uB9CC\uB4DC\uB294 \uC5EC\uC6B0"
+      text: "\uB8E8\uBE44\uB294 \uC774 \uB3C4\uC2DC\uC758 \uACE8\uBAA9\uC744 \uBAA8\uB450 \uC9C0\uB3C4\uC5D0 \uADF8\uB9AC\uACE0 \uC788\uC5B4\uC694. \uC774\uB984 \uC5C6\uB294 \uACE8\uBAA9\uC5D0\uB294 \uAC70\uAE30\uC11C \uCC98\uC74C \uB9C8\uC2E0 \uC74C\uB8CC \uC774\uB984\uC744 \uBD99\uC778\uB300\uC694. \uCE74\uD398 \uB4B7\uACE8\uBAA9\uC740 \u2018\uC720\uC790\uAE38\u2019\uC774\uC5D0\uC694."
+    - id: fox_story2
+      minLevel: 6
+      title: "\uC9C0\uB3C4\uC758 \uD55C\uAC00\uC6B4\uB370"
+      text: "\uC644\uC131\uB41C \uC9C0\uB3C4\uB97C \uD3BC\uCE58\uB2C8 \uD55C\uAC00\uC6B4\uB370\uC5D0 \uC791\uC740 \uC7A5\uBBF8\uAC00 \uADF8\uB824\uC838 \uC788\uC5C8\uC5B4\uC694. \u201C\uBAA8\uB4E0 \uAE38\uC740 \uC5EC\uAE30\uC11C \uC2DC\uC791\uD558\uB294 \uAC78\uB85C \uD588\uC5B4\uC694.\u201D"
+    specialOrder:
+      minLevel: 5
+      chance: 0.35
+      line: "\uC0C8 \uBA54\uB274\uB3C4 \uC88B\uC9C0\uB9CC \uC624\uB298\uC740 \uC218\uCCA9 1\uB4F1, \uC0C1\uD07C\uD55C \uADF8\uAC78\uB85C \uD560\uB798\uC694!"
+      bonusCoins: 30

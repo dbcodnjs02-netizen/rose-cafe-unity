@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ea96bbf5c882ff49a0a0b40e6e80ba4, type: 3}
+  m_Name: Wolf
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.RegularCustomerData
+  customerId: wolf
+  characterName: "\uB8E8\uCE74"
+  species: "\uB291\uB300"
+  personality: "\uC870\uC6A9\uD558\uACE0 \uC2E0\uC911\uD574\uC694. \uB9C8\uC74C\uC744 \uC5F4\uBA74 \uB204\uAD6C\uBCF4\uB2E4 \uC790\uC8FC \uCC3E\uC544\uC640\uC694."
+  characterPrefab: {fileID: 4901916822258269426, guid: 6a851957aa16f904d8c977a85e5a79de, type: 3}
+  profileImage: {fileID: 21300000, guid: dda65932610dd864c9e5fa8a8c497aa9, type: 3}
+  silhouette: {fileID: 21300000, guid: d201fddf9b95f3c4aa1e032fa8a9075b, type: 3}
+  favoriteMenu: chamomile
+  favoriteChance: 0.35
+  lovesNewMenu: 0
+  spawnWeight: 4
+  friendVisitBonus: 1
+  visitCooldown: 90
+  unlockCondition:
+    playerLevel: 1
+    served: 0
+  patienceMultiplier: 1.2
+  affinityMultiplier: 1
+  moveSpeedMultiplier: 0.9
+  dialogue:
+    greetings:
+    - id: wolf_hi1
+      minLevel: 1
+      text: "\u2026\uC790\uB9AC, \uC788\uC2B5\uB2C8\uAE4C."
+    - id: wolf_hi2
+      minLevel: 2
+      text: "\uC870\uC6A9\uD574\uC11C \uC654\uC2B5\uB2C8\uB2E4."
+    - id: wolf_hi4
+      minLevel: 4
+      text: "\uBC1C\uAE38\uC774 \uC800\uC808\uB85C \uC774\uCABD\uC73C\uB85C \uC624\uB354\uAD70\uC694."
+    - id: wolf_hi6
+      minLevel: 6
+      text: "\uB2E4\uB140\uC654\uC2B5\uB2C8\uB2E4. \u2026\uC774 \uB9D0, \uD574 \uBCF4\uACE0 \uC2F6\uC5C8\uC2B5\uB2C8\uB2E4."
+    specials:
+    - id: wolf_sp3
+      minLevel: 3
+      text: "\uCC3D\uBC16\uC740 \uC81C\uAC00 \uBCF4\uACE0 \uC788\uACA0\uC2B5\uB2C8\uB2E4. \uD3B8\uD788 \uC77C\uD558\uC138\uC694."
+    - id: wolf_sp5
+      minLevel: 5
+      text: "\uBB34\uB9AC\uB97C \uB5A0\uB09C \uB4A4\uB85C, \uC774\uB807\uAC8C \uB9C8\uC74C \uD3B8\uD55C \uACF3\uC740 \uCC98\uC74C\uC785\uB2C8\uB2E4."
+    favorite: "\uCE90\uBAA8\uB9C8\uC77C\u2026 \uAE30\uC5B5\uD574 \uC8FC\uC168\uAD70\uC694."
+    happy: "\uC88B\uC740 \uB9DB\uC785\uB2C8\uB2E4."
+    sad: "\u2026\uAD1C\uCC2E\uC2B5\uB2C8\uB2E4."
+    timeout: "\uC624\uB298\uC740 \uC774\uB9CC \uAC00 \uBCF4\uACA0\uC2B5\uB2C8\uB2E4."
+    leave: "\uC798 \uB9C8\uC168\uC2B5\uB2C8\uB2E4. \uBB38\uB2E8\uC18D \uC798\uD558\uC138\uC694."
+    stories:
+    - id: wolf_story1
+      minLevel: 4
+      title: "\uBC24\uC758 \uB4F1\uB300\uC9C0\uAE30"
+      text: "\uB8E8\uCE74\uB294 \uAC15 \uB05D \uC791\uC740 \uB4F1\uB300\uB97C \uC9C0\uCF1C\uC694. \uBC30\uAC00 \uD55C \uCC99\uB3C4 \uC5C6\uB294 \uBC24\uC5D0\uB3C4 \uBD88\uC744 \uB044\uC9C0 \uC54A\uC544\uC694. \uB204\uAD70\uAC00 \uB3CC\uC544\uC62C \uAE38\uC744 \uC783\uC744\uAE4C \uBD10\uC694."
+    - id: wolf_story2
+      minLevel: 6
+      title: "\uB450 \uBC88 \uAE5C\uBE61\uC774\uB294 \uBD88\uBE5B"
+      text: "\uC694\uC998 \uB4F1\uB300 \uBD88\uBE5B\uC774 \uBC24\uB9C8\uB2E4 \uB450 \uBC88 \uAE5C\uBE61\uC5EC\uC694. \uB8E8\uCE74\uC5D0\uAC8C \uBB3C\uC73C\uB2C8 \uD55C\uCC38 \uB9CC\uC5D0 \uB300\uB2F5\uD588\uC5B4\uC694. \u201C\uC798 \uC790\uB77C\uB294 \uC778\uC0AC\uC785\uB2C8\uB2E4. \uCE74\uD398 \uCABD\uC73C\uB85C\uC694.\u201D"
+    specialOrder:
+      minLevel: 5
+      chance: 0.35
+      line: "\u2026\uAE34 \uBC24\uC774 \uB420 \uAC83 \uAC19\uC2B5\uB2C8\uB2E4. \uC81C\uAC00 \uB298 \uB9C8\uC2DC\uB294 \uAC83\uC73C\uB85C \uBD80\uD0C1\uB4DC\uB9BD\uB2C8\uB2E4."
+      bonusCoins: 30

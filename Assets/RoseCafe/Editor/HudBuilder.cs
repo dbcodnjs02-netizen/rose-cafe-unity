@@ -111,6 +111,7 @@ namespace RoseCafe.Editor
             var main = Stretch("Main Buttons", safe);
             var quest = Big("Quest", main, new Vector2(0, 0), new Vector2(34, 34), "Quest", "퀘스트", Butter);
             var books = Big("Books", main, new Vector2(0, 0), new Vector2(204, 34), "Book", "서가", new Color(.55f, .62f, .86f));
+            var albumButton = Big("Album", main, new Vector2(0, 0), new Vector2(374, 34), "Paw", "단골", new Color(.93f, .60f, .66f));
             var store = Big("Store", main, new Vector2(1, 0), new Vector2(-204, 34), "Store", "상점", Mint);
             var deco = Big("Decorate", main, new Vector2(1, 0), new Vector2(-34, 34), "Brush", "꾸미기", Coral);
 
@@ -135,12 +136,35 @@ namespace RoseCafe.Editor
             var nb = Label("Body", box, new Vector2(0, 24), new Vector2(640, 90), "", 34, Soft);
             var close = Pill("Close", box, new Vector2(220, 88), null, "알겠어요", Coral); ((RectTransform)close.transform).anchoredPosition = new Vector2(0, -108);
 
+            // 손님 말풍선 (가장 아래: 다른 창이 그 위를 덮는다)
+            var bubbleRoot = Stretch("Bubbles", go.transform);
+            var bubbles = bubbleRoot.gameObject.AddComponent<CustomerBubbles>();
+            ProjectBuilder.Set(bubbles, ("font", font), ("round", S("Round")), ("star", S("Star")), ("heart", S("Heart")));
+
             // 서가와 책 속 화면 (화면 요소는 BookPanelView가 시작할 때 만든다)
             var bookRoot = Stretch("Books", go.transform);
             var bookPanel = bookRoot.gameObject.AddComponent<BookPanelView>();
             ProjectBuilder.Set(bookPanel, ("font", font), ("round", S("Round")));
 
-            ProjectBuilder.Set(hud, ("booksButton", books), ("bookPanel", bookPanel), ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
+            // 단골 추천 창
+            var recommendRoot = Stretch("Recommend", go.transform);
+            var recommend = recommendRoot.gameObject.AddComponent<RecommendView>();
+            ProjectBuilder.Set(recommend, ("font", font), ("round", S("Round")), ("heart", S("Heart")));
+
+            // 단골 도감
+            var albumRoot = Stretch("Album", go.transform);
+            var album = albumRoot.gameObject.AddComponent<RegularAlbumView>();
+            ProjectBuilder.Set(album, ("font", font), ("round", S("Round")), ("heart", S("Heart")));
+
+            // 튜토리얼(맨 위)과 가입·캐릭터 만들기(그보다 위)
+            var tutorialRoot = Stretch("Tutorial", go.transform);
+            var tutorial = tutorialRoot.gameObject.AddComponent<TutorialView>();
+            ProjectBuilder.Set(tutorial, ("font", font), ("round", S("Round")));
+            var onboardingRoot = Stretch("Onboarding", go.transform);
+            var onboarding = onboardingRoot.gameObject.AddComponent<OnboardingView>();
+            ProjectBuilder.Set(onboarding, ("font", font), ("round", S("Round")));
+
+            ProjectBuilder.Set(hud, ("booksButton", books), ("albumButton", albumButton), ("album", album), ("bookPanel", bookPanel), ("onboarding", onboarding), ("tutorial", tutorial), ("bubbles", bubbles), ("recommend", recommend), ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
                 ("mainButtons", main.gameObject), ("decorateButton", deco), ("storeButton", store), ("questButton", quest),
                 ("decoratePanel", panel.gameObject), ("tray", tray.gameObject), ("cardRoot", cards), ("cardPrefab", card), ("doneButton", done),
                 ("actionBar", actions.gameObject), ("rotateButton", rotate), ("confirmButton", confirm), ("stashButton", stash), ("cancelButton", cancel),

@@ -1,0 +1,10 @@
+// Rose Cafe 웹 버전: Unity WebGL 빌드를 Cloudflare Workers 정적 파일(무료 등급)로 올린다.
+// 배포는 Tools/deploy_web.sh 로 한다. 서버 코드는 없다 (세이브는 브라우저 저장소에 남는다).
+{
+  "name": "rose-cafe",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../../Builds/WebGL",
+    "not_found_handling": "single-page-application"
+  }
+}

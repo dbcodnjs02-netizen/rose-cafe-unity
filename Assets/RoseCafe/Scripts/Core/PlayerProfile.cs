@@ -32,6 +32,8 @@ namespace RoseCafe
 
         public void AddGold(int amount) { Gold = Mathf.Max(0, Gold + amount); Changed?.Invoke(); }
 
+        public void AddGems(int amount) { if (amount == 0) return; Gems = Mathf.Max(0, Gems + amount); Changed?.Invoke(); }
+
         public bool TrySpendGold(int amount)
         {
             if (amount < 0 || Gold < amount) return false;

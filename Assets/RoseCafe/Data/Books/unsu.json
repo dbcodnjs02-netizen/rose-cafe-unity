@@ -89,6 +89,32 @@
     "me",
     "rickshaw"
    ],
+   "bg": "unsu-room",
+   "fx": "rain-door",
+   "stage": [
+    {
+     "id": "wife",
+     "x": 30,
+     "bottom": 10,
+     "size": 34,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 58,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rickshaw",
+     "x": 85,
+     "bottom": 5,
+     "size": 25,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 0,
    "party": [],
    "lines": [
@@ -114,6 +140,8 @@
      "kind": "path",
      "emotion": "",
      "label": "인력거를 끈다",
+     "target": "rickshaw",
+     "tag": "",
      "to": "s3",
      "text": ""
     },
@@ -121,6 +149,8 @@
      "kind": "path",
      "emotion": "",
      "label": "아내 곁에 잠깐 앉는다",
+     "target": "wife",
+     "tag": "",
      "to": "s2b",
      "text": ""
     },
@@ -128,6 +158,8 @@
      "kind": "break",
      "emotion": "",
      "label": "오늘은 집에 남는다",
+     "target": "",
+     "tag": "",
      "to": "",
      "text": "당신은 문을 닫고 아내 곁에 눕는다. 빗소리가 거꾸로 흐른다. 눈을 뜨니 다시 아침, 다시 문 앞이다."
     }
@@ -146,6 +178,25 @@
     "wife",
     "me"
    ],
+   "bg": "unsu-room",
+   "fx": "rain-door",
+   "stage": [
+    {
+     "id": "wife",
+     "x": 34,
+     "bottom": 10,
+     "size": 38,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 62,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
    "step": 0,
    "party": [],
    "lines": [
@@ -182,6 +233,40 @@
     "rickshaw",
     "student"
    ],
+   "bg": "unsu-street",
+   "fx": "rain",
+   "stage": [
+    {
+     "id": "me",
+     "x": 30,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rickshaw",
+     "x": 46,
+     "bottom": 5,
+     "size": 25,
+     "face": ""
+    },
+    {
+     "id": "student",
+     "x": 74,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [
+    {
+     "id": "home",
+     "x": 1,
+     "y": 30,
+     "w": 17,
+     "h": 44
+    }
+   ],
    "step": 1,
    "party": [],
    "lines": [
@@ -207,6 +292,8 @@
      "kind": "path",
      "emotion": "",
      "label": "일 원 오십 전에 손님을 태운다",
+     "target": "student",
+     "tag": "",
      "to": "s4",
      "text": ""
     },
@@ -214,6 +301,8 @@
      "kind": "break",
      "emotion": "",
      "label": "집 쪽으로 수레를 돌린다",
+     "target": "home",
+     "tag": "",
      "to": "",
      "text": "골목으로 들어서자 길이 종이처럼 접힌다. 등 뒤에서 같은 목소리가 들린다. “남대문 정거장까지 얼마요?”"
     }
@@ -231,6 +320,40 @@
    "onStage": [
     "me",
     "rider"
+   ],
+   "bg": "unsu-fork",
+   "fx": "rain",
+   "stage": [
+    {
+     "id": "me",
+     "x": 44,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rider",
+     "x": 62,
+     "bottom": 5,
+     "size": 32,
+     "face": ""
+    }
+   ],
+   "spots": [
+    {
+     "id": "alley",
+     "x": 3,
+     "y": 28,
+     "w": 24,
+     "h": 46
+    },
+    {
+     "id": "road",
+     "x": 76,
+     "y": 28,
+     "w": 22,
+     "h": 46
+    }
    ],
    "step": 2,
    "party": [],
@@ -253,6 +376,8 @@
      "kind": "path",
      "emotion": "",
      "label": "정거장으로 달린다",
+     "target": "road",
+     "tag": "",
      "to": "s5b",
      "text": ""
     },
@@ -260,6 +385,8 @@
      "kind": "path",
      "emotion": "",
      "label": "빗소리에 귀를 기울인다",
+     "target": "",
+     "tag": "",
      "to": "s4c",
      "text": ""
     },
@@ -267,6 +394,8 @@
      "kind": "break",
      "emotion": "",
      "label": "집 골목으로 꺾는다",
+     "target": "alley",
+     "tag": "",
      "to": "",
      "text": "대문에 손이 닿는 순간 글자들이 빗물에 번진다. 당신은 다시 채를 쥔 채 길 한복판에 서 있다."
     }
@@ -285,6 +414,25 @@
     "me",
     "rider"
    ],
+   "bg": "unsu-fork",
+   "fx": "rain",
+   "stage": [
+    {
+     "id": "me",
+     "x": 44,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rider",
+     "x": 62,
+     "bottom": 5,
+     "size": 32,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 2,
    "party": [],
    "lines": [
@@ -316,6 +464,25 @@
     "me",
     "rickshaw"
    ],
+   "bg": "unsu-station",
+   "fx": "rain",
+   "stage": [
+    {
+     "id": "me",
+     "x": 42,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rickshaw",
+     "x": 60,
+     "bottom": 5,
+     "size": 25,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 3,
    "party": [],
    "lines": [
@@ -347,6 +514,25 @@
     "me",
     "chisam"
    ],
+   "bg": "unsu-tavern",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "chisam",
+     "x": 66,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
    "step": 3,
    "party": [],
    "lines": [
@@ -376,6 +562,8 @@
      "kind": "emotion",
      "emotion": "죄책감",
      "label": "아침에 붙잡을 때 곁에 있을걸.",
+     "target": "",
+     "tag": "",
      "to": "s8",
      "text": "잔을 들수록 아침의 목소리가 또렷해진다."
     },
@@ -383,6 +571,8 @@
      "kind": "emotion",
      "emotion": "애틋함",
      "label": "혼자 누워 얼마나 추울까.",
+     "target": "",
+     "tag": "",
      "to": "s8",
      "text": "설렁탕을 사 가면, 일어나 앉을지도 모른다."
     },
@@ -390,6 +580,8 @@
      "kind": "emotion",
      "emotion": "허무함",
      "label": "이 돈이 다 무슨 소용이야.",
+     "target": "",
+     "tag": "",
      "to": "s8",
      "text": "벽에 맞고 떨어진 은전이 쨍하고 운다."
     }
@@ -409,6 +601,32 @@
     "me",
     "soup"
    ],
+   "bg": "unsu-night",
+   "fx": "rain-door",
+   "stage": [
+    {
+     "id": "wifeStill",
+     "x": 30,
+     "bottom": 10,
+     "size": 34,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 62,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "soup",
+     "x": 80,
+     "bottom": 6,
+     "size": 11,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 4,
    "party": [],
    "lines": [
@@ -430,6 +648,8 @@
      "kind": "emotion",
      "emotion": "죄책감",
      "label": "일찍 들어오라고 했는데.",
+     "target": "",
+     "tag": "",
      "to": "s9",
      "text": "그 말이 마지막 부탁이었다."
     },
@@ -437,6 +657,8 @@
      "kind": "emotion",
      "emotion": "애틋함",
      "label": "한 모금만, 한 모금만 먹이고 싶다.",
+     "target": "",
+     "tag": "",
      "to": "s9",
      "text": "그릇은 아직 따뜻하다."
     },
@@ -444,6 +666,8 @@
      "kind": "emotion",
      "emotion": "허무함",
      "label": "오늘의 행운이 전부 헛것이었다.",
+     "target": "",
+     "tag": "",
      "to": "s9",
      "text": "주머니 속 이 원 구십 전에 아무 무게가 없다."
     }
@@ -463,6 +687,32 @@
     "me",
     "soup"
    ],
+   "bg": "unsu-night",
+   "fx": "rain-door",
+   "stage": [
+    {
+     "id": "wifeStill",
+     "x": 34,
+     "bottom": 10,
+     "size": 38,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 58,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "soup",
+     "x": 78,
+     "bottom": 6,
+     "size": 11,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 4,
    "party": [],
    "lines": [

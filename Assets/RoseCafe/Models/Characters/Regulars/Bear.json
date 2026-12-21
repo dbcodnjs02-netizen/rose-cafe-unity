@@ -1,0 +1,85 @@
+{
+ "source": "Bear.blend",
+ "sha256": "fc70451abd5abe0dc0d045795a27ba0789d94e7103b7e9e684f79008c6435d99",
+ "height": 2.3319,
+ "quads": 902,
+ "bones": [
+  "Root",
+  "Body",
+  "Head",
+  "Ear.L",
+  "Ear.R",
+  "Arm.L",
+  "Arm.R",
+  "Tail.01",
+  "Foot.L",
+  "Foot.R"
+ ],
+ "whiskers": false,
+ "walk_units_per_second": 1.2,
+ "clips": {
+  "Idle": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.3879,
+   "ends_off_rest": 0
+  },
+  "Walk": {
+   "frames": 24,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.4263,
+   "ends_off_rest": 0
+  },
+  "Wait": {
+   "frames": 132,
+   "loop": true,
+   "min_z": -0.0011,
+   "max_z": 2.3985,
+   "ends_off_rest": 0
+  },
+  "Order": {
+   "frames": 45,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.3806,
+   "ends_off_rest": 0.0
+  },
+  "Happy": {
+   "frames": 36,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.6423,
+   "ends_off_rest": 0.0
+  },
+  "Disappointed": {
+   "frames": 54,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.3319,
+   "ends_off_rest": 0.0
+  },
+  "Leave": {
+   "frames": 27,
+   "loop": false,
+   "min_z": -0.0015,
+   "max_z": 2.3886,
+   "ends_off_rest": 0.0
+  },
+  "Sit": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0156,
+   "max_z": 2.403,
+   "ends_off_rest": 0
+  },
+  "Trait": {
+   "frames": 120,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.4053,
+   "ends_off_rest": 0.0
+  }
+ }
+}

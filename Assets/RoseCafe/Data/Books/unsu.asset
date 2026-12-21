@@ -71,6 +71,25 @@ MonoBehaviour:
     money: 0
     step: 0
     party: []
+    bg: unsu-room
+    fx: rain-door
+    stage:
+    - id: wife
+      x: 30
+      bottom: 10
+      size: 34
+      face: 
+    - id: me
+      x: 58
+      bottom: 5
+      size: 19
+      face: worried
+    - id: rickshaw
+      x: 85
+      bottom: 5
+      size: 25
+      face: 
+    spots: []
     onStage:
     - wife
     - me
@@ -88,16 +107,22 @@ MonoBehaviour:
     - kind: path
       emotion: 
       label: "\uC778\uB825\uAC70\uB97C \uB048\uB2E4"
+      target: rickshaw
+      tag: 
       to: s3
       text: 
     - kind: path
       emotion: 
       label: "\uC544\uB0B4 \uACC1\uC5D0 \uC7A0\uAE50 \uC549\uB294\uB2E4"
+      target: wife
+      tag: 
       to: s2b
       text: 
     - kind: break
       emotion: 
       label: "\uC624\uB298\uC740 \uC9D1\uC5D0 \uB0A8\uB294\uB2E4"
+      target: 
+      tag: 
       to: 
       text: "\uB2F9\uC2E0\uC740 \uBB38\uC744 \uB2EB\uACE0 \uC544\uB0B4 \uACC1\uC5D0 \uB215\uB294\uB2E4. \uBE57\uC18C\uB9AC\uAC00 \uAC70\uAFB8\uB85C \uD750\uB978\uB2E4. \uB208\uC744 \uB728\uB2C8 \uB2E4\uC2DC \uC544\uCE68, \uB2E4\uC2DC \uBB38 \uC55E\uC774\uB2E4."
   - id: s2b
@@ -110,6 +135,20 @@ MonoBehaviour:
     money: 0
     step: 0
     party: []
+    bg: unsu-room
+    fx: rain-door
+    stage:
+    - id: wife
+      x: 34
+      bottom: 10
+      size: 38
+      face: 
+    - id: me
+      x: 62
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
     onStage:
     - wife
     - me
@@ -133,6 +172,30 @@ MonoBehaviour:
     money: 80
     step: 1
     party: []
+    bg: unsu-street
+    fx: rain
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: rickshaw
+      x: 46
+      bottom: 5
+      size: 25
+      face: 
+    - id: student
+      x: 74
+      bottom: 5
+      size: 19
+      face: talk
+    spots:
+    - id: home
+      x: 1
+      y: 30
+      w: 17
+      h: 44
     onStage:
     - me
     - rickshaw
@@ -150,11 +213,15 @@ MonoBehaviour:
     - kind: path
       emotion: 
       label: "\uC77C \uC6D0 \uC624\uC2ED \uC804\uC5D0 \uC190\uB2D8\uC744 \uD0DC\uC6B4\uB2E4"
+      target: student
+      tag: 
       to: s4
       text: 
     - kind: break
       emotion: 
       label: "\uC9D1 \uCABD\uC73C\uB85C \uC218\uB808\uB97C \uB3CC\uB9B0\uB2E4"
+      target: home
+      tag: 
       to: 
       text: "\uACE8\uBAA9\uC73C\uB85C \uB4E4\uC5B4\uC11C\uC790 \uAE38\uC774 \uC885\uC774\uCC98\uB7FC \uC811\uD78C\uB2E4. \uB4F1 \uB4A4\uC5D0\uC11C \uAC19\uC740 \uBAA9\uC18C\uB9AC\uAC00 \uB4E4\uB9B0\uB2E4. \u201C\uB0A8\uB300\uBB38 \uC815\uAC70\uC7A5\uAE4C\uC9C0 \uC5BC\uB9C8\uC694?\u201D"
   - id: s4
@@ -167,6 +234,30 @@ MonoBehaviour:
     money: 0
     step: 2
     party: []
+    bg: unsu-fork
+    fx: rain
+    stage:
+    - id: me
+      x: 44
+      bottom: 5
+      size: 19
+      face: worried
+    - id: rider
+      x: 62
+      bottom: 5
+      size: 32
+      face: 
+    spots:
+    - id: alley
+      x: 3
+      y: 28
+      w: 24
+      h: 46
+    - id: road
+      x: 76
+      y: 28
+      w: 22
+      h: 46
     onStage:
     - me
     - rider
@@ -181,16 +272,22 @@ MonoBehaviour:
     - kind: path
       emotion: 
       label: "\uC815\uAC70\uC7A5\uC73C\uB85C \uB2EC\uB9B0\uB2E4"
+      target: road
+      tag: 
       to: s5b
       text: 
     - kind: path
       emotion: 
       label: "\uBE57\uC18C\uB9AC\uC5D0 \uADC0\uB97C \uAE30\uC6B8\uC778\uB2E4"
+      target: 
+      tag: 
       to: s4c
       text: 
     - kind: break
       emotion: 
       label: "\uC9D1 \uACE8\uBAA9\uC73C\uB85C \uAEBE\uB294\uB2E4"
+      target: alley
+      tag: 
       to: 
       text: "\uB300\uBB38\uC5D0 \uC190\uC774 \uB2FF\uB294 \uC21C\uAC04 \uAE00\uC790\uB4E4\uC774 \uBE57\uBB3C\uC5D0 \uBC88\uC9C4\uB2E4. \uB2F9\uC2E0\uC740 \uB2E4\uC2DC \uCC44\uB97C \uC954 \uCC44 \uAE38 \uD55C\uBCF5\uD310\uC5D0 \uC11C \uC788\uB2E4."
   - id: s4c
@@ -203,6 +300,20 @@ MonoBehaviour:
     money: 0
     step: 2
     party: []
+    bg: unsu-fork
+    fx: rain
+    stage:
+    - id: me
+      x: 44
+      bottom: 5
+      size: 19
+      face: worried
+    - id: rider
+      x: 62
+      bottom: 5
+      size: 32
+      face: 
+    spots: []
     onStage:
     - me
     - rider
@@ -224,6 +335,20 @@ MonoBehaviour:
     money: 210
     step: 3
     party: []
+    bg: unsu-station
+    fx: rain
+    stage:
+    - id: me
+      x: 42
+      bottom: 5
+      size: 19
+      face: worried
+    - id: rickshaw
+      x: 60
+      bottom: 5
+      size: 25
+      face: 
+    spots: []
     onStage:
     - me
     - rickshaw
@@ -245,6 +370,20 @@ MonoBehaviour:
     money: 0
     step: 3
     party: []
+    bg: unsu-tavern
+    fx: glow
+    stage:
+    - id: me
+      x: 34
+      bottom: 5
+      size: 19
+      face: worried
+    - id: chisam
+      x: 66
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
     onStage:
     - me
     - chisam
@@ -263,16 +402,22 @@ MonoBehaviour:
     - kind: emotion
       emotion: "\uC8C4\uCC45\uAC10"
       label: "\uC544\uCE68\uC5D0 \uBD99\uC7A1\uC744 \uB54C \uACC1\uC5D0 \uC788\uC744\uAC78."
+      target: 
+      tag: 
       to: s8
       text: "\uC794\uC744 \uB4E4\uC218\uB85D \uC544\uCE68\uC758 \uBAA9\uC18C\uB9AC\uAC00 \uB610\uB837\uD574\uC9C4\uB2E4."
     - kind: emotion
       emotion: "\uC560\uD2CB\uD568"
       label: "\uD63C\uC790 \uB204\uC6CC \uC5BC\uB9C8\uB098 \uCD94\uC6B8\uAE4C."
+      target: 
+      tag: 
       to: s8
       text: "\uC124\uB801\uD0D5\uC744 \uC0AC \uAC00\uBA74, \uC77C\uC5B4\uB098 \uC549\uC744\uC9C0\uB3C4 \uBAA8\uB978\uB2E4."
     - kind: emotion
       emotion: "\uD5C8\uBB34\uD568"
       label: "\uC774 \uB3C8\uC774 \uB2E4 \uBB34\uC2A8 \uC18C\uC6A9\uC774\uC57C."
+      target: 
+      tag: 
       to: s8
       text: "\uBCBD\uC5D0 \uB9DE\uACE0 \uB5A8\uC5B4\uC9C4 \uC740\uC804\uC774 \uCA0D\uD558\uACE0 \uC6B4\uB2E4."
   - id: s8
@@ -285,6 +430,25 @@ MonoBehaviour:
     money: 0
     step: 4
     party: []
+    bg: unsu-night
+    fx: rain-door
+    stage:
+    - id: wifeStill
+      x: 30
+      bottom: 10
+      size: 34
+      face: 
+    - id: me
+      x: 62
+      bottom: 5
+      size: 19
+      face: worried
+    - id: soup
+      x: 80
+      bottom: 6
+      size: 11
+      face: 
+    spots: []
     onStage:
     - wifeStill
     - me
@@ -300,16 +464,22 @@ MonoBehaviour:
     - kind: emotion
       emotion: "\uC8C4\uCC45\uAC10"
       label: "\uC77C\uCC0D \uB4E4\uC5B4\uC624\uB77C\uACE0 \uD588\uB294\uB370."
+      target: 
+      tag: 
       to: s9
       text: "\uADF8 \uB9D0\uC774 \uB9C8\uC9C0\uB9C9 \uBD80\uD0C1\uC774\uC5C8\uB2E4."
     - kind: emotion
       emotion: "\uC560\uD2CB\uD568"
       label: "\uD55C \uBAA8\uAE08\uB9CC, \uD55C \uBAA8\uAE08\uB9CC \uBA39\uC774\uACE0 \uC2F6\uB2E4."
+      target: 
+      tag: 
       to: s9
       text: "\uADF8\uB987\uC740 \uC544\uC9C1 \uB530\uB73B\uD558\uB2E4."
     - kind: emotion
       emotion: "\uD5C8\uBB34\uD568"
       label: "\uC624\uB298\uC758 \uD589\uC6B4\uC774 \uC804\uBD80 \uD5DB\uAC83\uC774\uC5C8\uB2E4."
+      target: 
+      tag: 
       to: s9
       text: "\uC8FC\uBA38\uB2C8 \uC18D \uC774 \uC6D0 \uAD6C\uC2ED \uC804\uC5D0 \uC544\uBB34 \uBB34\uAC8C\uAC00 \uC5C6\uB2E4."
   - id: s9
@@ -322,6 +492,25 @@ MonoBehaviour:
     money: 0
     step: 4
     party: []
+    bg: unsu-night
+    fx: rain-door
+    stage:
+    - id: wifeStill
+      x: 34
+      bottom: 10
+      size: 38
+      face: 
+    - id: me
+      x: 58
+      bottom: 5
+      size: 19
+      face: worried
+    - id: soup
+      x: 78
+      bottom: 6
+      size: 11
+      face: 
+    spots: []
     onStage:
     - wifeStill
     - me

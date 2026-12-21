@@ -65,6 +65,26 @@ namespace RoseCafe.Tests
         [UnityTest] public IEnumerator 화면_모음()
         {
             yield return Open();
+            // 처음: 가입 → 캐릭터 만들기 → 튜토리얼 첫 카드
+            var ob = game.Hud.Onboarding;
+            Assert.IsTrue(ob.SignupOpen);
+            ob.NameField.text = "채원"; yield return null;
+            yield return Shot("00a_signup", 1920, 1080);
+            ob.NextButton.onClick.Invoke(); yield return null;
+            yield return Shot("00b0_creator_outfit", 1920, 1080);
+            ob.Tab(2).onClick.Invoke(); yield return null;
+            yield return Shot("00b2_creator_eyes", 1920, 1080);
+            ob.Tab(3).onClick.Invoke(); yield return null;
+            yield return Shot("00b3_creator_mouth", 1920, 1080);
+            ob.Tab(1).onClick.Invoke(); ob.Option(3).onClick.Invoke(); yield return null; yield return null;
+            yield return Shot("00b_creator", 1920, 1080);
+            ob.DoneButton.onClick.Invoke(); yield return null;
+            yield return Shot("00c_tutorial_welcome", 1920, 1080);
+            game.Hud.Tutorial.NextButton.onClick.Invoke(); yield return null;
+            game.Hud.Tutorial.Advance(); game.Hud.Tutorial.Advance(); yield return null; yield return null;
+            yield return Shot("00d_tutorial_decorate", 1920, 1080);
+            game.Hud.Tutorial.SkipButton.onClick.Invoke(); yield return null;
+            for (int i = 0; i < 90; i++) yield return null; // 캐릭터가 조금 걷게
             Assert.AreEqual(0, game.Room.Placed.Count);
             yield return Shot("01_start_16x9", 1920, 1080);
 
@@ -75,7 +95,6 @@ namespace RoseCafe.Tests
             yield return Shot("02_decorate_valid", 1920, 1080);
             game.Hud.ConfirmButton.onClick.Invoke();
             game.Room.Place(Def("coffee_machine"), new GridPose(new Vector2Int(4, 7), 0));
-            game.Room.Place(Def("coffee_machine"), new GridPose(new Vector2Int(0, 7), 1));
 
             // 겹치는 자리(빨강)
             game.Hud.Cards.First(c => c.Definition.id == "table").Button.onClick.Invoke();
@@ -87,11 +106,11 @@ namespace RoseCafe.Tests
             yield return Shot("04_decorate_entrance", 1920, 1080);
             game.Hud.CancelButton.onClick.Invoke();
 
-            foreach (var (x, y) in new[] { (2, 3), (5, 3), (2, 0), (5, 0) })
+            foreach (var (x, y) in new[] { (5, 3) }) // 처음 보유한 테이블 1, 의자 2
             {
                 game.Room.Place(Def("table"), new GridPose(new Vector2Int(x, y + 1), 0));
-                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x - 1, y + 1), 1));
-                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x + 1, y + 1), 3));
+                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x - 1, y + 1), 3));
+                game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x + 1, y + 1), 1));
             }
             game.Hud.DoneButton.onClick.Invoke(); yield return null;
             int count = game.Room.Placed.Count;
@@ -129,7 +148,7 @@ namespace RoseCafe.Tests
             while (books.NextButton.gameObject.activeSelf) { books.NextButton.onClick.Invoke(); yield return null; }
             yield return Shot("15_story_choices", 1920, 1080);
             int brk = shelf.RunBook.Scene(shelf.Run.node).choices.FindIndex(c => c.Kind == ChoiceKind.Break);
-            books.VisibleChoices.ElementAt(brk).onClick.Invoke(); yield return null;
+            books.Choice(brk).onClick.Invoke(); yield return null;
             yield return Shot("16_story_torn", 1920, 1080);
             for (int guard = 0; !books.ResultOpen && guard < 300; guard++)
             {
@@ -143,6 +162,44 @@ namespace RoseCafe.Tests
             yield return Shot("19_result_phone_20x9", 2400, 1080);
             books.ResultClose.onClick.Invoke(); yield return null;
             yield return Shot("20_shelf_after", 1920, 1080);
+
+            // 오즈: 장소를 눌러 고르는 장면과 4:3 태블릿
+            var oz = shelf.Find("oz");
+            books.EnterButton(oz).onClick.Invoke(); yield return null;
+            if (books.NoticeOpen) { books.NoticeEnter.onClick.Invoke(); yield return null; }
+            Assert.IsTrue(books.StoryOpen);
+            while (books.NextButton.gameObject.activeSelf) { books.NextButton.onClick.Invoke(); yield return null; }
+            yield return Shot("21_oz_choices", 1920, 1080);
+            yield return Shot("22_oz_tablet_4x3", 2048, 1536);
+            yield return Shot("23_oz_phone_20x9", 2400, 1080);
+            books.LeaveButton.onClick.Invoke(); yield return null;
+
+            // 손님: 주문 말풍선 → 단골 이야기 → 추천 → 자리에 앉음
+            yield return Open();
+            var shop = game.Customers;
+            Customer guest = null, regular = null;
+            for (float until = Time.time + 30; guest == null && Time.time < until;) { guest = shop.Spawn(null, false); yield return null; }
+            Assert.NotNull(guest);
+            for (float until = Time.time + 60; guest.State != CustomerState.Waiting && Time.time < until;) yield return null;
+            for (float until = Time.time + 30; regular == null && Time.time < until;) { regular = shop.Spawn(game.Catalog.regulars[2]); yield return null; }
+            Assert.NotNull(regular);
+            for (float until = Time.time + 60; regular.State != CustomerState.Waiting && Time.time < until;) yield return null;
+            yield return Shot("24_customers", 1920, 1080);
+            shop.Tap(guest); shop.Tap(regular); yield return null;
+            var rec = game.Hud.Recommend;
+            Assert.IsTrue(rec.Visible);
+            yield return Shot("25_regular_talk", 1920, 1080);
+            rec.PickBook(regular.Ask.wantBookId); rec.PickDrink(regular.Ask.drinkId); yield return null;
+            yield return Shot("26_regular_picked", 1920, 1080);
+            yield return Shot("27_regular_phone_20x9", 2400, 1080);
+            yield return Shot("28_regular_tablet_4x3", 2048, 1536);
+            rec.SubmitButton.onClick.Invoke(); yield return null;
+            yield return Shot("29_regular_result", 1920, 1080);
+            rec.CloseButton.onClick.Invoke();
+            for (float until = Time.time + 60; regular.State != CustomerState.Sitting && Time.time < until;) yield return null;
+            game.CameraRig.ZoomAt(100f, new Vector2(Screen.width, Screen.height) * .5f);
+            game.CameraRig.MoveFocus(regular.transform.position);
+            yield return Shot("30_regular_sitting", 1920, 1080);
         }
     }
 }

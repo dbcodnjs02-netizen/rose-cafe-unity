@@ -150,7 +150,7 @@ namespace RoseCafe
 
         // ---- 길 찾기 (손님·직원용) ----
         /// <summary>from에서 to까지 빈 칸만 지나는 가장 짧은 길. 없으면 null.</summary>
-        public List<Vector2Int> FindPath(Vector2Int from, Vector2Int to)
+        public List<Vector2Int> FindPath(Vector2Int from, Vector2Int to, System.Func<Vector2Int, bool> avoid = null)
         {
             if (!IsWalkable(from) || !IsWalkable(to)) return null;
             var came = new Dictionary<Vector2Int, Vector2Int> { [from] = from };
@@ -169,7 +169,7 @@ namespace RoseCafe
                 foreach (var d in Sides)
                 {
                     var n = c + d;
-                    if (came.ContainsKey(n) || !IsWalkable(n)) continue;
+                    if (came.ContainsKey(n) || !IsWalkable(n) || (avoid != null && avoid(n))) continue;
                     came[n] = c;
                     queue.Enqueue(n);
                 }

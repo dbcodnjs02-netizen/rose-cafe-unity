@@ -1,0 +1,66 @@
+{
+ "source": "Rabbit_Trio_V2.blend",
+ "sha256": "3877c0d5a1333383ce96ebe0b36e2096fa9bffdc394909a5121c4272df44ed16",
+ "height": 2.742,
+ "quads": 674,
+ "tris": 2260,
+ "walk_units_per_second": 1.2,
+ "clips": {
+  "Idle": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.8261,
+   "ends_off_rest": 0
+  },
+  "Walk": {
+   "frames": 24,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.8475,
+   "ends_off_rest": 0
+  },
+  "Wait": {
+   "frames": 132,
+   "loop": true,
+   "min_z": 0.0,
+   "max_z": 2.7797,
+   "ends_off_rest": 0
+  },
+  "Order": {
+   "frames": 45,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.7984,
+   "ends_off_rest": 0.0
+  },
+  "Happy": {
+   "frames": 36,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 3.0216,
+   "ends_off_rest": 0.0
+  },
+  "Disappointed": {
+   "frames": 54,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.7528,
+   "ends_off_rest": 0.0
+  },
+  "Leave": {
+   "frames": 27,
+   "loop": false,
+   "min_z": 0.0,
+   "max_z": 2.8115,
+   "ends_off_rest": 0.0
+  },
+  "Sit": {
+   "frames": 96,
+   "loop": true,
+   "min_z": 0.0164,
+   "max_z": 2.8396,
+   "ends_off_rest": 0
+  }
+ }
+}

@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afa51063bfde7434eb13ce4706919e44, type: 3}
+  m_Name: StoryArt
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.StoryArt
+  backgrounds:
+  - id: oz-corn
+    sprite: {fileID: 21300000, guid: d9d79eb963edae54c8f34a8830ae951a, type: 3}
+  - id: oz-emerald
+    sprite: {fileID: 21300000, guid: ae63c15f314446247b6f5c0ef5a4ccea, type: 3}
+  - id: oz-forest
+    sprite: {fileID: 21300000, guid: 565a15eea6713904d842196939df1072, type: 3}
+  - id: oz-gulf
+    sprite: {fileID: 21300000, guid: 25c5536c825365040a3f890bd2511b7d, type: 3}
+  - id: oz-home
+    sprite: {fileID: 21300000, guid: c60201487f7212346bc8fd71e039cc6b, type: 3}
+  - id: oz-munchkin
+    sprite: {fileID: 21300000, guid: 33f1c70f0783f484bbccfbb81d8749ae, type: 3}
+  - id: oz-prairie
+    sprite: {fileID: 21300000, guid: b4c2cf573bc342943945ee87d8c8ad5a, type: 3}
+  - id: oz-south
+    sprite: {fileID: 21300000, guid: 14dabaab214ae6a4ebbf8e373451ecba, type: 3}
+  - id: unsu-fork
+    sprite: {fileID: 21300000, guid: 241dec9f8c5c4454bbb8f7a2e0f26351, type: 3}
+  - id: unsu-night
+    sprite: {fileID: 21300000, guid: 7c5de0e0a66bdb547a9ec4663f93e29f, type: 3}
+  - id: unsu-room
+    sprite: {fileID: 21300000, guid: e48f174bfa43a0041a5e863a7eba750a, type: 3}
+  - id: unsu-station
+    sprite: {fileID: 21300000, guid: d665250696d85d448ab4b1f1b15fe6b2, type: 3}
+  - id: unsu-street
+    sprite: {fileID: 21300000, guid: 322821f85cab61a4bbc173134e43886e, type: 3}
+  - id: unsu-tavern
+    sprite: {fileID: 21300000, guid: e9a2aa5d410713b41889f54d2c5d0295, type: 3}
+  cast:
+  - id: aunt_happy
+    sprite: {fileID: 21300000, guid: 6046cde5f81382c41b5235dacf1c153a, type: 3}
+  - id: aunt_idle
+    sprite: {fileID: 21300000, guid: 36d5f717a034aca47a942df98dfc3251, type: 3}
+  - id: aunt_talk
+    sprite: {fileID: 21300000, guid: 791531471c3d5064998c902de365b33d, type: 3}
+  - id: chisam_idle
+    sprite: {fileID: 21300000, guid: f3a6d4867c36d1b46b10c0a4fcad9d3b, type: 3}
+  - id: chisam_talk
+    sprite: {fileID: 21300000, guid: 5457b6b1eca2f984eaffd0bfb0ee1316, type: 3}
+  - id: chisam_worried
+    sprite: {fileID: 21300000, guid: 7e73c0bf60a37d048aaaccc72293f8ec, type: 3}
+  - id: glinda_happy
+    sprite: {fileID: 21300000, guid: c28e85137475bc14a90897dd878644a4, type: 3}
+  - id: glinda_idle
+    sprite: {fileID: 21300000, guid: 42f26e67c3de93949893374a48c1171b, type: 3}
+  - id: glinda_talk
+    sprite: {fileID: 21300000, guid: f860184548bb828489575214952b547b, type: 3}
+  - id: lion
+    sprite: {fileID: 21300000, guid: d08c0c43a522fb44c9230de7ff186949, type: 3}
+  - id: me_angry
+    sprite: {fileID: 21300000, guid: 815dd3ec54d778140a0f375f6ac89751, type: 3}
+  - id: me_happy
+    sprite: {fileID: 21300000, guid: 097f33e2539683344adcd0b49d6303b9, type: 3}
+  - id: me_idle
+    sprite: {fileID: 21300000, guid: d899a9996768d57449c8fad115ff7bd8, type: 3}
+  - id: me_talk
+    sprite: {fileID: 21300000, guid: 967563baa18d6714e95fc05667049b1d, type: 3}
+  - id: me_worried
+    sprite: {fileID: 21300000, guid: 842156846f136c944bfc13cd69b94f50, type: 3}
+  - id: northWitch_idle
+    sprite: {fileID: 21300000, guid: 9ac9584cf6e632e4ba34de6e460bce4a, type: 3}
+  - id: northWitch_talk
+    sprite: {fileID: 21300000, guid: 3a04d9e9bcb3cca48ba6440a82ed3251, type: 3}
+  - id: rickshaw
+    sprite: {fileID: 21300000, guid: aa94494bf11b23b4ebb16d041a27dd14, type: 3}
+  - id: rider
+    sprite: {fileID: 21300000, guid: 6c0fd2a33fe5be34592b83345382689e, type: 3}
+  - id: scarecrow
+    sprite: {fileID: 21300000, guid: c3e30de5575298d4680ae9aa1e9ce76d, type: 3}
+  - id: shoes
+    sprite: {fileID: 21300000, guid: 36057497ae07fa44d83b1356376269cd, type: 3}
+  - id: soup
+    sprite: {fileID: 21300000, guid: 6fdcff8579d700349b1b1fe7a4eb8e69, type: 3}
+  - id: student_idle
+    sprite: {fileID: 21300000, guid: dfaf1d68ffb99a2449e1163d26cc8666, type: 3}
+  - id: student_talk
+    sprite: {fileID: 21300000, guid: 447e021e0c7e1b04ca66cc0bffa91df1, type: 3}
+  - id: tinman
+    sprite: {fileID: 21300000, guid: 0db56de6a59fbbd4fb593b5793e77aa3, type: 3}
+  - id: toto
+    sprite: {fileID: 21300000, guid: 21eca2239ce837443bc43591e4f7a304, type: 3}
+  - id: wife
+    sprite: {fileID: 21300000, guid: 7a9ec6eff941fe543a4840d0a456b6b1, type: 3}
+  - id: wifeStill
+    sprite: {fileID: 21300000, guid: e2be56aad96cf554eb80a9d00b5dace1, type: 3}
+  - id: wizard_idle
+    sprite: {fileID: 21300000, guid: f54b74d92d551e848814056793005f23, type: 3}
+  - id: wizard_talk
+    sprite: {fileID: 21300000, guid: e42ff29ae64deb148a2372cb4005c50a, type: 3}
+  - id: wizard_worried
+    sprite: {fileID: 21300000, guid: 1212525e9adbaed4282a9d6ad7a62e2e, type: 3}

@@ -199,5 +199,19 @@ namespace RoseCafe.Tests
             CollectionAssert.AreEqual(new[] { "unsu", "oz" }, c.books.Select(b => b.id));
             Assert.AreEqual(9, c.books[0].scenes.Count); Assert.AreEqual(12, c.books[1].scenes.Count);
         }
+
+        [Test] public void 모든_장면에_배경과_인물_그림이_있고_고르는_대상이_무대에_있다()
+        {
+            var c = AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/RoseCafe/Data/GameCatalog.asset");
+            Assert.NotNull(c.storyArt);
+            foreach (var b in c.books) foreach (var s in b.scenes)
+            {
+                Assert.NotNull(c.storyArt.Background(s.bg), $"{b.id}/{s.id} 배경 {s.bg}");
+                foreach (var m in s.stage) Assert.NotNull(c.storyArt.Figure(m.id, m.face), $"{b.id}/{s.id} 인물 {m.id}");
+                foreach (var ch in s.choices) if (!string.IsNullOrEmpty(ch.target))
+                    Assert.IsTrue(s.stage.Any(m => m.id == ch.target) || s.spots.Any(p => p.id == ch.target), $"{b.id}/{s.id} 대상 {ch.target}");
+            }
+            Assert.NotNull(c.storyArt.Figure("me", "talk"), "내 캐릭터의 말하는 얼굴");
+        }
     }
 }

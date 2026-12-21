@@ -101,6 +101,25 @@
     "me",
     "toto"
    ],
+   "bg": "oz-prairie",
+   "fx": "wind",
+   "stage": [
+    {
+     "id": "me",
+     "x": 46,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "toto",
+     "x": 62,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 0,
    "party": [
     "toto"
@@ -136,6 +155,47 @@
     "northWitch",
     "shoes"
    ],
+   "bg": "oz-munchkin",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 17,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "toto",
+     "x": 31,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    },
+    {
+     "id": "northWitch",
+     "x": 47,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "shoes",
+     "x": 65,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    }
+   ],
+   "spots": [
+    {
+     "id": "road",
+     "x": 78,
+     "y": 60,
+     "w": 21,
+     "h": 38
+    }
+   ],
    "step": 0,
    "party": [
     "toto"
@@ -163,6 +223,8 @@
      "kind": "path",
      "emotion": "",
      "label": "노란 벽돌 길에 오른다",
+     "target": "road",
+     "tag": "",
      "to": "o2",
      "text": ""
     },
@@ -170,6 +232,8 @@
      "kind": "path",
      "emotion": "",
      "label": "은 구두를 자세히 살핀다",
+     "target": "shoes",
+     "tag": "",
      "to": "o1b",
      "text": ""
     },
@@ -177,6 +241,8 @@
      "kind": "break",
      "emotion": "",
      "label": "이 나라에 눌러산다",
+     "target": "",
+     "tag": "",
      "to": "",
      "text": "꽃 피는 마을에 짐을 푼다. 하룻밤 자고 나니 꽃도 사람도 색이 빠진다. 당신은 다시 노란 길 앞에 서 있다."
     }
@@ -196,6 +262,32 @@
     "toto",
     "northWitch"
    ],
+   "bg": "oz-munchkin",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 36,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "toto",
+     "x": 48,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    },
+    {
+     "id": "northWitch",
+     "x": 68,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [],
    "step": 0,
    "party": [
     "toto"
@@ -230,6 +322,32 @@
     "toto",
     "scarecrow"
    ],
+   "bg": "oz-corn",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "toto",
+     "x": 46,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    },
+    {
+     "id": "scarecrow",
+     "x": 66,
+     "bottom": 8,
+     "size": 24,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 1,
    "party": [
     "toto"
@@ -268,6 +386,32 @@
     "scarecrow",
     "tinman"
    ],
+   "bg": "oz-forest",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 26,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "scarecrow",
+     "x": 44,
+     "bottom": 5,
+     "size": 23,
+     "face": ""
+    },
+    {
+     "id": "tinman",
+     "x": 70,
+     "bottom": 6,
+     "size": 24,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 2,
    "party": [
     "toto",
@@ -296,6 +440,8 @@
      "kind": "emotion",
      "emotion": "소속감",
      "label": "같이 가요. 이제 우리 셋이에요.",
+     "target": "",
+     "tag": "",
      "to": "o4",
      "text": "양철 나무꾼이 도끼를 어깨에 메고 나란히 선다."
     },
@@ -303,6 +449,8 @@
      "kind": "emotion",
      "emotion": "용기",
      "label": "잃어버렸으면 찾으러 가면 돼요.",
+     "target": "",
+     "tag": "",
      "to": "o4",
      "text": "말하고 나니 당신도 덜 무섭다."
     },
@@ -310,6 +458,8 @@
      "kind": "emotion",
      "emotion": "집의 소중함",
      "label": "나도 두고 온 사람들이 보고 싶어요.",
+     "target": "",
+     "tag": "",
      "to": "o4",
      "text": "잿빛 들판의 작은 집이 떠오른다."
     }
@@ -329,6 +479,32 @@
     "toto",
     "lion"
    ],
+   "bg": "oz-forest",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 28,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "toto",
+     "x": 42,
+     "bottom": 4,
+     "size": 11,
+     "face": ""
+    },
+    {
+     "id": "lion",
+     "x": 70,
+     "bottom": 5,
+     "size": 32,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 2,
    "party": [
     "toto",
@@ -350,6 +526,8 @@
      "kind": "path",
      "emotion": "",
      "label": "토토 앞을 막아선다",
+     "target": "toto",
+     "tag": "",
      "to": "o4a",
      "text": ""
     },
@@ -357,6 +535,8 @@
      "kind": "path",
      "emotion": "",
      "label": "사자의 떨리는 눈을 본다",
+     "target": "lion",
+     "tag": "",
      "to": "o4b",
      "text": ""
     },
@@ -364,6 +544,8 @@
      "kind": "break",
      "emotion": "",
      "label": "혼자 숲 밖으로 달아난다",
+     "target": "",
+     "tag": "",
      "to": "",
      "text": "당신은 뒤돌아 뛴다. 아무리 뛰어도 나무들이 제자리다. 등 뒤에서 토토가 짖는다."
     }
@@ -382,6 +564,25 @@
     "me",
     "lion"
    ],
+   "bg": "oz-forest",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": "angry"
+    },
+    {
+     "id": "lion",
+     "x": 68,
+     "bottom": 5,
+     "size": 32,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 2,
    "party": [
     "toto",
@@ -418,6 +619,25 @@
     "me",
     "lion"
    ],
+   "bg": "oz-forest",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "lion",
+     "x": 68,
+     "bottom": 5,
+     "size": 32,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 2,
    "party": [
     "toto",
@@ -456,6 +676,39 @@
     "tinman",
     "me"
    ],
+   "bg": "oz-gulf",
+   "fx": "",
+   "stage": [
+    {
+     "id": "lion",
+     "x": 17,
+     "bottom": 18,
+     "size": 25,
+     "face": ""
+    },
+    {
+     "id": "scarecrow",
+     "x": 33,
+     "bottom": 18,
+     "size": 20,
+     "face": ""
+    },
+    {
+     "id": "tinman",
+     "x": 46,
+     "bottom": 18,
+     "size": 20,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 59,
+     "bottom": 18,
+     "size": 20,
+     "face": ""
+    }
+   ],
+   "spots": [],
    "step": 3,
    "party": [
     "toto",
@@ -486,6 +739,8 @@
      "kind": "path",
      "emotion": "",
      "label": "허수아비를 먼저 태운다",
+     "target": "scarecrow",
+     "tag": "허수아비",
      "to": "o6",
      "text": "“나는 떨어져도 안 다치니까요!” 지푸라기 친구가 먼저 건너고, 사자가 차례로 모두를 태운다."
     },
@@ -493,6 +748,8 @@
      "kind": "try",
      "emotion": "",
      "label": "양철 나무꾼을 먼저 태운다",
+     "target": "tinman",
+     "tag": "나무꾼",
      "to": "",
      "text": "나무꾼이 바위를 내려다보며 삐걱 떤다. 떨어져도 다치지 않을 친구는 없을까?"
     },
@@ -500,6 +757,8 @@
      "kind": "try",
      "emotion": "",
      "label": "내가 먼저 탄다",
+     "target": "me",
+     "tag": "나",
      "to": "",
      "text": "허수아비가 당신을 붙잡는다. “{name}, 당신은 떨어지면 큰일 나요! 나처럼 폭신하지 않잖아요.”"
     },
@@ -507,6 +766,8 @@
      "kind": "break",
      "emotion": "",
      "label": "여기서 길을 포기한다",
+     "target": "",
+     "tag": "",
      "to": "",
      "text": "돌아서자 노란 벽돌이 한 장씩 사라진다. 세 친구가 당신을 부른다. 다시 낭떠러지 앞이다."
     }
@@ -525,6 +786,25 @@
     "me",
     "wizard"
    ],
+   "bg": "oz-emerald",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "wizard",
+     "x": 68,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
    "step": 4,
    "party": [
     "toto",
@@ -572,6 +852,46 @@
     "me",
     "glinda"
    ],
+   "bg": "oz-south",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "scarecrow",
+     "x": 13,
+     "bottom": 5,
+     "size": 20,
+     "face": ""
+    },
+    {
+     "id": "tinman",
+     "x": 27,
+     "bottom": 5,
+     "size": 20,
+     "face": ""
+    },
+    {
+     "id": "lion",
+     "x": 46,
+     "bottom": 4,
+     "size": 25,
+     "face": ""
+    },
+    {
+     "id": "me",
+     "x": 65,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "glinda",
+     "x": 85,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
    "step": 5,
    "party": [
     "toto",
@@ -602,6 +922,8 @@
      "kind": "emotion",
      "emotion": "집의 소중함",
      "label": "잿빛 들판이라도, 내 집이니까.",
+     "target": "",
+     "tag": "",
      "to": "o9",
      "text": "화려한 나라보다 그 작은 집이 보고 싶다."
     },
@@ -609,6 +931,8 @@
      "kind": "emotion",
      "emotion": "소속감",
      "label": "우리는 떨어져 있어도 한편이야.",
+     "target": "",
+     "tag": "",
      "to": "o9",
      "text": "허수아비의 폭신한 품에서 짚 냄새가 난다."
     },
@@ -616,6 +940,8 @@
      "kind": "emotion",
      "emotion": "용기",
      "label": "이제는 어디서든 걸어갈 수 있어.",
+     "target": "",
+     "tag": "",
      "to": "o9",
      "text": "처음 이 길에 오르던 날보다 발이 단단하다."
     }
@@ -635,6 +961,32 @@
     "toto",
     "aunt"
    ],
+   "bg": "oz-home",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 40,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    },
+    {
+     "id": "toto",
+     "x": 52,
+     "bottom": 5,
+     "size": 11,
+     "face": ""
+    },
+    {
+     "id": "aunt",
+     "x": 70,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
    "step": 5,
    "party": [
     "toto"

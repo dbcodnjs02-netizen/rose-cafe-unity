@@ -30,4 +30,12 @@ MonoBehaviour:
   books:
   - {fileID: 11400000, guid: eaf4d8a1044bbb04192df88f18319c46, type: 2}
   - {fileID: 11400000, guid: 0d1358d70d454e94a928dadf17887f0a, type: 2}
+  storyArt: {fileID: 11400000, guid: a60e629c5ea5d1948b97fcee69ac90c7, type: 2}
+  regularSettings: {fileID: 11400000, guid: c56a8cc46978d5d44a97576e2b318aa0, type: 2}
+  regulars:
+  - {fileID: 11400000, guid: d3a35dbc1c2f61642bf35841d1181511, type: 2}
+  - {fileID: 11400000, guid: 81a468ba37e82bc4aac55191be2ebfc2, type: 2}
+  - {fileID: 11400000, guid: e084d8722bfa9bf42893b6069a20e8f4, type: 2}
+  - {fileID: 11400000, guid: 864729e522f26374583fb5134533bfed, type: 2}
+  - {fileID: 11400000, guid: 57c9bc2d544cf494eafa1460cd0b2f6c, type: 2}
   characters: []

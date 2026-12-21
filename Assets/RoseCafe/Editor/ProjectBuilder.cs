@@ -39,7 +39,7 @@ namespace RoseCafe.Editor
         public static void BuildAll()
         {
             layout = JsonUtility.FromJson<Layout>(File.ReadAllText(Root + "Data/SceneLayout.json"));
-            foreach (var d in new[] { "Prefabs/Shops", "Prefabs/Props", "Prefabs/Korea", "Prefabs/Cafe", "Prefabs/Environment", "Prefabs/Furniture", "Prefabs/Blocks", "Prefabs/UI", "Data/Furniture", "Data/Shops", "Settings", "UI/Icons" })
+            foreach (var d in new[] { "Prefabs/Shops", "Prefabs/Props", "Prefabs/Korea", "Prefabs/Cafe", "Prefabs/Environment", "Prefabs/Furniture", "Prefabs/Blocks", "Prefabs/UI", "Prefabs/Characters", "Data/Furniture", "Data/Shops", "Settings", "UI/Icons" })
                 Directory.CreateDirectory(Root + d);
             AssetDatabase.Refresh();
             ImportSettings();
@@ -52,8 +52,11 @@ namespace RoseCafe.Editor
             var furniture = BuildFurniture();
             var block = BuildBlock(shops);
             var catalog = BuildCatalog(shops, furniture, block);
+            var pip = CharacterBuilder.BuildPip();
+            var rabbits = AnimalBuilder.BuildRabbits();
+            RegularDataBuilder.Build(catalog, AnimalBuilder.BuildRegulars());
             var hud = HudBuilder.Build();
-            BuildScene(catalog, block, hud);
+            BuildScene(catalog, block, hud, pip, rabbits);
             PlayerConfig();
             AssetDatabase.SaveAssets();
             Debug.Log("[RoseCafe] 프로젝트 구성 완료");
@@ -64,6 +67,7 @@ namespace RoseCafe.Editor
         {
             foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { Root + "Models" }))
             {
+                if (CharacterBuilder.IsCharacterModel(AssetDatabase.GUIDToAssetPath(guid))) continue; // 캐릭터는 동작이 있어 따로 가져온다
                 var m = (ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
                 m.materialImportMode = ModelImporterMaterialImportMode.None;
                 m.importAnimation = m.importCameras = m.importLights = m.importBlendShapes = false;
@@ -79,9 +83,10 @@ namespace RoseCafe.Editor
             t.textureCompression = TextureImporterCompression.Uncompressed;
             t.SaveAndReimport();
             foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Root + "UI/Sprites" })) SpriteImport(AssetDatabase.GUIDToAssetPath(guid));
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { Root + "UI/Story" })) StoryImport(AssetDatabase.GUIDToAssetPath(guid));
         }
 
-        static void SpriteImport(string path)
+        internal static void SpriteImport(string path)
         {
             var s = (TextureImporter)AssetImporter.GetAtPath(path);
             s.textureType = TextureImporterType.Sprite; s.spriteImportMode = SpriteImportMode.Single; s.mipmapEnabled = true; s.alphaIsTransparency = true;
@@ -89,7 +94,33 @@ namespace RoseCafe.Editor
             s.SaveAndReimport();
         }
 
-        static T Asset<T>(string path) where T : ScriptableObject
+        /// <summary>책 속 그림: 화면에 크게 쓰므로 밉맵 없이, 휴대폰에서도 2048 이하</summary>
+        static void StoryImport(string path)
+        {
+            var s = (TextureImporter)AssetImporter.GetAtPath(path);
+            s.textureType = TextureImporterType.Sprite; s.spriteImportMode = SpriteImportMode.Single; s.mipmapEnabled = false; s.alphaIsTransparency = true;
+            s.filterMode = FilterMode.Bilinear; s.maxTextureSize = 2048; s.npotScale = TextureImporterNPOTScale.None;
+            s.spritePivot = new Vector2(.5f, 0); s.textureCompression = TextureImporterCompression.CompressedHQ;
+            s.SaveAndReimport();
+        }
+
+        static StoryArt BuildStoryArt()
+        {
+            var art = Asset<StoryArt>("Data/Books/StoryArt.asset");
+            art.backgrounds.Clear(); art.cast.Clear();
+            foreach (var guid in AssetDatabase.FindAssets("t:Sprite", new[] { Root + "UI/Story" }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                var name = System.IO.Path.GetFileNameWithoutExtension(path);
+                var e = new StoryArt.Entry { sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path) };
+                if (name.StartsWith("bg_")) { e.id = name.Substring(3); art.backgrounds.Add(e); }
+                else if (name.StartsWith("cast_")) { e.id = name.Substring(5); art.cast.Add(e); }
+            }
+            art.backgrounds.Sort((a, b) => string.CompareOrdinal(a.id, b.id)); art.cast.Sort((a, b) => string.CompareOrdinal(a.id, b.id));
+            return art;
+        }
+
+        internal static T Asset<T>(string path) where T : ScriptableObject
         {
             var a = AssetDatabase.LoadAssetAtPath<T>(Root + path);
             if (!a) { a = ScriptableObject.CreateInstance<T>(); AssetDatabase.CreateAsset(a, Root + path); }
@@ -206,10 +237,10 @@ namespace RoseCafe.Editor
         static List<FurnitureDefinition> BuildFurniture()
         {
             var rows = new[] {
-                ("table", "Furn_Table", "테이블", FurnitureCategory.Table, new Vector2Int(1, 1), 4, 120),
-                ("chair", "Furn_Chair", "의자", FurnitureCategory.Seat, new Vector2Int(1, 1), 8, 60),
-                ("counter", "Furn_Counter", "카운터", FurnitureCategory.Counter, new Vector2Int(3, 1), 2, 300),
-                ("coffee_machine", "Furn_CoffeeMachine", "커피머신", FurnitureCategory.Machine, new Vector2Int(1, 1), 2, 450),
+                ("table", "Furn_Table", "테이블", FurnitureCategory.Table, new Vector2Int(1, 1), 1, 120),
+                ("chair", "Furn_Chair", "의자", FurnitureCategory.Seat, new Vector2Int(1, 1), 2, 60),
+                ("counter", "Furn_Counter", "카운터", FurnitureCategory.Counter, new Vector2Int(3, 1), 1, 300),
+                ("coffee_machine", "Furn_CoffeeMachine", "커피머신", FurnitureCategory.Machine, new Vector2Int(1, 1), 1, 450),
             };
             var list = new List<FurnitureDefinition>();
             foreach (var (id, model, title, category, size, stock, price) in rows)
@@ -323,7 +354,7 @@ namespace RoseCafe.Editor
                 new ZoneRect(GridZone.Floor, 0, 0, 10, 9), new ZoneRect(GridZone.Entrance, 9, 4, 1, 2) };
             var start = Asset<PlayerStartData>("Data/PlayerStart.asset");
             var c = Asset<GameCatalog>("Data/GameCatalog.asset");
-            c.playerStart = start; c.layouts = new List<CafeLayoutDefinition> { l }; c.furniture = furniture; c.shops = shops; c.books = BuildBooks();
+            c.playerStart = start; c.layouts = new List<CafeLayoutDefinition> { l }; c.furniture = furniture; c.shops = shops; c.books = BuildBooks(); c.storyArt = BuildStoryArt();
             c.blocks = new List<MapBlockDefinition> { block };
             return c;
         }
@@ -348,7 +379,7 @@ namespace RoseCafe.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void BuildScene(GameCatalog catalog, MapBlockDefinition blockDefinition, GameObject hudPrefab)
+        static void BuildScene(GameCatalog catalog, MapBlockDefinition blockDefinition, GameObject hudPrefab, GameObject pip, List<GameObject> rabbits)
         {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             // 배경
@@ -398,8 +429,10 @@ namespace RoseCafe.Editor
             Set(decorate, ("room", room), ("view", view), ("cameraRig", rig), ("pointer", pointer));
             var hud = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab);
             var events = new GameObject("EventSystem", typeof(UnityEngine.EventSystems.EventSystem), typeof(UnityEngine.InputSystem.UI.InputSystemUIInputModule));
+            var (avatar, studio, customers) = CharacterBuilder.PlaceInScene(pip, rabbits, room, decorate);
             var root = systems.AddComponent<GameRoot>();
-            Set(root, ("catalog", catalog), ("room", room), ("world", world), ("cameraRig", rig), ("decorate", decorate), ("hud", hud.GetComponent<HudView>()));
+            Set(root, ("catalog", catalog), ("room", room), ("world", world), ("cameraRig", rig), ("decorate", decorate), ("hud", hud.GetComponent<HudView>()),
+                ("avatar", avatar), ("studio", studio), ("customers", customers));
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

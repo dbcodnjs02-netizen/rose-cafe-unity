@@ -19,7 +19,13 @@ namespace RoseCafe
         [SerializeField] Button storeButton;
         [SerializeField] Button questButton;
         [SerializeField] Button booksButton;
+        [SerializeField] Button albumButton;
+        [SerializeField] RegularAlbumView album;
         [SerializeField] BookPanelView bookPanel;
+        [SerializeField] OnboardingView onboarding;
+        [SerializeField] TutorialView tutorial;
+        [SerializeField] CustomerBubbles bubbles;
+        [SerializeField] RecommendView recommend;
         [Header("꾸미기")]
         [SerializeField] GameObject decoratePanel;
         [SerializeField] GameObject tray;
@@ -48,7 +54,13 @@ namespace RoseCafe
         public Button StoreButton => storeButton;
         public Button QuestButton => questButton;
         public Button BooksButton => booksButton;
+        public Button AlbumButton => albumButton;
+        public RegularAlbumView Album => album;
         public BookPanelView Books => bookPanel;
+        public OnboardingView Onboarding => onboarding;
+        public TutorialView Tutorial => tutorial;
+        public CustomerBubbles Bubbles => bubbles;
+        public RecommendView Recommend => recommend;
         public Button DoneButton => doneButton;
         public Button RotateButton => rotateButton;
         public Button ConfirmButton => confirmButton;
@@ -77,6 +89,8 @@ namespace RoseCafe
             questButton.onClick.AddListener(() => ShowNotice("퀘스트", "첫 손님이 오면 부탁이 생길 거예요."));
             bookPanel.Initialize(game);
             booksButton.onClick.AddListener(bookPanel.OpenShelf);
+            album.Initialize(game);
+            albumButton.onClick.AddListener(album.Open);
             noticeClose.onClick.AddListener(() => notice.SetActive(false));
             notice.SetActive(false);
 
