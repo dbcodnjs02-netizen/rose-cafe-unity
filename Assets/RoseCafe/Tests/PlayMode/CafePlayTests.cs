@@ -22,7 +22,7 @@ namespace RoseCafe.Tests
             base.Setup();
             mouse = InputSystem.AddDevice<Mouse>();
             save = Path.Combine(Path.GetTempPath(), "rosecafe_play_test.json");
-            if (File.Exists(save)) File.Delete(save);
+            Time.timeScale = 1; if (File.Exists(save)) File.Delete(save);
             SaveService.PathOverride = save;
             if (!TestContext.CurrentContext.Test.Name.Contains("가입")) WriteReadySave(save);
         }
@@ -359,6 +359,7 @@ namespace RoseCafe.Tests
             yield return Open();
             var shop = game.Customers; var bubbles = game.Hud.Bubbles;
             Assert.AreEqual(new[] { 1, 2, 1, 1 }, new[] { "table", "chair", "counter", "coffee_machine" }.Select(id => game.Room.OwnedCount(Def(id))).ToArray());
+            shop.AutoSpawn = false; // 부른 손님만
             Assert.IsNull(shop.Spawn(), "카운터가 없으면 오지 않는다");
             Assert.IsTrue(bubbles.HintVisible);
             Furnish();
@@ -372,17 +373,76 @@ namespace RoseCafe.Tests
             yield return null;
             int gold = game.Profile.Gold;
             yield return Click(bubbles.ButtonOf(c));
-            Assert.AreEqual(CustomerState.Preparing, c.State);
+            // 점장이 손님에게 가야 주문이 들어가고, 커피머신 앞에서만 음료가 만들어진다
+            var me = game.Avatar; float Gap(Vector3 a) { a -= me.transform.position; a.y = 0; return a.magnitude; }
+            Assert.AreEqual(CustomerState.Waiting, c.State); Assert.IsTrue(c.Called); yield return null;
+            Assert.IsFalse(bubbles.ButtonOf(c).interactable, "가는 동안 또 누를 수 없다");
+            yield return Until(() => c.State == CustomerState.Preparing, 30);
+            Assert.Less(Gap(c.transform.position), .75f, "손님 옆에서 주문을 받는다"); Assert.AreEqual(0, c.Progress);
             Assert.IsFalse(game.Hud.Recommend.Visible, "일반 손님에게는 추천하지 않는다");
-            yield return Until(() => c.State > CustomerState.Preparing, 10);
-            Assert.AreEqual(gold + CafeMenu.FindDrink(c.DrinkId).price, game.Profile.Gold);
+            yield return Until(() => c.Progress > 0, 30);
+            var machine = game.Room.Placed.First(p => p.Definition.id == "coffee_machine");
+            Assert.Less(Gap(machine.transform.position), 1.1f, "커피머신 앞에서 만든다"); Assert.IsFalse(me.Carrying);
+            yield return Until(() => c.Progress >= 1, 10);
+            Assert.IsTrue(me.Carrying, "음료를 들고 간다"); Assert.AreEqual(CustomerState.Preparing, c.State);
+            yield return Until(() => c.State > CustomerState.Preparing, 30);
+            Assert.Less(Gap(c.transform.position), .75f, "손님에게 직접 건넨다"); Assert.IsFalse(me.Carrying);
+            Assert.AreEqual(gold, game.Profile.Gold, "돈은 아직 받지 않았다");
             yield return Until(() => c.State == CustomerState.Sitting, 40);
+
+            // 다 마시면 계산하러 가야 돈을 받고, 그때까지 손님은 앉아서 기다린다
+            Time.timeScale = 4;
+            yield return Until(() => c.State == CustomerState.Paying, 30);
+            for (float t = Time.time + 6; Time.time < t;) yield return null;
+            Assert.AreEqual(CustomerState.Paying, c.State); Assert.AreEqual(gold, game.Profile.Gold); Assert.IsTrue(c.Appearance.Sitting);
+            Time.timeScale = 1; yield return null;
+            StringAssert.Contains("계산하기", bubbles.TextOf(c));
+            int price = CafeMenu.FindDrink(c.DrinkId).price;
+            yield return Click(bubbles.ButtonOf(c));
+            Assert.AreEqual(gold, game.Profile.Gold);
+            yield return Until(() => c.State == CustomerState.Leaving, 30);
+            Assert.AreEqual(gold + price, game.Profile.Gold); Assert.Less(Gap(c.transform.position), 1.1f, "자리로 가서 돈을 받는다");
+            yield return Until(() => c == null, 40);
+
+            // 다음 손님: 앉아 있을 때
+            c = shop.Spawn(null, false); yield return Until(() => c.State == CustomerState.Waiting, 40);
+            shop.Tap(c); yield return Until(() => c.State == CustomerState.Sitting, 60); gold = game.Profile.Gold;
 
             Assert.IsTrue(c.Appearance.Sitting);
             // 앉은 의자를 치우면 허공에 남지 않고 나간다
             foreach (var chair in game.Room.Placed.Where(p => p.Definition.id == "chair").ToList()) game.Room.Store(chair);
             Assert.AreEqual(CustomerState.Leaving, c.State); Assert.IsFalse(c.Appearance.Sitting);
+            Assert.Greater(game.Profile.Gold, gold, "이미 마신 음료 값은 내고 간다");
             yield return Until(() => c == null, 40);
+            Assert.IsNull(shop.Spawn(), "의자가 없으면 오지 않는다"); yield return null; yield return null;
+            StringAssert.Contains("의자", bubbles.HintText);
+        }
+
+        [UnityTest] public IEnumerator 의자가_다_차면_손님이_더_오지_않고_자리가_나면_다시_온다()
+        {
+            yield return Open(); Furnish();
+            var shop = game.Customers; shop.AutoSpawn = false; Time.timeScale = 3;
+            Customer a = null, b = null;
+            yield return Until(() => a ? a : a = shop.Spawn(null, false), 30);
+            yield return Until(() => b ? b : b = shop.Spawn(null, false), 30);
+            Assert.AreNotEqual(a.Seat, b.Seat, "들어올 때 서로 다른 의자를 맡는다"); Assert.IsFalse(shop.SeatLeft);
+            yield return Until(() => a.State == CustomerState.Waiting && b.State == CustomerState.Waiting, 40);
+            Assert.IsNull(shop.Spawn()); Assert.IsNull(shop.Spawn(shop.Regulars.All[0]), "단골도 자리가 없으면 오지 않는다");
+            shop.AutoSpawn = true;
+            for (float t = Time.time + 25; Time.time < t;) { Assert.AreEqual(2, shop.Customers.Count); yield return null; }
+            shop.AutoSpawn = false;
+            // 부른 순서대로 한 명씩
+            shop.Tap(b); shop.Tap(a); Assert.AreEqual(2, shop.JobCount);
+            yield return Until(() => b.State > CustomerState.Preparing, 40); Assert.LessOrEqual(a.State, CustomerState.Preparing);
+            yield return Until(() => a.State > CustomerState.Preparing, 40);
+            yield return Until(() => b.State == CustomerState.Paying, 40); Assert.IsNull(shop.Spawn(), "계산하기 전에는 자리가 비지 않는다");
+            // 계산 전에 게임을 꺼도 돈은 남는다
+            int gold = game.Profile.Gold, owed = shop.Customers.Sum(c => c.Owed); Assert.Greater(owed, 0); game.Save();
+            Assert.AreEqual(gold + owed, JsonUtility.FromJson<SaveData>(File.ReadAllText(save)).player.gold);
+            shop.Tap(b); yield return Until(() => b.State == CustomerState.Leaving, 40);
+            Assert.IsTrue(shop.SeatLeft); Customer next = null;
+            yield return Until(() => next ? next : next = shop.Spawn(null, false), 40);
+            Time.timeScale = 1;
         }
 
         [UnityTest] public IEnumerator 단골에게만_책과_음료를_추천하고_기록이_남는다()
@@ -398,7 +458,9 @@ namespace RoseCafe.Tests
             yield return Until(() => c.State == CustomerState.Waiting, 40);
             yield return null;
             yield return Click(game.Hud.Bubbles.ButtonOf(c));
-            Assert.IsTrue(rec.Visible); Assert.AreEqual(2, rec.BookCount);
+            Assert.IsFalse(rec.Visible, "점장이 가야 이야기를 듣는다");
+            yield return Until(() => rec.Visible, 30); yield return null;
+            Assert.AreEqual(2, rec.BookCount);
             StringAssert.Contains(c.Ask.clue, rec.Talk); StringAssert.Contains(c.Ask.moodLine, rec.Talk);
             Assert.IsFalse(rec.SubmitButton.interactable, "책과 음료를 모두 골라야 한다");
             yield return Click(c.Ask.wantBookId == null ? rec.HonestButton : rec.BookButton(c.Ask.wantBookId));
@@ -407,12 +469,13 @@ namespace RoseCafe.Tests
             int gold = game.Profile.Gold;
             yield return Click(rec.SubmitButton);
             Assert.IsTrue(rec.ResultOpen); Assert.AreEqual(RecommendKind.Match, rec.Last.Value.book); Assert.IsTrue(rec.Last.Value.drink);
-            Assert.AreEqual(gold + 100 + 30 + CafeMenu.FindDrink(c.Ask.drinkId).price, game.Profile.Gold);
+            Assert.AreEqual(100 + 30 + CafeMenu.FindDrink(c.Ask.drinkId).price, c.Owed); Assert.AreEqual(gold, game.Profile.Gold, "돈은 계산할 때 받는다");
             StringAssert.Contains("친밀도", rec.AffinityText); Assert.GreaterOrEqual(rec.Last.Value.affinity.Delta, 4);
             yield return Click(rec.CloseButton);
             Assert.IsFalse(rec.Visible);
-            yield return Until(() => c.State > CustomerState.Preparing, 10);
-            Assert.AreEqual(gold + rec.Last.Value.coins, game.Profile.Gold, "음료 값을 두 번 받지 않는다");
+            Time.timeScale = 3; yield return Until(() => c.State == CustomerState.Paying, 80); Assert.AreEqual(gold, game.Profile.Gold);
+            shop.Tap(c); yield return Until(() => c.State == CustomerState.Leaving, 40); Time.timeScale = 1;
+            Assert.AreEqual(gold + rec.Last.Value.coins, game.Profile.Gold, "한 번만 받는다");
 
             yield return Open();
             var saved = game.Customers.RecordOf(who);

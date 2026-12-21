@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RoseCafe
 {
-    public enum CustomerState { Entering, Waiting, Preparing, ToSeat, Sitting, Leaving }
+    public enum CustomerState { Entering, Waiting, Preparing, ToSeat, Sitting, Paying, Leaving }
 
     /// <summary>
     /// 매장 손님 한 명. 움직임만 맡고, 언제 어디로 갈지는 CustomerManager가 정한다.
@@ -35,10 +35,16 @@ namespace RoseCafe
         internal bool settled;
         internal bool unhappy;
         internal string afterServe;
+        /// <summary>점장을 불렀다: 말풍선을 눌러 차례를 기다리는 중</summary>
+        public bool Called { get; internal set; }
+        /// <summary>계산할 돈</summary>
+        public int Owed { get; internal set; }
         internal GameObject source; // 몸을 만든 프리팹 (풀의 열쇠)
 
         internal Vector2Int orderCell;
+        /// <summary>들어올 때 맡은 의자</summary>
         internal PlacedFurniture seat;
+        public PlacedFurniture Seat => seat;
         internal Vector3 seatAt;
         internal float timer;
         internal Vector2Int destination;

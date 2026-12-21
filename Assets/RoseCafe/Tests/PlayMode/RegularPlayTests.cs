@@ -23,7 +23,7 @@ namespace RoseCafe.Tests
             shop.AffinityChanged += (c, x) => { changes++; deltas[c.Regular.customerId] = x.Delta; };
             var names = new[] { "Idle", "Walk", "Wait", "Sit", "Order", "Happy", "Leave", "Disappointed", "Trait" };
             float low = 9, sitLow = 9, sitHigh = -9, near = 9; int frame = 0, rabbits = 0; Customer rabbit = null;
-            for (float until = Time.time + 300; Time.time < until;)
+            for (float until = Time.time + 420; Time.time < until;)
             {
                 if (todo.Count > 0 && (all.Count == 0 || !all[all.Count - 1] || all[all.Count - 1].State >= CustomerState.Waiting))
                 {
@@ -31,6 +31,7 @@ namespace RoseCafe.Tests
                     if (c) { todo.Dequeue(); all.Add(c); who[c] = next; seen[c] = new HashSet<string>(); talked[c] = new HashSet<string>(); Assert.IsNull(shop.Spawn(next), "같은 단골이 둘 오지 않는다"); }
                 }
                 else if (!rabbit && rabbits < 2) { rabbit = shop.Spawn(null, false); if (rabbit) { rabbits++; Assert.IsFalse(rabbit.IsRegular); } }
+                PayAll();
                 if (rabbit) { shop.Tap(rabbit); Assert.IsFalse(game.Hud.Bubbles.StarVisible(rabbit), "토끼에게는 별이 없다"); }
                 foreach (var c in all.Where(c => c))
                 {
@@ -47,10 +48,10 @@ namespace RoseCafe.Tests
                         int after = shop.RecordOf(c.Regular).affinity, gold = game.Profile.Gold;
                         Assert.AreEqual(0, shop.Recommend(c, c.Ask.wantBookId, c.Ask.drinkId).coins); Assert.AreEqual((after, gold), (shop.RecordOf(c.Regular).affinity, game.Profile.Gold), "두 번 세지 않는다");
                     }
-                    if (frame % 3 == 0) { float y = Lowest(body); if (c.State == CustomerState.Sitting) { sitLow = Mathf.Min(sitLow, y); sitHigh = Mathf.Max(sitHigh, y); } else low = Mathf.Min(low, y); }
+                    if (frame % 3 == 0) { float y = Lowest(body); if (c.Appearance.Sitting) { sitLow = Mathf.Min(sitLow, y); sitHigh = Mathf.Max(sitHigh, y); } else low = Mathf.Min(low, y); }
                 }
                 var live = shop.Customers;
-                Assert.LessOrEqual(live.Count, 3, "최대 손님 수");
+                Assert.LessOrEqual(live.Count(c => c.Seat), 2, "의자 수보다 많이 오지 않는다");
                 for (int i = 0; i < live.Count; i++) for (int j = i + 1; j < live.Count; j++) { var d = live[i].transform.position - live[j].transform.position; d.y = 0; near = Mathf.Min(near, d.magnitude); }
                 frame++;
                 if (todo.Count == 0 && all.All(c => !c) && !rabbit) break;
@@ -106,12 +107,11 @@ namespace RoseCafe.Tests
             Time.timeScale = 3;
             var bear = shop.Regulars.Find("bear"); var c = shop.Spawn(bear); shop.RecordOf(bear).affinity = 58;
             yield return Until(() => c.State == CustomerState.Waiting, 40);
-            shop.Tap(c); yield return null;
-            var rec = game.Hud.Recommend; Assert.IsTrue(rec.Visible); StringAssert.Contains("58 / 100", rec.AffinityText);
+            shop.Tap(c); var rec = game.Hud.Recommend; yield return Until(() => rec.Visible, 30); StringAssert.Contains("58 / 100", rec.AffinityText);
             rec.PickBook(c.Ask.wantBookId); rec.PickDrink(c.Ask.drinkId); yield return null; int gold = game.Profile.Gold;
             rec.SubmitButton.onClick.Invoke(); yield return null;
             int love = shop.RecordOf(bear).affinity; Assert.GreaterOrEqual(love, 62); StringAssert.Contains(love + " / 100", rec.AffinityText);
-            Assert.Greater(game.Profile.Gold, gold + rec.Last.Value.coins, "새 단계의 선물");
+            Assert.AreEqual(rec.Last.Value.coins, c.Owed, "음료와 책 값은 계산할 때 받는다"); Assert.Greater(game.Profile.Gold, gold, "새 단계의 선물은 바로");
             Assert.IsFalse(game.Hud.Bubbles.ToastVisible, "추천 창 위로 알림이 겹치지 않는다");
             rec.CloseButton.onClick.Invoke(); yield return null; yield return null;
             Assert.IsTrue(game.Hud.Bubbles.ToastVisible); StringAssert.Contains("친한 단골손님", game.Hud.Bubbles.ToastText); Assert.Greater(game.Hud.Bubbles.HeartCount, 0);
@@ -137,7 +137,7 @@ namespace RoseCafe.Tests
 
         [UnityTest, Timeout(170000)] public IEnumerator 촬영()
         {
-            yield return Open();
+            yield return Open(true);
             var shop = game.Customers; Customer c = null, d = null, r = null;
             Customer Get(string id) => shop.Spawn(shop.Regulars.Find(id));
             // 곰, 고양이, 토끼
@@ -150,19 +150,19 @@ namespace RoseCafe.Tests
             yield return Until(() => r ? r : r = shop.Spawn(null, false), 30); yield return Until(() => r.State == CustomerState.Waiting, 40); yield return Wait(4);
             game.CameraRig.ResetView(); yield return Shot("04_with_rabbit");
             // 모카: 단계가 오르는 추천
-            shop.RecordOf(c.Regular).affinity = 58; shop.Tap(c); yield return null;
+            shop.RecordOf(c.Regular).affinity = 58; shop.Tap(c); var rec = game.Hud.Recommend; yield return Until(() => rec.Visible, 30); yield return null;
             yield return Shot("05_talk");
-            var rec = game.Hud.Recommend; rec.PickBook(c.Ask.wantBookId); rec.PickDrink(c.Ask.drinkId); rec.SubmitButton.onClick.Invoke(); yield return null;
+            rec.PickBook(c.Ask.wantBookId); rec.PickDrink(c.Ask.drinkId); rec.SubmitButton.onClick.Invoke(); yield return null;
             yield return Shot("06_result");
             rec.CloseButton.onClick.Invoke(); yield return Wait(.75f);
             yield return Shot("07_hearts_toast");
             shop.Recommend(d, d.Ask.wantBookId == null ? "oz" : null, CafeMenu.Drinks.First(x => x.id != d.Ask.drinkId).id);
             shop.Tap(r);
-            yield return Until(() => d.State > CustomerState.Preparing, 10); yield return Wait(.9f);
+            yield return Until(() => d.State > CustomerState.Preparing, 60); yield return Wait(.9f);
             yield return Shot("08_cat_disappointed", d.transform.position, 100);
-            yield return Until(() => c.State == CustomerState.Sitting, 30); yield return Wait(.5f);
+            yield return Until(() => c.State >= CustomerState.Sitting, 30); yield return Wait(.5f);
             yield return Shot("09_bear_sitting", c.transform.position, 100);
-            Time.timeScale = 4; yield return Until(() => shop.Customers.Count == 0, 90); Time.timeScale = 1;
+            Time.timeScale = 4; yield return Until(() => { PayAll(); return shop.Customers.Count == 0; }, 150); Time.timeScale = 1;
             // 여우, 늑대, 강아지
             var three = new Customer[3]; var ids = new[] { "fox", "wolf", "puppy" };
             for (int i = 0; i < 3; i++)
@@ -172,7 +172,7 @@ namespace RoseCafe.Tests
             }
             game.CameraRig.ResetView(); yield return Shot("13_three");
             foreach (var x in three) shop.Recommend(x, x.Ask.wantBookId, x.Ask.drinkId);
-            yield return Until(() => three.Count(x => x && x.State == CustomerState.Sitting) >= 2, 40);
+            yield return Until(() => three.Count(x => x && x.Appearance.Sitting) >= 2, 90);
             yield return Shot("14_sitting", three[0].transform.position, 100);
             // 도감: 아직 못 만난 단골이 섞인 모습
             foreach (var (id, a) in new[] { ("bear", 64), ("fox", 100), ("puppy", 35) }) { var x = shop.Regulars.Find(id); shop.RecordOf(x).affinity = a - 2; shop.Regulars.Settle(x, VisitOutcome.Done); }

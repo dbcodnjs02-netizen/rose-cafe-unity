@@ -6,6 +6,7 @@ namespace RoseCafe
     /// <summary>
     /// 매장 안을 돌아다니는 내 캐릭터. 빈 바닥 칸 중 하나를 골라 걸어가고, 잠시 쉬었다가 또 걷는다.
     /// 가구가 길을 막으면 다시 길을 찾는다. 꾸미는 동안에는 그 자리에 서 있는다.
+    /// 손님을 맞을 때는 CustomerManager가 Approach로 부르고, 일이 끝나면 Release로 놓아준다.
     /// </summary>
     public class PlayerAvatar : MonoBehaviour
     {
@@ -15,6 +16,9 @@ namespace RoseCafe
         [SerializeField, Tooltip("매장에서의 크기 (프리팹 키 0.95m 기준). 귀엽게 보이도록 가구보다 조금 크게")] float scale = 1.35f;
         [SerializeField, Tooltip("걷는 속도 (m/초)")] float speed = .7f;
         [SerializeField, Tooltip("크기 1에서 걷기 동작이 1배로 재생되는 속도 (발이 미끄러지지 않게)")] float animationSpeed = .32f;
+        [SerializeField, Tooltip("손님에게 가거나 음료를 나를 때 걷는 속도 (m/초)")] float workSpeed = 1.25f;
+        [SerializeField, Tooltip("음료를 나를 때 손에 드는 컵")] GameObject cup;
+        [SerializeField] Renderer cupDrink;
         [SerializeField] Vector2 restSeconds = new Vector2(1.5f, 4f);
 
         readonly List<Vector2Int> path = new List<Vector2Int>();
@@ -28,6 +32,12 @@ namespace RoseCafe
         /// <summary>손님이 서 있거나 들어서는 칸인가 (CustomerManager가 정한다)</summary>
         public System.Func<Vector2Int, bool> Taken { get; set; }
         bool stepping; // path[0]으로 발을 뗐다
+        bool working, squeeze; // 일하는 중 / 길이 막혀 비집고 지나간다
+        float blocked;
+        /// <summary>이만큼 길이 막히면 손님 사이를 비집고 간다 (일이 영영 멈추지 않게)</summary>
+        const float MaxBlocked = 3;
+        public bool Working => working;
+        public bool Carrying => cup && cup.activeSelf;
         public bool Occupies(Vector2Int c) => isActiveAndEnabled && (cell == c || (stepping && path.Count > 0 && path[0] == c));
 
         public void Initialize(CharacterLook look, int seed = 0)
@@ -38,6 +48,73 @@ namespace RoseCafe
             room.Changed += Repath;
             room.LayoutChanged += Repath;
             Spawn();
+        }
+
+        /// <summary>
+        /// goals 중 가장 가까운 칸으로 일하러 간다. 매 프레임 부르고, 도착해 lookAt을 바라보면 true.
+        /// 갈 수 있는 칸이 하나도 없으면(가구로 막힘) 그 자리에서 한 것으로 친다.
+        /// </summary>
+        public bool Approach(List<Vector2Int> goals, Vector3 lookAt)
+        {
+            working = true;
+            if (path.Count > 0 && goals.Contains(path[path.Count - 1])) return false;
+            if (goals.Contains(cell))
+            {
+                var off = World(cell) - transform.position; off.y = 0;
+                if (off.sqrMagnitude > .0025f) { path.Clear(); path.Add(cell); stepping = false; return false; }
+                path.Clear(); stepping = false; blocked = 0; squeeze = false;
+                return Face(lookAt);
+            }
+            List<Vector2Int> best = Shortest(goals, Taken);
+            if (best == null)
+            {
+                blocked += Time.deltaTime;
+                if (path.Count > 0) return false; // 가던 걸음은 마저 걷는다
+                if (blocked < MaxBlocked) return false;
+                best = Shortest(goals, null); squeeze = true;
+                if (best == null) { blocked = 0; squeeze = false; return Face(lookAt); }
+            }
+            blocked = 0;
+            best.RemoveAt(0); path.Clear(); stepping = false; path.AddRange(best);
+            return false;
+        }
+
+        List<Vector2Int> Shortest(List<Vector2Int> goals, System.Func<Vector2Int, bool> avoid)
+        {
+            List<Vector2Int> best = null;
+            foreach (var g in goals)
+            {
+                if (avoid != null && avoid(g)) continue;
+                var p = room.Grid.FindPath(cell, g, avoid);
+                if (p != null && p.Count > 1 && (best == null || p.Count < best.Count)) best = p;
+            }
+            return best;
+        }
+
+        bool Face(Vector3 point)
+        {
+            var d = point - transform.position; d.y = 0;
+            if (d.sqrMagnitude < 1e-4f) return true;
+            var look = Quaternion.LookRotation(d);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, look, 540 * Time.deltaTime);
+            return Quaternion.Angle(transform.rotation, look) < 2;
+        }
+
+        /// <summary>일이 끝났다. 다시 매장을 돌아다닌다.</summary>
+        public void Release()
+        {
+            if (!working) return;
+            working = squeeze = false; blocked = 0; path.Clear(); stepping = false;
+            restUntil = Time.time + 1; Carry(null);
+        }
+
+        /// <summary>음료를 손에 든다. null이면 내려놓는다.</summary>
+        public void Carry(Color? drink)
+        {
+            if (!cup) return;
+            cup.SetActive(drink.HasValue);
+            if (!drink.HasValue || !cupDrink) return;
+            var block = new MaterialPropertyBlock(); block.SetColor("_BaseColor", drink.Value); cupDrink.SetPropertyBlock(block);
         }
 
         void OnDestroy()
@@ -95,7 +172,7 @@ namespace RoseCafe
             if (path.Count == 0 || editing)
             {
                 appearance.SetWalking(false);
-                if (!editing && Time.time >= restUntil)
+                if (!editing && !working && Time.time >= restUntil)
                 {
                     var free = FreeFloor();
                     free.Remove(cell);
@@ -104,7 +181,7 @@ namespace RoseCafe
                 }
                 return;
             }
-            if (!stepping && Taken != null && Taken(path[0]))
+            if (!stepping && !squeeze && Taken != null && Taken(path[0]))
             {
                 // 손님이 앞에 있으면 돌아가고, 길이 없으면 잠깐 쉬었다가 다른 곳으로 간다
                 var around = room.Grid.FindPath(cell, path[path.Count - 1], Taken);
@@ -113,10 +190,11 @@ namespace RoseCafe
                 around.RemoveAt(0); path.AddRange(around);
             }
             stepping = true;
-            appearance.SetWalking(true, speed / (animationSpeed * scale));
+            float pace = working ? workSpeed : speed;
+            appearance.SetWalking(true, pace / (animationSpeed * scale));
             var target = World(path[0]);
             var to = target - transform.position; to.y = 0;
-            float step = speed * Time.deltaTime;
+            float step = pace * Time.deltaTime;
             if (to.sqrMagnitude > 1e-6f) transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(to), 1 - Mathf.Exp(-12 * Time.deltaTime));
             if (to.magnitude <= step)
             {

@@ -176,7 +176,7 @@ namespace RoseCafe.Tests
 
             // 손님: 주문 말풍선 → 단골 이야기 → 추천 → 자리에 앉음
             yield return Open();
-            var shop = game.Customers;
+            var shop = game.Customers; shop.AutoSpawn = false;
             Customer guest = null, regular = null;
             for (float until = Time.time + 30; guest == null && Time.time < until;) { guest = shop.Spawn(null, false); yield return null; }
             Assert.NotNull(guest);
@@ -185,9 +185,10 @@ namespace RoseCafe.Tests
             Assert.NotNull(regular);
             for (float until = Time.time + 60; regular.State != CustomerState.Waiting && Time.time < until;) yield return null;
             yield return Shot("24_customers", 1920, 1080);
-            shop.Tap(guest); shop.Tap(regular); yield return null;
+            shop.Tap(guest); shop.Tap(regular);
             var rec = game.Hud.Recommend;
-            Assert.IsTrue(rec.Visible);
+            for (float until = Time.time + 60; !rec.Visible && Time.time < until;) yield return null;
+            Assert.IsTrue(rec.Visible); yield return null;
             yield return Shot("25_regular_talk", 1920, 1080);
             rec.PickBook(regular.Ask.wantBookId); rec.PickDrink(regular.Ask.drinkId); yield return null;
             yield return Shot("26_regular_picked", 1920, 1080);

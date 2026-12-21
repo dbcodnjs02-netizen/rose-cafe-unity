@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace RoseCafe
 {
     /// <summary>
-    /// 손님 머리 위 말풍선. 일반 손님: [음료 이름 · 주문 받기], 단골: 별과 [이야기 듣기], 준비 중: 진행 막대.
+    /// 손님 머리 위 말풍선. 일반 손님: [음료 이름 · 주문 받기], 단골: 별과 [이야기 듣기], 다 마신 손님: [계산하기 · 금액]. 누르면 점장이 가고, 그동안 무엇을 하는지 보여 준다.
     /// 단골이 말하면 대사 풍선이 가장 위에 뜬다. 돈을 받으면 +금액이, 친밀도가 오르면 하트가 떠오르고, 단계가 오르면 아래 가운데에 알린다. 손님이 올 수 없으면 위쪽에 이유를 알려 준다.
     /// </summary>
     public class CustomerBubbles : RuntimePanel
@@ -158,7 +158,8 @@ namespace RoseCafe
         void Show(Customer c, Bubble b, bool blocked)
         {
             bool waiting = c.State == CustomerState.Waiting, preparing = c.State == CustomerState.Preparing;
-            bool on = !blocked && (waiting || preparing);
+            bool paying = c.State == CustomerState.Paying;
+            bool on = !blocked && (waiting || preparing || paying);
             bool talking = !blocked && b.line != null && Time.time < b.speakUntil;
             b.star.gameObject.SetActive(!blocked && c.IsRegular);
             b.speechBox.gameObject.SetActive(talking);
@@ -181,15 +182,17 @@ namespace RoseCafe
             Position(b.rt, c.Head, new Vector2(0, 14));
             if (!on) return;
             var drink = CafeMenu.FindDrink(c.DrinkId);
-            b.button.interactable = waiting;
+            b.button.interactable = (waiting || paying) && !c.Called;
             // 같은 막대를 준비 중에는 진행, 기다리다 지칠 때는 남은 인내심으로 쓴다 (둘은 함께 나오지 않는다)
-            bool tired = waiting && c.PatienceLeft < .5f;
-            b.fill.gameObject.SetActive(preparing || tired);
+            bool making = preparing && c.Progress > 0 && c.Progress < 1, tired = waiting && !c.Called && c.PatienceLeft < .5f;
+            b.fill.gameObject.SetActive(making || tired);
             b.fill.fillAmount = preparing ? c.Progress : c.PatienceLeft * 2;
             b.fill.color = preparing ? Mint : Color.white;
             b.dot.color = drink != null ? drink.color : Grey;
-            b.dot.gameObject.SetActive(!c.IsRegular || preparing);
-            if (preparing) { b.bg.color = Paper; b.text.text = (drink?.name ?? "음료") + " 준비 중"; b.text.color = Brown; }
+            b.dot.gameObject.SetActive(preparing || (waiting && !c.IsRegular));
+            if (preparing) { b.bg.color = Paper; b.text.text = (drink?.name ?? "음료") + (c.Progress <= 0 ? " 만들러 가요" : c.Progress < 1 ? " 만드는 중" : " 가져가요"); b.text.color = Brown; }
+            else if (c.Called) { b.bg.color = Paper; b.text.text = !manager.Attending(c) ? "차례를 기다려요" : paying ? "계산하러 가는 중" : "점장이 가는 중"; b.text.color = Brown; }
+            else if (paying) { b.bg.color = Mint; b.text.text = "계산하기 · " + c.Owed; b.text.color = Color.white; }
             else if (c.IsRegular) { b.bg.color = Coral; b.text.text = "이야기 듣기"; b.text.color = Color.white; }
             else { b.bg.color = Butter; b.text.text = (drink?.name ?? "음료") + " · 주문 받기"; b.text.color = Color.white; }
         }
@@ -257,7 +260,7 @@ namespace RoseCafe
             var dotRt = Rect("Dot", brt, new Vector2(30, 30), new Vector2(0, .5f), new Vector2(20, 0));
             b.dot = Img(dotRt, Grey); b.dot.pixelsPerUnitMultiplier = 6;
             b.text = Label("Text", brt, "", 28, Color.white, new Vector2(270, 60)); b.text.rectTransform.anchoredPosition = new Vector2(14, 0);
-            b.button = brt.gameObject.AddComponent<Button>(); b.button.targetGraphic = b.bg; b.button.navigation = new Navigation { mode = Navigation.Mode.None };
+            b.button = brt.gameObject.AddComponent<Button>(); b.button.targetGraphic = b.bg; var tint = b.button.colors; tint.disabledColor = Color.white; tint.fadeDuration = .06f; b.button.colors = tint; b.button.navigation = new Navigation { mode = Navigation.Mode.None };
             b.star = Rect("Star", b.rt, new Vector2(50, 50), new Vector2(.5f, 0));
             var ring = Img(b.star, Cream); ring.pixelsPerUnitMultiplier = 1.7f;
             Icon("Icon", b.star, star, Butter, new Vector2(38, 38));

@@ -119,7 +119,7 @@ namespace RoseCafe
                 source ? $"\n찾던 이야기는 아직 서가에 없는 『{source.title}』이었어요." : "";
             string drinkLine = res.drink ? $"{drink.name}, 지금 딱 이게 필요했어요." : $"기분에는 {drink.name}가 더 맞았을 거예요.";
             resultTitle.text = bookLine;
-            resultBody.text = $"{answer}\n{drinkLine}\n\n+{res.coins} 코인" + (res.xp > 0 ? $"   +{res.xp} 경험치" : "") + $"   친밀도 {res.affinity.Delta:+0;-0;+0}";
+            resultBody.text = $"{answer}\n{drinkLine}\n\n계산할 때 +{res.coins} 코인" + (res.xp > 0 ? $"   +{res.xp} 경험치" : "") + $"   친밀도 {res.affinity.Delta:+0;-0;+0}";
             if (res.favorite && !res.failed) resultBody.text = $"“{customer.Regular.dialogue.favorite}”\n" + resultBody.text.TrimStart('\n');
             ShowAffinity(res.affinity.after);
             jobText.text = game.Customers.Regulars.LevelInfo(customer.Regular).title;
@@ -200,7 +200,7 @@ namespace RoseCafe
             resultTitle.rectTransform.anchoredPosition = new Vector2(0, 170);
             resultBody = Label("Body", result, "", 30, Soft, new Vector2(1400, 220)); resultBody.horizontalOverflow = HorizontalWrapMode.Wrap;
             resultBody.rectTransform.anchoredPosition = new Vector2(0, 10);
-            close = Pill("Close", result, "음료 내 드리기", Coral, new Vector2(340, 96)); Place(close, new Vector2(.5f, 0), new Vector2(0, 0));
+            close = Pill("Close", result, "음료 만들러 가기", Coral, new Vector2(340, 96)); Place(close, new Vector2(.5f, 0), new Vector2(0, 0));
             close.onClick.AddListener(Close);
             result.gameObject.SetActive(false);
         }

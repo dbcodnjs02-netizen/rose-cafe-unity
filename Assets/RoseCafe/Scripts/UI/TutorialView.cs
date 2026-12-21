@@ -62,7 +62,7 @@ namespace RoseCafe
             steps.Add(new Step { text = "이 카페의 진짜 보물은 책이에요. [서가]를 열어 보세요.", target = () => R(hud.BooksButton), done = () => books.ShelfOpen || books.StoryOpen });
             steps.Add(new Step { text = "책을 골라 [들어가기]를 누르면 이야기 속으로 들어가요.", target = () => R(books.FirstEnterButton), done = () => books.StoryOpen, cardY = -180 });
             steps.Add(new Step { text = "책 속에서는 점장님이 주인공이에요. 화면을 눌러 넘기고, 고를 때는 그림 속 인물이나 장소를 눌러요. 원작에 없는 행동을 하면 페이지가 찢어져요!", next = true, cardY = -300 });
-            steps.Add(new Step { text = "끝까지 겪은 책은 서가에 꽂혀요. 카운터와 커피머신을 놓으면 손님이 찾아오고, 단골에게는 고민에 맞는 책과 기분에 맞는 음료를 추천해 줄 수 있어요!", next = true, cardY = -300 });
+            steps.Add(new Step { text = "끝까지 겪은 책은 서가에 꽂혀요. 카운터, 커피머신, 테이블과 의자를 놓으면 손님이 와요. 말풍선을 누르면 점장님이 직접 가서 주문을 받고, 다 마시면 계산하러 가요!", next = true, cardY = -300 });
         }
 
         /// <summary>from 단계부터 시작한다 (이어 하기)</summary>
