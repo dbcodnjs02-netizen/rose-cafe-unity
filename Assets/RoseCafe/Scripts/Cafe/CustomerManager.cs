@@ -37,7 +37,7 @@ namespace RoseCafe
     /// 부른 순서대로 하나씩 한다 (jobs).
     /// 누가 올지는 비율로 정한다(기본: 토끼 80%, 단골 다섯 4%씩). 단골은 [이야기 듣기]로 고민과 기분을 듣고 책과 음료를 추천받는다.
     /// 단골의 기록과 친밀도는 RegularBook이 맡는다.
-    /// Lv.2부터(튜토리얼 뒤) 일반 손님 중 일부는 단골 후보로 와서 찾는 책 이야기를 한다. 누가 오고 무엇을 물을지는 Bestseller 에이전트가 정한다 (QuizDesk).
+    /// 튜토리얼이 끝나면(Lv.1부터) 일반 손님 중 일부는 단골 후보로 와서 찾는 책 이야기를 한다. 누가 오고 무엇을 물을지는 Bestseller 에이전트가 정한다 (QuizDesk).
     /// 직원(StaffRules)은 점장처럼 직접 걸어 다니며 일반 손님의 주문과 모든 손님의 계산을 알아서 맡는다.
     /// 꾸미는 동안과 책을 읽는 동안에는 모두 멈춘다 (Paused).
     /// </summary>
@@ -52,7 +52,7 @@ namespace RoseCafe
         [SerializeField, Tooltip("커피머신 앞에서 음료를 만드는 시간 (초)")] float prepareSeconds = 2.5f;
         [SerializeField, Tooltip("주문을 받거나 돈을 받을 때 손님 앞에 머무는 시간 (초)")] float talkSeconds = .5f;
         [SerializeField, Min(0), Tooltip("일반 손님의 계산을 마칠 때 받는 경험치")] int guestExperience = 10;
-        [SerializeField, Min(1), Tooltip("단골 후보(책 추천 문제)가 오기 시작하는 레벨")] int quizLevel = 2;
+        [SerializeField, Min(1), Tooltip("단골 후보(책 추천 문제)가 오기 시작하는 레벨")] int quizLevel = 1;
         [SerializeField, Range(0, 1), Tooltip("일반 손님이 단골 후보로 올 확률")] float candidateChance = .3f;
         [SerializeField] Vector2 sitSeconds = new Vector2(10, 16);
         [SerializeField] float scale = 1.25f, speed = .7f, animationSpeed = .32f;
@@ -226,7 +226,7 @@ namespace RoseCafe
             if (regular != null)
             {
                 Regulars.Arrive(regular);
-                c.Ask = RegularTalk.Make(regular, RecordOf(regular), game.Shelf.Books, game.Shelf.Record, rnd, Unlocks.Menu(game.Catalog, game.Profile.Level));
+                c.Ask = RegularTalk.Make(regular, RecordOf(regular), game.Shelf.Books, game.Shelf.Record, rnd, Unlocks.Menu(game.Catalog, game.Profile.Level), Quiz?.Agent);
                 c.DrinkId = c.Ask.drinkId;
             }
             else { var menu = Unlocks.Menu(game.Catalog, game.Profile.Level); c.DrinkId = menu[rnd.Next(menu.Count)].id; c.orderLine = rnd.Next(OrderLines.Length); }
@@ -457,6 +457,7 @@ namespace RoseCafe
         {
             if (c == null || !c.IsRegular || c.settled || c.State != CustomerState.Waiting) return default;
             var res = RegularTalk.Judge(c.Ask, book, drink, game.Shelf.Find, id => game.Shelf.Level(game.Shelf.Find(id)), game.Profile.ExperienceToNext);
+            RegularTalk.Tell(Quiz?.Agent, c.Ask, c.Regular, game.Shelf.Find, book, res.BookOk);
             var rec = RecordOf(c.Regular);
             if (res.BookOk) rec.books++;
             if (res.drink) rec.drinks++;

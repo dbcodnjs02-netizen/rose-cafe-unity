@@ -24,6 +24,8 @@ namespace RoseCafe
         public string moodLine;
         /// <summary>친한 단골의 특별 주문 (맞히면 돈을 더 준다)</summary>
         public bool special;
+        /// <summary>Bestseller 에이전트가 이 이야기를 고른 이유 (에이전트 없이 만들면 빈칸)</summary>
+        public string why = "", agentKind = "";
         /// <summary>고를 수 있는 책 (내 서가에서 ★1 이상)</summary>
         public List<string> options = new List<string>();
     }
@@ -57,7 +59,38 @@ namespace RoseCafe
         static T Any<T>(IList<T> list, System.Random r) => list[r.Next(list.Count)];
 
         /// <summary>오늘의 이야기를 만든다. level(book)은 내 서가의 ★ 수, record(book)은 본 장면과 얻은 감정, menu는 지금 만들 수 있는 음료.</summary>
-        public static RegularAsk Make(RegularCustomerData who, RegularSave played, IReadOnlyList<BookDefinition> books, Func<BookDefinition, BookRecord> record, System.Random r, IReadOnlyList<Drink> menu = null)
+        public static RegularAsk Make(RegularCustomerData who, RegularSave played, IReadOnlyList<BookDefinition> books, Func<BookDefinition, BookRecord> record, System.Random r, IReadOnlyList<Drink> menu = null, Quiz.AgentState agent = null)
+        {
+            var ask = MakeAll(who, played, books, record, r, menu, agent);
+            Trim(ask, books, agent, r);
+            return ask;
+        }
+
+        /// <summary>추천 화면에 한 번에 보이는 책 보기 수 ("아직 맞는 책이 없어요" 버튼은 따로)</summary>
+        public const int MaxOptions = 3;
+
+        /// <summary>
+        /// 서가의 책이 많으면 보기를 MaxOptions권으로 줄인다. 정답 책은 꼭 넣고, 에이전트가 기억하는 '이 책과 헷갈렸던 책'을 먼저,
+        /// 나머지는 무작위로 채운다. 보기 순서는 서가 순서라서 정답 자리로 답을 알 수 없다.
+        /// </summary>
+        static void Trim(RegularAsk ask, IReadOnlyList<BookDefinition> books, Quiz.AgentState agent, System.Random r)
+        {
+            if (ask.options.Count <= MaxOptions) return;
+            var keep = new List<string>();
+            if (!string.IsNullOrEmpty(ask.wantBookId) && ask.options.Contains(ask.wantBookId)) keep.Add(ask.wantBookId);
+            var mem = agent?.regulars?.Find(m => m.key == (ask.wantBookId ?? Quiz.RegularAgent.None));
+            if (mem != null)
+                foreach (var c in mem.confused.OrderByDescending(c => c.count))
+                {
+                    var b = books.FirstOrDefault(x => x && $"『{x.title}』" == c.title);
+                    if (b && ask.options.Contains(b.id) && !keep.Contains(b.id) && keep.Count < MaxOptions) keep.Add(b.id);
+                }
+            var rest = ask.options.Where(id => !keep.Contains(id)).ToList();
+            while (keep.Count < MaxOptions && rest.Count > 0) { int i = r.Next(rest.Count); keep.Add(rest[i]); rest.RemoveAt(i); }
+            ask.options = ask.options.Where(keep.Contains).ToList();
+        }
+
+        static RegularAsk MakeAll(RegularCustomerData who, RegularSave played, IReadOnlyList<BookDefinition> books, Func<BookDefinition, BookRecord> record, System.Random r, IReadOnlyList<Drink> menu, Quiz.AgentState agent)
         {
             var owned = new List<BookDefinition>();
             var unowned = new List<BookDefinition>();
@@ -71,6 +104,8 @@ namespace RoseCafe
             var order = who.dialogue.specialOrder;
             if (played.events.Contains(RegularBook.SpecialOrderEvent) && !string.IsNullOrEmpty(order.line) && menu.Contains(CafeMenu.FindDrink(who.favoriteMenu)) && r.NextDouble() < order.chance)
             { ask.special = true; ask.drinkId = who.favoriteMenu; ask.moodLine = order.line; }
+
+            if (agent != null && Agentic(ask, who, owned, unowned, record, agent, r)) return ask;
 
             bool stranger = owned.Count == 0 || (unowned.Count > 0 && r.NextDouble() < StrangerChance);
             if (stranger && unowned.Count > 0)
@@ -102,6 +137,46 @@ namespace RoseCafe
                 ask.clueKind = "scene"; ask.sceneId = sc.id; ask.clue = sc.ask;
             }
             return ask;
+        }
+
+        /// <summary>책 하나에서 플레이어가 받을 수 있는 단서: 서가의 책은 직접 본 장면과 얻은 감정, 없는 책은 숨은 장면을 뺀 장면</summary>
+        static Quiz.ShelfChoice Choice(BookDefinition b, BookRecord rec, bool owned)
+        {
+            var c = new Quiz.ShelfChoice { key = owned ? b.id : Quiz.RegularAgent.None, title = b.title };
+            if (!owned) { c.scenes = b.scenes.FindAll(s => !s.hidden && !string.IsNullOrEmpty(s.ask)).ConvertAll(s => s.id); return c; }
+            var seen = b.scenes.FindAll(s => !string.IsNullOrEmpty(s.ask) && rec != null && rec.scenes.Contains(s.id));
+            if (seen.Count == 0) seen = b.scenes.FindAll(s => !s.hidden && !string.IsNullOrEmpty(s.ask));
+            c.scenes = seen.ConvertAll(s => s.id);
+            c.feels = b.emotionAsks.FindAll(p => Felt(p, rec)).ConvertAll(p => p.line);
+            return c;
+        }
+
+        /// <summary>Bestseller 에이전트가 책과 단서를 정한다. 서가에 없는 책은 하나를 골라 '없는 책' 한 항목으로 본다.</summary>
+        static bool Agentic(RegularAsk ask, RegularCustomerData who, List<BookDefinition> owned, List<BookDefinition> unowned, Func<BookDefinition, BookRecord> record, Quiz.AgentState agent, System.Random r)
+        {
+            var choices = owned.ConvertAll(b => Choice(b, record(b), true));
+            BookDefinition stranger = unowned.Count > 0 ? Any(unowned, r) : null;
+            if (stranger) choices.Add(Choice(stranger, null, false));
+            var plan = Quiz.RegularAgent.Plan(agent, who.characterName + "님", choices, r.NextDouble);
+            if (plan == null) return false;
+            var book = plan.key == Quiz.RegularAgent.None ? stranger : owned.Find(b => b.id == plan.key);
+            ask.wantBookId = plan.key == Quiz.RegularAgent.None ? null : book.id;
+            ask.sourceBookId = book.id;
+            ask.clueKind = plan.clueKind;
+            if (plan.clueKind == "scene") { var sc = book.scenes.Find(s => s.id == plan.clue); ask.sceneId = sc.id; ask.clue = sc.ask; }
+            else ask.clue = plan.clue;
+            ask.why = plan.why; ask.agentKind = plan.kind;
+            return true;
+        }
+
+        /// <summary>추천 결과를 에이전트에게 알린다</summary>
+        public static void Tell(Quiz.AgentState agent, RegularAsk ask, RegularCustomerData who, Func<string, BookDefinition> find, string pickedBook, bool ok)
+        {
+            if (agent == null || string.IsNullOrEmpty(ask.why)) return;
+            var src = find(ask.sourceBookId);
+            var plan = new Quiz.RegularPlan { key = ask.wantBookId ?? Quiz.RegularAgent.None, title = src ? src.title : ask.sourceBookId, clueKind = ask.clueKind, clue = ask.clueKind == "scene" ? ask.sceneId : ask.clue, kind = ask.agentKind, why = ask.why };
+            var picked = pickedBook == null ? null : find(pickedBook);
+            Quiz.RegularAgent.Observe(agent, plan, picked ? $"『{picked.title}』" : null, ok, who.characterName + "님");
         }
 
         /// <summary>오늘 마시고 싶은 음료: 새 메뉴를 좋아하면 안 마셔 본 것부터, 아니면 favoriteChance만큼 선호 메뉴</summary>

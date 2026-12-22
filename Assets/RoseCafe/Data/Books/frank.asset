@@ -1,0 +1,401 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a89abcf1f9d7fc048901928627a38116, type: 3}
+  m_Name: frank
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.BookDefinition
+  id: frank
+  title: "\uD504\uB791\uCF04\uC288\uD0C0\uC778"
+  author: "\uBA54\uB9AC \uC178\uB9AC"
+  year: 1818
+  yearText: 1818
+  play: "\uBE44\uADF9"
+  role: "\uC0DD\uBA85\uC744 \uB9CC\uB4E0 \uC80A\uC740 \uACFC\uD559\uC790"
+  color: '#5e6b5a'
+  intro: "\uC8FD\uC740 \uAC83\uC5D0 \uC0DD\uBA85\uC744 \uBD88\uC5B4\uB123\uC740 \uBC24, \uADF8 \uC874\uC7AC\uAC00 \uBB34\uC11C\uC6CC \uBC84\uB9AC\uACE0 \uB2EC\uC544\uB09C\uB2E4."
+  notice: "\uBAB8\uC744 \uC774\uC5B4 \uBD99\uC600\uB2E4\uB294 \uC11C\uC220\uACFC, \uAC00\uC871\uC774 \uC8FD\uB294 \uC77C\uC774 \uC9E7\uAC8C \uB098\uC640\uC694."
+  pages: 3
+  hud: map
+  steps:
+  - "\uC789\uACE8\uC288\uD0C0\uD2B8"
+  - "\uC81C\uB124\uBC14"
+  - "\uBABD\uBE14\uB791\uC758 \uBE59\uD558"
+  - "\uC678\uB534\uC12C"
+  - "\uBD81\uADF9\uC758 \uC5BC\uC74C"
+  emotions:
+  - "\uC8C4\uCC45\uAC10"
+  - "\uB450\uB824\uC6C0"
+  - "\uC5F0\uBBFC"
+  themes:
+  - name: "\uC678\uB85C\uC6C0"
+    detail: "\uB9CC\uB4E4\uC5B4\uC9C0\uACE0 \uBC84\uB824\uC9C4 \uC874\uC7AC\uAC00 \uC9DD\uC744 \uCC3E\uC544\uC694"
+  - name: "\uCC3D\uC870"
+    detail: "\uB9CC\uB4E0 \uC0AC\uB78C\uC774 \uB9CC\uB4E0 \uAC83\uC744 \uCC45\uC784\uC9C0\uC9C0 \uC54A\uC544\uC694"
+  mood: "\uD3ED\uD48D\uC6B0 \uCE58\uB294 \uBC24, \uCD1B\uBD88 \uC544\uB798 \uC2E4\uD5D8\uB300 \uC704\uC5D0\uC11C \uB178\uB780 \uB208\uC774 \uCC9C\uCC9C\uD788 \uB728\uC774\uB294 \uC7A5\uBA74"
+  start: f1
+  emotionAsks:
+  - pair: "\uC8C4\uCC45\uAC10+\uB450\uB824\uC6C0"
+    line: "\uC81C \uC798\uBABB\uC73C\uB85C \uC0DD\uAE34 \uC77C\uC774 \uC5B8\uC81C \uB2E4\uC2DC \uC800\uB97C \uCC3E\uC544\uC62C\uC9C0 \uBAB0\uB77C \uBB34\uC11C\uC6B4 \uB9C8\uC74C\uC774\uC5D0\uC694."
+  - pair: "\uC8C4\uCC45\uAC10+\uC5F0\uBBFC"
+    line: "\uC81C\uAC00 \uC678\uBA74\uD55C \uC0C1\uB300\uAC00 \uC0AC\uC2E4\uC740 \uC5BC\uB9C8\uB098 \uC678\uB85C\uC6E0\uC744\uC9C0 \uC0DD\uAC01\uD558\uBA74 \uB9C8\uC74C\uC774 \uBB34\uAC70\uC6CC\uC694."
+  - pair: "\uB450\uB824\uC6C0+\uC5F0\uBBFC"
+    line: "\uBB34\uC12D\uAE30\uB3C4 \uD55C\uB370, \uC774\uC0C1\uD558\uAC8C \uADF8 \uC874\uC7AC\uAC00 \uBD88\uC30D\uD574\uC11C \uBBF8\uC6CC\uD560 \uC218\uAC00 \uC5C6\uC5B4\uC694."
+  cast:
+  - id: creature
+    name: "\uADF8"
+  - id: elizabeth
+    name: "\uC5D8\uB9AC\uC790\uBCA0\uC2A4"
+  - id: walton
+    name: "\uC6D4\uD134 \uC120\uC7A5"
+  scenes:
+  - id: f1
+    title: "\uC2ED\uC77C\uC6D4\uC758 \uBC24"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uD560\uAE4C?"
+    memory: "\uC774 \uB144 \uB3D9\uC548 \uB9CC\uB4E0 \uC874\uC7AC\uAC00 \uB178\uB780 \uB208\uC744 \uB5B4\uB2E4"
+    ask: "\uC624\uB798 \uACF5\uB4E4\uC5EC \uB9CC\uB4E0 \uAC83\uC774 \uC644\uC131\uB41C \uC21C\uAC04 \uC624\uD788\uB824 \uBB34\uC11C\uC6CC\uC84C\uC5B4\uC694. \uADF8\uB7F0 \uC774\uC57C\uAE30\uB97C \uC77D\uACE0 \uC2F6\uC5B4\uC694."
+    next: 
+    money: 0
+    step: 0
+    party: []
+    bg: frank-lab
+    fx: rain-door
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: creature
+      x: 64
+      bottom: 5
+      size: 23
+      face: 
+    spots:
+    - id: door
+      x: 4
+      y: 30
+      w: 14
+      h: 46
+    onStage:
+    - me
+    - creature
+    lines:
+    - who: 
+      text: "\uC774 \uB144\uC744 \uBC14\uCCE4\uB2E4. \uC2E4\uD5D8\uB300 \uC704\uC758 \uBAB8\uC740 \uB2F9\uC2E0\uC774 \uC774\uC5B4 \uBD99\uC5EC \uB9CC\uB4E0 \uAC83\uC774\uB2E4."
+    - who: 
+      text: "\uBE57\uC18C\uB9AC \uC18D\uC5D0\uC11C \uCD1B\uBD88\uC774 \uAC70\uC758 \uB2E4 \uD0D4\uC744 \uB54C, \uB178\uB780 \uB208\uC774 \uCC9C\uCC9C\uD788 \uB728\uC778\uB2E4."
+    - who: 
+      text: "\uACE0\uB974\uACE0 \uACE8\uB77C \uB9CC\uB4E0 \uC5BC\uAD74\uC774, \uC228\uC744 \uC26C\uC790 \uB054\uCC0D\uD558\uAC8C \uC77C\uADF8\uB7EC\uC9C4\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uBC29\uC744 \uB6F0\uCCD0\uB098\uAC04\uB2E4"
+      target: door
+      tag: "\uBB38"
+      to: f2
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uADF8\uB97C \uAC00\uB9CC\uD788 \uBC14\uB77C\uBCF8\uB2E4"
+      target: creature
+      tag: 
+      to: f1b
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uADF8\uB97C \uC548\uC544 \uC8FC\uACE0 \uC774\uB984\uC744 \uC9C0\uC5B4 \uC900\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\u201C\uB108\uB294\u2026\u201D \uC774\uB984\uC744 \uBD80\uB974\uB824\uB294 \uC21C\uAC04 \uCD1B\uBD88\uC774 \uAEBC\uC9C4\uB2E4. \uB2E4\uC2DC \uBD88\uC774 \uCF1C\uC9C0\uBA74 \uADF8 \uB208\uC774 \uB610 \uCC98\uC74C\uC73C\uB85C \uB728\uC778\uB2E4."
+  - id: f1b
+    title: "\uB0B4\uBBFC \uC190"
+    hidden: 1
+    prompt: 
+    memory: "\uADF8\uAC00 \uB098\uC5D0\uAC8C \uC190\uC744 \uB0B4\uBC00\uC5C8\uC9C0\uB9CC \uBB34\uC11C\uC6CC \uB4B7\uAC78\uC74C\uCCE4\uB2E4"
+    ask: "\uB204\uAD70\uAC00 \uC800\uC5D0\uAC8C \uC190\uC744 \uB0B4\uBC00\uC5C8\uB294\uB370 \uBB34\uC11C\uC6CC\uC11C \uADF8 \uC190\uC744 \uBFCC\uB9AC\uCCE4\uC5B4\uC694. \uADF8\uB7F0 \uC21C\uAC04\uC774 \uB098\uC624\uB294 \uCC45 \uC788\uC744\uAE4C\uC694?"
+    next: f2
+    money: 0
+    step: 0
+    party: []
+    bg: frank-lab
+    fx: rain-door
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: creature
+      x: 58
+      bottom: 5
+      size: 23
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - creature
+    lines:
+    - who: 
+      text: "\uADF8\uAC00 \uB2F9\uC2E0\uC744 \uB0B4\uB824\uB2E4\uBCF8\uB2E4. \uC190\uC744 \uB0B4\uBC00\uBA70 \uBB34\uC5B8\uAC00 \uC911\uC5BC\uAC70\uB9B0\uB2E4."
+    - who: 
+      text: "\uC6C3\uB294 \uAC83 \uAC19\uAE30\uB3C4 \uD558\uB2E4. \uB2F9\uC2E0\uC740 \uADF8 \uC190\uC774 \uBB34\uC11C\uC6CC \uB4B7\uAC78\uC74C\uC9C8 \uCE5C\uB2E4."
+    - who: 
+      text: "\uBB38\uC744 \uB2EB\uACE0 \uB3C4\uB9DD\uCE5C\uB2E4. \uB9C8\uB2F9\uC744 \uC11C\uC131\uC774\uBA70 \uB0A0\uC774 \uBC1D\uAE30\uB9CC \uAE30\uB2E4\uB9B0\uB2E4."
+    choices: []
+  - id: f2
+    title: "\uC81C\uB124\uBC14\uC758 \uBC88\uAC1C"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uD560\uAE4C?"
+    memory: "\uB3D9\uC0DD\uC774 \uC228\uC9C0\uACE0 \uBB34\uACE0\uD55C \uC950\uC2A4\uD2F4\uC774 \uBAB0\uB838\uB294\uB370 \uC9C4\uC2E4\uC744 \uB9D0\uD558\uC9C0 \uBABB\uD588\uB2E4"
+    ask: "\uC9C4\uC9DC \uC774\uC720\uB97C \uC544\uB294 \uC0AC\uB78C\uC740 \uC800\uBFD0\uC778\uB370, \uB9D0\uD558\uC9C0 \uBABB\uD574\uC11C \uB2E4\uB978 \uC0AC\uB78C\uC774 \uB300\uC2E0 \uBC8C\uC744 \uBC1B\uC558\uC5B4\uC694. \uADF8\uB7F0 \uBB34\uAC70\uC6B4 \uCC45\uC744 \uCC3E\uC544\uC694."
+    next: 
+    money: 0
+    step: 1
+    party: []
+    bg: frank-geneva
+    fx: rain
+    stage:
+    - id: me
+      x: 32
+      bottom: 5
+      size: 19
+      face: worried
+    - id: elizabeth
+      x: 64
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - elizabeth
+    lines:
+    - who: elizabeth
+      text: "{name}, \uC5B4\uB9B0 \uC70C\uB9AC\uC5C4\uC774 \uC232\uC5D0\uC11C \uC228\uC9C4 \uCC44 \uBC1C\uACAC\uB410\uC5B4\uC694."
+    - who: 
+      text: "\uBC88\uAC1C\uAC00 \uC0B0\uB9C8\uB8E8\uB97C \uBC1D\uD78C\uB2E4. \uADF8 \uBE5B \uC18D\uC5D0 \uAC70\uC778\uC758 \uADF8\uB9BC\uC790\uAC00 \uC2A4\uCE5C\uB2E4."
+    - who: 
+      text: "\uADF8\uB2E4. \uB2F9\uC2E0\uC740 \uC548\uB2E4. \uADF8\uB7F0\uB370 \uD558\uB140 \uC950\uC2A4\uD2F4\uC774 \uBC94\uC778\uC73C\uB85C \uBAB0\uB9B0\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uC544\uBB34\uB3C4 \uBBFF\uC9C0 \uC54A\uC744 \uAC70\uB77C\uBA70 \uC785\uC744 \uB2E4\uBB38\uB2E4"
+      target: 
+      tag: 
+      to: f3
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uBC95\uC815\uC5D0\uC11C \uBAA8\uB4E0 \uAC83\uC744 \uD138\uC5B4\uB193\uB294\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\u201C\uC81C\uAC00 \uADF8\uAC83\uC744 \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4.\u201D \uC6C3\uC74C\uC18C\uB9AC\uC640 \uD568\uAED8 \uC885\uC774\uAC00 \uD558\uC597\uAC8C \uBC14\uB79C\uB2E4. \uB2F9\uC2E0\uC740 \uB2E4\uC2DC \uBC88\uAC1C \uC18D\uC5D0 \uC11C \uC788\uB2E4."
+  - id: f3
+    title: "\uBE59\uD558 \uC704\uC758 \uB9CC\uB0A8"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uB2F5\uD560\uAE4C?"
+    memory: "\uBE59\uD558 \uC704\uC5D0\uC11C \uADF8\uAC00 \uC678\uB85C\uC6C0\uC744 \uD138\uC5B4\uB193\uACE0 \uC9DD\uC744 \uB9CC\uB4E4\uC5B4 \uB2EC\uB77C\uACE0 \uD588\uB2E4"
+    ask: "\uC678\uB85C\uC6CC\uC11C \uB098\uC05C \uC77C\uC744 \uC800\uC9C0\uB978 \uC874\uC7AC\uAC00 \uC790\uAE30 \uC774\uC57C\uAE30\uB97C \uD138\uC5B4\uB193\uB294 \uC7A5\uBA74\uC774 \uC788\uB294 \uCC45\uC744 \uCC3E\uACE0 \uC788\uC5B4\uC694."
+    next: 
+    money: 0
+    step: 2
+    party: []
+    bg: frank-alps
+    fx: wind
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: creature
+      x: 64
+      bottom: 5
+      size: 23
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - creature
+    lines:
+    - who: creature
+      text: "\uB098\uB294 \uCC98\uC74C\uC5D4 \uC120\uD588\uC18C. \uBD88\uD589\uC774 \uB098\uB97C \uC774\uB807\uAC8C \uB9CC\uB4E4\uC5C8\uC9C0."
+    - who: creature
+      text: "\uC624\uB450\uB9C9 \uAC00\uC871\uC744 \uBAB0\uB798 \uB3C4\uC6B0\uBA70 \uB9D0\uACFC \uAE00\uC744 \uBC30\uC6E0\uC18C. \uADF8\uB4E4\uC740 \uB098\uB97C \uBCF4\uACE0 \uBE44\uBA85\uC744 \uC9C8\uB800\uC18C."
+    - who: creature
+      text: "\uB098\uC640 \uAC19\uC740 \uC9DD\uC744 \uB9CC\uB4E4\uC5B4 \uC8FC\uC2DC\uC624. \uADF8\uB7EC\uBA74 \uC0AC\uB78C \uACC1\uC744 \uC601\uC601 \uB5A0\uB098\uACA0\uC18C."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uB9CC\uB4E4\uC5B4 \uC8FC\uACA0\uB2E4\uACE0 \uC57D\uC18D\uD55C\uB2E4"
+      target: creature
+      tag: 
+      to: f4
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uB4F1\uC744 \uB3CC\uB824 \uBE59\uD558\uB97C \uB0B4\uB824\uAC04\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uC5BC\uC74C\uC774 \uAC08\uB77C\uC9C0\uB294 \uC18C\uB9AC\uC640 \uD568\uAED8 \uAE38\uC774 \uC0AC\uB77C\uC9C4\uB2E4. \uB3CC\uC544\uBCF4\uBA74 \uADF8\uAC00 \uB2E4\uC2DC \uCC98\uC74C \uB9D0\uC744 \uAEBC\uB0B4\uB824 \uD55C\uB2E4."
+  - id: f4
+    title: "\uBD80\uC11C\uC9C4 \uC9DD"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uC9DD\uC744 \uBD80\uC218\uC790 \uADF8\uAC00 \uACB0\uD63C\uC2DD \uB0A0 \uBC24\uC5D0 \uCC3E\uC544\uC624\uACA0\uB2E4\uACE0 \uD588\uB2E4"
+    ask: "\uC57D\uC18D\uC744 \uAE68 \uBC84\uB838\uB294\uB370, \uADF8\uAC8C \uC633\uC558\uB294\uC9C0 \uB05D\uAE4C\uC9C0 \uBAA8\uB974\uACA0\uC5B4\uC694. \uADF8\uB7F0 \uACE0\uBBFC\uC774 \uB2F4\uAE34 \uCC45 \uC788\uC744\uAE4C\uC694?"
+    next: 
+    money: 0
+    step: 3
+    party: []
+    bg: frank-hut
+    fx: 
+    stage:
+    - id: me
+      x: 34
+      bottom: 5
+      size: 19
+      face: worried
+    - id: creature
+      x: 78
+      bottom: 30
+      size: 23
+      face: 
+    spots: []
+    onStage:
+    - me
+    - creature
+    lines:
+    - who: 
+      text: "\uC678\uB534\uC12C\uC758 \uC624\uB450\uB9C9. \uB450 \uBC88\uC9F8 \uBAB8\uC774 \uAC70\uC758 \uB2E4 \uB418\uC5B4 \uAC04\uB2E4."
+    - who: 
+      text: "\uCC3D\uBC16\uC5D0 \uADF8\uAC00 \uC11C \uC788\uB2E4. \uB2EC\uBE5B \uC544\uB798, \uAE30\uB2E4\uB9AC\uB294 \uC5BC\uAD74\uC774\uB2E4."
+    - who: 
+      text: "\uB458\uC774 \uD568\uAED8 \uC0AC\uB78C\uC744 \uBBF8\uC6CC\uD558\uAC8C \uB418\uBA74? \uB2F9\uC2E0\uC740 \uADF8 \uBAB8\uC744 \uBD80\uC234 \uBC84\uB9B0\uB2E4."
+    - who: creature
+      text: "\uB2F9\uC2E0\uC758 \uACB0\uD63C\uC2DD \uB0A0 \uBC24, \uB0B4\uAC00 \uCC3E\uC544\uAC00\uACA0\uC18C."
+    choices:
+    - kind: emotion
+      emotion: "\uB450\uB824\uC6C0"
+      label: "\uC774\uC81C \uBB34\uC2A8 \uC77C\uC774 \uC77C\uC5B4\uB0A0\uAE4C."
+      target: 
+      tag: 
+      to: f5
+      text: "\uBC14\uB78C\uC774 \uCC3D\uBB38\uC744 \uB450\uB4DC\uB9B4 \uB54C\uB9C8\uB2E4 \uBAB8\uC774 \uAD73\uB294\uB2E4."
+    - kind: emotion
+      emotion: "\uC8C4\uCC45\uAC10"
+      label: "\uC57D\uC18D\uC744 \uC9C0\uCF30\uC5B4\uC57C \uD588\uB098."
+      target: 
+      tag: 
+      to: f5
+      text: "\uBD80\uC11C\uC9C4 \uC870\uAC01\uC744 \uBC14\uB2E4\uC5D0 \uBC84\uB9AC\uBA70 \uC190\uC774 \uB5A8\uB9B0\uB2E4."
+    - kind: emotion
+      emotion: "\uC5F0\uBBFC"
+      label: "\uADF8 \uC5BC\uAD74, \uC815\uB9D0 \uAE30\uB2E4\uB9AC\uACE0 \uC788\uC5C8\uB294\uB370."
+      target: 
+      tag: 
+      to: f5
+      text: "\uCC3D\uBC16\uC758 \uBC1C\uC790\uAD6D\uC774 \uC624\uB798 \uC9C0\uC6CC\uC9C0\uC9C0 \uC54A\uB294\uB2E4."
+  - id: f5
+    title: "\uC5BC\uC74C \uC704\uC758 \uBC30"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uBD81\uADF9\uC758 \uBC30 \uC704\uC5D0\uC11C \uC6D4\uD134 \uC120\uC7A5\uC5D0\uAC8C \uC9C0\uB09C \uC77C\uC744 \uBAA8\uB450 \uD138\uC5B4\uB193\uC558\uB2E4"
+    ask: "\uBAA8\uB4E0 \uAC78 \uC783\uACE0 \uB9E8 \uB05D\uAE4C\uC9C0 \uCAD3\uC544\uAC04 \uC0AC\uB78C\uC774 \uB9C8\uC9C0\uB9C9\uC5D0 \uB0A8\uAE34 \uCDA9\uACE0\uAC00 \uB098\uC624\uB294 \uCC45\uC744 \uC77D\uACE0 \uC2F6\uC5B4\uC694."
+    next: 
+    money: 0
+    step: 4
+    party: []
+    bg: frank-ice
+    fx: wind
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: walton
+      x: 62
+      bottom: 5
+      size: 19
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - walton
+    lines:
+    - who: 
+      text: "\uC5D8\uB9AC\uC790\uBCA0\uC2A4\uB9C8\uC800 \uC783\uACE0, \uB2F9\uC2E0\uC740 \uADF8\uB97C \uCAD3\uC544 \uBD81\uADF9\uAE4C\uC9C0 \uC654\uB2E4."
+    - who: walton
+      text: "\uC5BC\uC74C\uC5D0 \uAC07\uD78C \uC774 \uBC30\uC5D0\uC11C \uC120\uC0DD\uB2D8 \uC774\uC57C\uAE30\uB97C \uB4E4\uC740 \uAC74 \uC800\uBFD0\uC785\uB2C8\uB2E4."
+    - who: me
+      text: "\uB098\uCC98\uB7FC \uD558\uC9C0 \uB9C8\uC2DC\uC624. \uC9C0\uC2DD\uC774 \uAF2D \uD589\uBCF5\uC744 \uC8FC\uC9C0\uB294 \uC54A\uC18C."
+    choices:
+    - kind: emotion
+      emotion: "\uC8C4\uCC45\uAC10"
+      label: "\uBAA8\uB450 \uB0B4\uAC00 \uB9CC\uB4E0 \uBD88\uD589\uC774\uC5C8\uC5B4."
+      target: 
+      tag: 
+      to: f6
+      text: "\uB2F9\uC2E0\uC740 \uB208\uC744 \uAC10\uB294\uB2E4."
+    - kind: emotion
+      emotion: "\uB450\uB824\uC6C0"
+      label: "\uADF8\uB294 \uC544\uC9C1\uB3C4 \uC5B4\uB518\uAC00\uC5D0 \uC788\uC5B4."
+      target: 
+      tag: 
+      to: f6
+      text: "\uC5BC\uC74C \uB108\uBA38 \uC5B4\uB460\uC774 \uC6C0\uC9C1\uC774\uB294 \uAC83 \uAC19\uB2E4."
+    - kind: emotion
+      emotion: "\uC5F0\uBBFC"
+      label: "\uADF8\uB3C4 \uB098\uB9CC\uD07C \uC678\uB85C\uC6E0\uACA0\uC9C0."
+      target: 
+      tag: 
+      to: f6
+      text: "\uCC98\uC74C \uB0B4\uBBFC \uC190\uC774 \uB5A0\uC624\uB978\uB2E4."
+  - id: f6
+    title: "\uB9C8\uC9C0\uB9C9 \uC778\uC0AC"
+    hidden: 0
+    prompt: 
+    memory: "\uADF8\uB294 \uB9CC\uB4E0 \uC774\uAC00 \uB5A0\uB098\uC790 \uC5BC\uC74C \uB108\uBA38\uB85C \uC0AC\uB77C\uC84C\uB2E4"
+    ask: 
+    next: end
+    money: 0
+    step: 4
+    party: []
+    bg: frank-ice
+    fx: wind
+    stage:
+    - id: creature
+      x: 46
+      bottom: 5
+      size: 23
+      face: 
+    - id: walton
+      x: 74
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - creature
+    - walton
+    lines:
+    - who: 
+      text: "\uB2F9\uC2E0\uC740 \uB05D\uB0B4 \uC77C\uC5B4\uB098\uC9C0 \uBABB\uD55C\uB2E4. \uADF8\uB0A0 \uBC24, \uADF8\uAC00 \uC120\uC2E4\uC5D0 \uB4E4\uC5B4\uC628\uB2E4."
+    - who: creature
+      text: "\uB098\uB97C \uB9CC\uB4E0 \uC774\uAC00 \uB5A0\uB0AC\uC73C\uB2C8, \uC774\uC81C \uB098\uB3C4 \uC0AC\uB77C\uC9C0\uACA0\uC18C."
+    - who: 
+      text: "\uADF8\uB294 \uC5BC\uC74C \uB5CF\uBAA9\uC5D0 \uC62C\uB77C \uC5B4\uB460 \uC18D\uC73C\uB85C \uBA40\uC5B4\uC9C4\uB2E4."
+    choices: []

@@ -48,6 +48,11 @@ namespace RoseCafe.Quiz
         public List<BookMemory> books = new List<BookMemory>();
         public List<bool> recent = new List<bool>();
         public List<AgentLog> log = new List<AgentLog>();
+        /// <summary>동물 단골 담당 (RegularAgent): 방문 수와 책마다의 기억</summary>
+        public int rt;
+        public List<RegularMemory> regulars = new List<RegularMemory>();
+        /// <summary>독서 코치(ReadingCoach)가 마지막으로 권한 것 (책id:장면id)</summary>
+        public string coach = "";
     }
 
     /// <summary>문제 하나: 정답(want), 단서(plot 줄거리 / feel 느낀 점), 보기 4권, 종류(new/review/check/wait), 이유</summary>
@@ -85,6 +90,9 @@ namespace RoseCafe.Quiz
             st.recent = st.recent ?? new List<bool>();
             if (st.recent.Count > RecentMax) st.recent = st.recent.Skip(st.recent.Count - RecentMax).ToList();
             st.log = (st.log ?? new List<AgentLog>()).Take(LogMax).ToList();
+            st.regulars = (st.regulars ?? new List<RegularMemory>()).Where(m => m != null && !string.IsNullOrEmpty(m.key)).ToList();
+            foreach (var m in st.regulars) { m.okClues ??= new List<string>(); m.asked ??= new List<string>(); m.confused ??= new List<Confusion>(); m.lastClue ??= ""; }
+            st.coach ??= "";
             return st;
         }
 

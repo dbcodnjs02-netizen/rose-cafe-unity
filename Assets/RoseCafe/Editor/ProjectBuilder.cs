@@ -330,7 +330,7 @@ namespace RoseCafe.Editor
         static List<BookDefinition> BuildBooks()
         {
             var books = new List<BookDefinition>();
-            foreach (var id in new[] { "unsu", "oz" })
+            foreach (var id in new[] { "unsu", "oz", "alice", "pride", "holmes", "frank", "socrates" })
             {
                 var json = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + $"Data/Books/{id}.json");
                 if (!json) throw new System.Exception($"책 데이터 없음: {id}.json");

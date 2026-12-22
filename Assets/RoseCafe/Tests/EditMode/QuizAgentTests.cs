@@ -129,5 +129,125 @@ namespace RoseCafe.Tests
             Assert.AreEqual(1, clean.Count); Assert.AreEqual("s1", clean[0].id);
             Assert.AreEqual(6, StaffRules.Pool.Select(p => p.name).Distinct().Count());
         }
+            // ── 동물 단골 담당 (RegularAgent) ──
+        static List<ShelfChoice> Shelf(bool stranger = true)
+        {
+            var l = new List<ShelfChoice>
+            {
+                new ShelfChoice { key = "unsu", title = "운수 좋은 날", scenes = { "s1", "s2", "s3" }, feels = { "기쁨인데 불안", "미안함" } },
+                new ShelfChoice { key = "oz", title = "오즈의 마법사", scenes = { "o1", "o2" }, feels = { "집이 그리움" } },
+            };
+            if (stranger) l.Add(new ShelfChoice { key = RegularAgent.None, title = "다른 책", scenes = { "x1" } });
+            return l;
+        }
+
+        [Test] public void 동물_단골_틀린_책은_두_번_뒤_다른_단서로_다시_묻고_이유를_남긴다()
+        {
+            var st = BookAgent.CreateState(); var rnd = new System.Random(3); var shelf = Shelf();
+            var first = RegularAgent.Plan(st, "루비님", shelf, rnd.NextDouble);
+            Assert.AreNotEqual(RegularAgent.None, first.key, "처음에는 서가의 책부터");
+            Assert.AreEqual("scene", first.clueKind); StringAssert.Contains("아직 동물 단골에게 물어본 적 없는 책", first.why);
+            RegularAgent.Observe(st, first, "『다른 책』", false, "루비님");
+            var mem = RegularAgent.Rec(st, first.key);
+            Assert.AreEqual(0, mem.box); Assert.AreEqual(1, mem.confused[0].count);
+
+            var second = RegularAgent.Plan(st, "모카님", shelf, rnd.NextDouble);
+            Assert.AreNotEqual(first.key, second.key, "다음에는 아직 안 물어본 책");
+            RegularAgent.Observe(st, second, null, true, "모카님");
+
+            var third = RegularAgent.Plan(st, "루비님", shelf, rnd.NextDouble);
+            Assert.AreEqual(first.key, third.key, "틀린 책이 두 번 뒤 돌아온다: " + third.why);
+            Assert.AreEqual("emotion", third.clueKind, "틀렸을 때와 다른 단서로");
+            StringAssert.StartsWith("복습 차례", third.why); StringAssert.Contains("헷갈림", third.why);
+            Assert.AreEqual(5, st.log.Count(e => e.type.StartsWith("regular")), "이야기 3 + 결과 2");
+        }
+
+        [Test] public void 동물_단골_서가에_없는_책도_가끔_물어_정직한_거절을_확인한다()
+        {
+            var st = BookAgent.CreateState(); var rnd = new System.Random(7); var shelf = Shelf();
+            var keys = new List<string>();
+            for (int i = 0; i < 6; i++) { var p = RegularAgent.Plan(st, "단골", shelf, rnd.NextDouble); keys.Add(p.key); RegularAgent.Observe(st, p, null, true, "단골"); }
+            Assert.AreNotEqual(RegularAgent.None, keys[0]); Assert.AreNotEqual(RegularAgent.None, keys[1]);
+            CollectionAssert.Contains(keys, RegularAgent.None, "서가에 없는 책 이야기도 나온다: " + string.Join(",", keys));
+            Assert.AreEqual(6, st.rt);
+            // 같은 시드면 같은 결정
+            var st2 = BookAgent.CreateState(); var rnd2 = new System.Random(7); var keys2 = new List<string>();
+            for (int i = 0; i < 6; i++) { var p = RegularAgent.Plan(st2, "단골", shelf, rnd2.NextDouble); keys2.Add(p.key); RegularAgent.Observe(st2, p, null, true, "단골"); }
+            CollectionAssert.AreEqual(keys, keys2);
+        }
+
+        [Test] public void 동물_단골_이야기는_에이전트가_정하고_세이브에_남는다()
+        {
+            var catalog = UnityEditor.AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/RoseCafe/Data/GameCatalog.asset");
+            var books = catalog.books; var who = catalog.regulars[2];
+            var owned = new Dictionary<string, BookRecord> { ["unsu"] = new BookRecord { bookId = "unsu", level = 1, scenes = { "s1" } }, ["oz"] = new BookRecord { bookId = "oz", level = 1 } };
+            var st = BookAgent.CreateState();
+            var ask = RegularTalk.Make(who, new RegularSave { id = who.customerId }, books, b => owned.TryGetValue(b.id, out var r) ? r : null, new System.Random(1), null, st);
+            Assert.IsNotEmpty(ask.why); Assert.IsNotNull(ask.wantBookId); Assert.IsNotEmpty(ask.clue);
+            Assert.AreEqual("regular", st.log[0].type);
+            RegularTalk.Tell(st, ask, who, id => books.Find(b => b.id == id), ask.wantBookId, true);
+            Assert.AreEqual(1, st.regulars.Count); Assert.AreEqual(1, st.regulars[0].ok);
+            var back = BookAgent.Normalize(JsonUtility.FromJson<AgentState>(JsonUtility.ToJson(st)));
+            Assert.AreEqual(1, back.rt); Assert.AreEqual(ask.wantBookId, back.regulars[0].key);
+        }
+            // ── 독서 코치 ──
+        static List<ShelfBook> CoachShelf()
+        {
+            ShelfBook B(string id, string title, params string[] hidden)
+            {
+                var b = new ShelfBook { id = id, title = title };
+                foreach (var sc in new[] { "s1", "s2", "s3" }.Concat(hidden)) { b.scenes.Add(sc); b.sceneTitles[sc] = id + "-" + sc; }
+                foreach (var h in hidden) b.hidden.Add(h);
+                return b;
+            }
+            return new List<ShelfBook> { B("unsu", "운수 좋은 날", "h"), B("oz", "오즈의 마법사", "h"), B("alice", "이상한 나라의 앨리스", "h"), B("holmes", "셜록 홈즈의 모험", "h") };
+        }
+
+        [Test] public void 독서_코치는_퀴즈에서_틀린_책을_먼저_권하고_이유를_남긴다()
+        {
+            var st = BookAgent.CreateState(); var shelf = CoachShelf();
+            Assert.AreEqual("unsu", ReadingCoach.Advise(st, shelf).bookId, "기록이 없으면 서가 순서대로 안 읽은 책");
+            st.books.Add(new BookMemory { title = "셜록 홈즈의 모험", seen = 2, wrong = 2, box = 0, confused = new List<Confusion> { new Confusion { title = "바스커빌가의 개", count = 2 } } });
+            var tip = ReadingCoach.Advise(st, shelf);
+            Assert.AreEqual("holmes", tip.bookId); Assert.AreEqual("quiz", tip.kind);
+            StringAssert.Contains("2번 틀린", tip.why); StringAssert.Contains("바스커빌가의 개", tip.why);
+            Assert.IsTrue(ReadingCoach.Note(st, tip)); Assert.IsFalse(ReadingCoach.Note(st, tip), "같은 권유는 한 번만 기록");
+            Assert.AreEqual("coach", st.log[0].type); StringAssert.Contains("셜록 홈즈의 모험", st.log[0].text);
+            shelf[3].level = 1; shelf[3].runs = 1; foreach (var sc in shelf[3].scenes) shelf[3].seen.Add(sc);
+            Assert.AreNotEqual("holmes", ReadingCoach.Advise(st, shelf).bookId, "끝까지 읽은 뒤에는 다른 책");
+        }
+
+        [Test] public void 독서_코치는_동물_단골이_꺼낸_장면_중_못_본_장면을_짚어_준다()
+        {
+            var st = BookAgent.CreateState(); var shelf = CoachShelf();
+            foreach (var b in shelf) { b.runs = 1; b.level = 1; b.seen.UnionWith(new[] { "s1", "s2", "s3" }); }
+            st.regulars.Add(new RegularMemory { key = "oz", title = "오즈의 마법사", seen = 1, wrong = 1, asked = new List<string> { "s2", "h" } });
+            var tip = ReadingCoach.Advise(st, shelf);
+            Assert.AreEqual("oz", tip.bookId); Assert.AreEqual("h", tip.scene); Assert.AreEqual("regular-scene", tip.kind);
+            StringAssert.Contains("oz-h", tip.why); StringAssert.Contains("숨은 장면", tip.why);
+            shelf[1].seen.Add("h");
+            var next = ReadingCoach.Advise(st, shelf);
+            Assert.AreEqual("regular", next.kind, "장면은 다 봤지만 단골 추천에서 틀린 책");
+            var back = BookAgent.Normalize(JsonUtility.FromJson<AgentState>(JsonUtility.ToJson(st)));
+            Assert.AreEqual("", back.coach);
+        }
+
+        [Test] public void 동물_단골_보기는_세_권으로_줄이되_정답과_헷갈린_책을_넣는다()
+        {
+            var cat = UnityEditor.AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/RoseCafe/Data/GameCatalog.asset");
+            var books = cat.books; Assert.GreaterOrEqual(books.Count, 7);
+            var recs = books.ToDictionary(b => b.id, b => new BookRecord { bookId = b.id, level = 1, runs = 1, scenes = b.scenes.Select(s => s.id).ToList() });
+            var st = BookAgent.CreateState();
+            st.regulars.Add(new RegularMemory { key = "pride", title = "오만과 편견", seen = 1, wrong = 1, due = 0, confused = new List<Confusion> { new Confusion { title = "『프랑켄슈타인』", count = 1 } } });
+            for (int seed = 0; seed < 20; seed++)
+            {
+                var a = BookAgent.Normalize(JsonUtility.FromJson<AgentState>(JsonUtility.ToJson(st)));
+                var ask = RegularTalk.Make(cat.regulars[0], new RegularSave(), books, b => recs[b.id], new System.Random(seed), null, a);
+                Assert.LessOrEqual(ask.options.Count, RegularTalk.MaxOptions);
+                if (ask.wantBookId != null) CollectionAssert.Contains(ask.options, ask.wantBookId);
+                if (ask.wantBookId == "pride") CollectionAssert.Contains(ask.options, "frank", "헷갈렸던 책을 보기에");
+                CollectionAssert.AreEqual(books.Select(b => b.id).Where(ask.options.Contains), ask.options, "서가 순서");
+            }
+        }
     }
 }

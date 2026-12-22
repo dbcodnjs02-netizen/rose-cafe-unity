@@ -1,0 +1,457 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a89abcf1f9d7fc048901928627a38116, type: 3}
+  m_Name: holmes
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.BookDefinition
+  id: holmes
+  title: "\uC15C\uB85D \uD648\uC988\uC758 \uBAA8\uD5D8"
+  author: "\uC544\uC11C \uCF54\uB09C \uB3C4\uC77C"
+  year: 1892
+  yearText: 1892
+  play: "\uCD94\uB9AC\uADF9"
+  role: "\uD648\uC988\uC758 \uCE5C\uAD6C\uC774\uC790 \uC0AC\uAC74 \uAE30\uB85D\uC790 (\u300C\uBE68\uAC04 \uBA38\uB9AC \uC5F0\uB9F9\u300D \uD3B8)"
+  color: '#4f5d6e'
+  intro: "\uBE68\uAC04 \uBA38\uB9AC \uB0A8\uC790\uB9CC \uBF51\uB358 \uC218\uC0C1\uD55C \uC77C\uC790\uB9AC\uAC00 \uC0AC\uB77C\uC84C\uB2E4. \uADF8 \uB4A4\uC5D0 \uC228\uC740 \uACC4\uD68D\uC744 \uCAD3\uB294\uB2E4."
+  notice: 
+  pages: 3
+  hud: day
+  steps:
+  - "\uD1A0\uC694\uC77C \uC544\uCE68"
+  - "\uD55C\uB0AE"
+  - "\uBC24 \uC5F4 \uC2DC"
+  - "\uC790\uC815"
+  - "\uC0C8\uBCBD"
+  emotions:
+  - "\uD638\uAE30\uC2EC"
+  - "\uAE34\uC7A5\uAC10"
+  - "\uAC10\uD0C4"
+  themes:
+  - name: "\uC218\uC218\uAED8\uB07C"
+    detail: "\uD558\uCC2E\uC544 \uBCF4\uC774\uB294 \uC77C\uC790\uB9AC \uB4A4\uC5D0 \uC228\uC740 \uACC4\uD68D\uC744 \uD480\uC5B4\uC694"
+  mood: "\uC548\uAC1C \uB080 \uB3C4\uC2DC, \uBCBD\uB09C\uB85C \uC55E \uD30C\uC774\uD504 \uC5F0\uAE30 \uC18D\uC5D0\uC11C \uC774\uC0C1\uD55C \uC758\uB8B0\uB97C \uB4E3\uB294 \uC7A5\uBA74"
+  start: h1
+  emotionAsks:
+  - pair: "\uD638\uAE30\uC2EC+\uAE34\uC7A5\uAC10"
+    line: "\uAD81\uAE08\uD574\uC11C \uACC4\uC18D \uB530\uB77C\uAC00\uB294\uB370, \uB4E4\uD0AC\uAE4C \uBD10 \uC228\uB3C4 \uD06C\uAC8C \uBABB \uC26C\uB294 \uC774\uC57C\uAE30\uC694."
+  - pair: "\uD638\uAE30\uC2EC+\uAC10\uD0C4"
+    line: "\uC65C \uADF8\uB7F0\uC9C0 \uAD81\uAE08\uD588\uB358 \uAC8C \uD558\uB098\uC529 \uD480\uB9AC\uBA74\uC11C \uC6B0\uC640 \uC18C\uB9AC\uAC00 \uB098\uC624\uB294 \uC774\uC57C\uAE30\uC694."
+  - pair: "\uAE34\uC7A5\uAC10+\uAC10\uD0C4"
+    line: "\uC190\uC5D0 \uB540\uC744 \uC950\uB2E4\uAC00 \uB9C8\uC9C0\uB9C9\uC5D0 \uBAA8\uB4E0 \uAC8C \uB9DE\uC544\uB5A8\uC5B4\uC9C0\uB294 \uC21C\uAC04\uC774 \uC88B\uC558\uC5B4\uC694."
+  cast:
+  - id: wilson
+    name: "\uC70C\uC2A8 \uC528"
+  - id: holmes
+    name: "\uC15C\uB85D \uD648\uC988"
+  - id: notice
+    name: "\uC5F0\uB9F9 \uD574\uC0B0 \uACF5\uACE0"
+  - id: clay
+    name: "\uC810\uC6D0"
+  - id: banker
+    name: "\uBA54\uB9AC\uC6E8\uB354 \uC528"
+  scenes:
+  - id: h1
+    title: "\uBCA0\uC774\uCEE4\uAC00 221B"
+    hidden: 0
+    prompt: "\uBB34\uC5C7\uC744 \uC0B4\uD3B4\uBCFC\uAE4C?"
+    memory: "\uBE68\uAC04 \uBA38\uB9AC\uB9CC \uBF51\uB358 \uC5F0\uB9F9\uC774 \uD558\uB8E8\uC544\uCE68\uC5D0 \uC0AC\uB77C\uC84C\uB2E4\uB294 \uC758\uB8B0\uB97C \uB4E4\uC5C8\uB2E4"
+    ask: "\uB9D0\uB3C4 \uC548 \uB418\uAC8C \uC88B\uC740 \uC77C\uC790\uB9AC\uAC00 \uAC11\uC790\uAE30 \uC0AC\uB77C\uC84C\uB300\uC694. \uADF8 \uB4A4\uC5D0 \uBB34\uC2A8 \uAFCD\uAFCD\uC774\uAC00 \uC788\uC5C8\uB294\uC9C0 \uD30C\uD5E4\uCE58\uB294 \uC774\uC57C\uAE30 \uC5C6\uC744\uAE4C\uC694?"
+    next: 
+    money: 0
+    step: 0
+    party: []
+    bg: holmes-room
+    fx: 
+    stage:
+    - id: me
+      x: 22
+      bottom: 5
+      size: 19
+      face: 
+    - id: holmes
+      x: 44
+      bottom: 5
+      size: 19
+      face: 
+    - id: notice
+      x: 60
+      bottom: 26
+      size: 8
+      face: 
+    - id: wilson
+      x: 78
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - holmes
+    - notice
+    - wilson
+    lines:
+    - who: wilson
+      text: "\uC81C \uBA38\uB9AC\uAC00 \uC774\uB807\uAC8C \uBE68\uAC04 \uB355\uBD84\uC5D0 \uC77C\uC790\uB9AC\uB97C \uC5BB\uC5C8\uC9C0 \uBB61\uB2C8\uAE4C."
+    - who: 
+      text: "\uC804\uB2F9\uD3EC \uC8FC\uC778 \uC70C\uC2A8 \uC528. \uBE68\uAC04 \uBA38\uB9AC \uC5F0\uB9F9\uC774 \uB9E4\uC8FC \uC0AC \uD30C\uC6B4\uB4DC\uB97C \uC92C\uB2E4\uACE0 \uD55C\uB2E4."
+    - who: wilson
+      text: "\uBC31\uACFC\uC0AC\uC804\uC744 \uBCA0\uB07C\uB294 \uC77C\uC774\uC5C8\uB294\uB370, \uC624\uB298 \uC544\uCE68 \uC5F0\uB9F9\uC774 \uC0AC\uB77C\uC84C\uC5B4\uC694."
+    - who: holmes
+      text: "{name}, \uC790\uB124\uB77C\uBA74 \uBB34\uC5C7\uBD80\uD130 \uBCF4\uACA0\uB098?"
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uC5F0\uB9F9\uC758 \uD574\uC0B0 \uACF5\uACE0\uB97C \uC77D\uB294\uB2E4"
+      target: notice
+      tag: "\uACF5\uACE0"
+      to: h2
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uC70C\uC2A8 \uC528\uC758 \uC190\uACFC \uC18C\uB9E4\uB97C \uBCF8\uB2E4"
+      target: wilson
+      tag: 
+      to: h1b
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uC7A5\uB09C\uC774\uB77C\uBA70 \uB3CC\uB824\uBCF4\uB0B8\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uC70C\uC2A8 \uC528\uAC00 \uBAA8\uC790\uB97C \uC4F0\uACE0 \uB098\uAC00\uC790 \uBC29\uC758 \uC2DC\uACC4\uAC00 \uAC70\uAFB8\uB85C \uB3C8\uB2E4. \uBB38\uC774 \uB2E4\uC2DC \uC5F4\uB9AC\uACE0, \uBE68\uAC04 \uBA38\uB9AC\uAC00 \uB4E4\uC5B4\uC628\uB2E4."
+  - id: h1b
+    title: "\uC18C\uB9E4\uC758 \uBC18\uB4E4\uAC70\uB9BC"
+    hidden: 1
+    prompt: 
+    memory: "\uC758\uB8B0\uC778\uC758 \uC190\uACFC \uC18C\uB9E4\uB9CC \uBCF4\uACE0 \uC9C0\uB098\uC628 \uC77C\uC744 \uC9D0\uC791\uD588\uB2E4"
+    ask: "\uD0D0\uC815\uC774 \uC190\uB2D8 \uC18C\uB9E4\uB9CC \uBCF4\uACE0\uB3C4 \uBB34\uC2A8 \uC77C\uC744 \uD558\uB294\uC9C0 \uB9DE\uD788\uB294 \uC7A5\uBA74\uC774 \uB098\uC624\uB294 \uCC45\uC744 \uCC3E\uC544\uC694."
+    next: h2
+    money: 0
+    step: 0
+    party: []
+    bg: holmes-room
+    fx: 
+    stage:
+    - id: me
+      x: 26
+      bottom: 5
+      size: 19
+      face: 
+    - id: holmes
+      x: 48
+      bottom: 5
+      size: 19
+      face: talk
+    - id: wilson
+      x: 76
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - holmes
+    - wilson
+    lines:
+    - who: 
+      text: "\uC624\uB978\uC190\uC774 \uC67C\uC190\uBCF4\uB2E4 \uD06C\uB2E4. \uC624\uB798 \uBAB8\uC744 \uC4F0\uB294 \uC77C\uC744 \uD588\uB2E4\uB294 \uB73B\uC774\uB2E4."
+    - who: 
+      text: "\uC624\uB978\uCABD \uC18C\uB9E4 \uB05D\uC774 \uBC18\uB4E4\uBC18\uB4E4\uD558\uB2E4. \uC694\uC998 \uAE00\uC744 \uB9CE\uC774 \uC4F4 \uC0AC\uB78C\uC758 \uC18C\uB9E4\uB2E4."
+    - who: holmes
+      text: "\uD6CC\uB96D\uD558\uB124. \uBCF4\uB294 \uAC83\uACFC \uAD00\uCC30\uD558\uB294 \uAC83\uC740 \uB2E4\uB974\uC9C0."
+    choices: []
+  - id: h2
+    title: "\uC804\uB2F9\uD3EC \uC55E"
+    hidden: 0
+    prompt: "\uC5B4\uB514\uB97C \uBCFC\uAE4C?"
+    memory: "\uBC18\uAC12 \uC6D4\uAE09\uC5D0 \uC77C\uD55C\uB2E4\uB294 \uC810\uC6D0\uC758 \uBC14\uC9C0 \uBB34\uB98E\uC774 \uB2F3\uC544 \uC788\uC5C8\uB2E4"
+    ask: "\uCE5C\uC808\uD55C \uC9C1\uC6D0\uC774 \uC0AC\uC2E4 \uC218\uC0C1\uD588\uC5B4\uC694. \uD0D0\uC815\uC740 \uC5BC\uAD74\uBCF4\uB2E4 \uBC14\uC9C0 \uBB34\uB98E\uC744 \uBD24\uB300\uC694. \uADF8\uB7F0 \uCC45 \uC788\uB098\uC694?"
+    next: 
+    money: 0
+    step: 1
+    party: []
+    bg: holmes-street
+    fx: 
+    stage:
+    - id: me
+      x: 24
+      bottom: 5
+      size: 19
+      face: 
+    - id: holmes
+      x: 42
+      bottom: 5
+      size: 19
+      face: 
+    - id: clay
+      x: 72
+      bottom: 5
+      size: 19
+      face: talk
+    spots:
+    - id: pave
+      x: 34
+      y: 78
+      w: 22
+      h: 12
+    onStage:
+    - me
+    - holmes
+    - clay
+    lines:
+    - who: 
+      text: "\uD648\uC988\uB294 \uC9C0\uD321\uC774\uB85C \uC804\uB2F9\uD3EC \uC55E \uBCF4\uB3C4\uB97C \uB450\uC138 \uBC88 \uB450\uB4DC\uB9B0\uB2E4."
+    - who: clay
+      text: "\uAE38\uC744 \uBB3C\uC73C\uC2DC\uB824\uACE0\uC694? \uC624\uB978\uCABD\uC73C\uB85C \uC138 \uBC88\uC9F8, \uC67C\uCABD\uC73C\uB85C \uB124 \uBC88\uC9F8\uC694."
+    - who: 
+      text: "\uC2F9\uC2F9\uD55C \uC810\uC6D0\uC774\uB2E4. \uBC18\uAC12 \uC6D4\uAE09\uC5D0 \uC77C\uD55C\uB2E4\uB294 \uBC14\uB85C \uADF8 \uC0AC\uB78C\uC774\uB2E4."
+    - who: holmes
+      text: "\uB098\uB294 \uADF8\uC758 \uC5BC\uAD74\uBCF4\uB2E4 \uBC14\uC9C0 \uBB34\uB98E\uC744 \uBCF4\uACE0 \uC2F6\uC5C8\uB124."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uC810\uC6D0\uC758 \uBC14\uC9C0 \uBB34\uB98E\uC744 \uBCF8\uB2E4"
+      target: clay
+      tag: 
+      to: h3
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uB450\uB4DC\uB9B0 \uBCF4\uB3C4\uC5D0 \uADC0\uB97C \uB304\uB2E4"
+      target: pave
+      tag: "\uBCF4\uB3C4"
+      to: h3
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uC810\uC6D0\uC744 \uADF8 \uC790\uB9AC\uC5D0\uC11C \uBD99\uC7A1\uB294\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\u201C\uBB34\uC2A8 \uC99D\uAC70\uB85C\uC694?\u201D \uC810\uC6D0\uC774 \uC6C3\uB294\uB2E4. \uB208\uC744 \uAE5C\uBE61\uC774\uC790 \uB2F9\uC2E0\uC740 \uB2E4\uC2DC \uBCF4\uB3C4 \uC704\uC5D0 \uC11C \uC788\uB2E4."
+  - id: h3
+    title: "\uC740\uD589\uC758 \uC9C0\uD558 \uAE08\uACE0"
+    hidden: 0
+    prompt: "\uC5B4\uB514\uC5D0 \uC228\uC744\uAE4C?"
+    memory: "\uBD88 \uAEBC\uC9C4 \uC740\uD589 \uAE08\uACE0\uC5D0\uC11C \uAE08\uD654 \uC0C1\uC790 \uB4A4\uC5D0 \uC228\uC5B4 \uAE30\uB2E4\uB838\uB2E4"
+    ask: "\uAE5C\uAE5C\uD55C \uAE08\uACE0\uC5D0\uC11C \uC228\uC8FD\uC774\uACE0 \uBC94\uC778\uC744 \uAE30\uB2E4\uB9AC\uB294 \uC7A5\uBA74\uC774 \uC788\uB294 \uCC45\uC774\uC694. \uC190\uC5D0 \uB540\uC774 \uB098\uB294 \uC774\uC57C\uAE30\uB97C \uC6D0\uD574\uC694."
+    next: 
+    money: 0
+    step: 2
+    party: []
+    bg: holmes-vault
+    fx: glow
+    stage:
+    - id: me
+      x: 26
+      bottom: 5
+      size: 19
+      face: 
+    - id: holmes
+      x: 46
+      bottom: 5
+      size: 19
+      face: talk
+    - id: banker
+      x: 70
+      bottom: 5
+      size: 19
+      face: worried
+    spots:
+    - id: crates
+      x: 64
+      y: 50
+      w: 28
+      h: 26
+    onStage:
+    - me
+    - holmes
+    - banker
+    lines:
+    - who: 
+      text: "\uBC24 \uC5F4 \uC2DC. \uC804\uB2F9\uD3EC \uB4A4 \uC740\uD589\uC758 \uC9C0\uD558 \uAE08\uACE0\uC5D0 \uAE08\uD654 \uC0C1\uC790\uAC00 \uC313\uC5EC \uC788\uB2E4."
+    - who: banker
+      text: "\uC774 \uAE08\uD654\uB97C \uB178\uB9AC\uB294 \uC790\uAC00 \uC788\uB2E4\uB294 \uAC81\uB2C8\uAE4C?"
+    - who: holmes
+      text: "\uC804\uB2F9\uD3EC \uC9C0\uD558\uC5D0\uC11C \uC774\uCABD\uC73C\uB85C \uAD74\uC744 \uD320\uC744 \uAC81\uB2C8\uB2E4. \uC624\uB298 \uBC24\uC774\uC9C0\uC694."
+    - who: holmes
+      text: "\uB4F1\uBD88\uC744 \uAC00\uB9AC\uAC8C. \uC774\uC81C\uBD80\uD130\uB294 \uC5B4\uB460 \uC18D\uC5D0\uC11C \uAE30\uB2E4\uB824\uC57C \uD558\uB124."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uAE08\uD654 \uC0C1\uC790 \uB4A4\uC5D0 \uC228\uB294\uB2E4"
+      target: crates
+      tag: "\uC0C1\uC790"
+      to: h4
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uB4F1\uBD88\uC744 \uCF20 \uCC44 \uAE30\uB2E4\uB9B0\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uBD88\uBE5B\uC774 \uBC14\uB2E5 \uD2C8\uC73C\uB85C \uC0C8\uC5B4 \uB098\uAC04\uB2E4. \uBC1C\uC18C\uB9AC\uAC00 \uBA40\uC5B4\uC9C0\uACE0, \uC2DC\uACC4\uAC00 \uB2E4\uC2DC \uBC24 \uC5F4 \uC2DC\uB97C \uCE5C\uB2E4."
+  - id: h4
+    title: "\uBC14\uB2E5\uC758 \uD2C8"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uBC14\uB2E5 \uD2C8\uC5D0\uC11C \uC62C\uB77C\uC628 \uC810\uC6D0\uC740 \uC740\uD589\uD138\uC774 \uC874 \uD074\uB808\uC774\uC600\uB2E4"
+    ask: "\uC5B4\uB460 \uC18D\uC5D0\uC11C \uBC14\uB2E5 \uD2C8\uC774 \uC5F4\uB9AC\uACE0 \uBC94\uC778\uC774 \uC62C\uB77C\uC624\uB294 \uC21C\uAC04, \uC228\uC774 \uBA4E\uB294 \uC7A5\uBA74\uC774 \uB098\uC624\uB294 \uCC45\uC774\uC694."
+    next: 
+    money: 0
+    step: 3
+    party: []
+    bg: holmes-vault
+    fx: 
+    stage:
+    - id: me
+      x: 24
+      bottom: 5
+      size: 19
+      face: worried
+    - id: holmes
+      x: 44
+      bottom: 5
+      size: 19
+      face: 
+    - id: clay
+      x: 72
+      bottom: 5
+      size: 19
+      face: angry
+    spots: []
+    onStage:
+    - me
+    - holmes
+    - clay
+    lines:
+    - who: 
+      text: "\uD55C \uC2DC\uAC04 \uB118\uAC8C \uD758\uB800\uC744\uAE4C. \uBC14\uB2E5 \uB3CC \uD2C8\uC5D0\uC11C \uAC00\uB290\uB2E4\uB780 \uBE5B\uC774 \uC0CC\uB2E4."
+    - who: 
+      text: "\uB3CC\uC774 \uB4E4\uB9AC\uACE0, \uD558\uC580 \uC190\uC774 \uC62C\uB77C\uC628\uB2E4. \uC774\uC5B4\uC11C \uB0AF\uC775\uC740 \uC5BC\uAD74."
+    - who: holmes
+      text: "\uAC70\uAE30\uAE4C\uC9C0\uB124, \uC874 \uD074\uB808\uC774."
+    - who: clay
+      text: "\u2026\uC644\uBCBD\uD588\uB294\uB370. \uBE68\uAC04 \uBA38\uB9AC \uC5F0\uB9F9\uAE4C\uC9C0 \uB9CC\uB4E4\uC5C8\uB294\uB370."
+    choices:
+    - kind: emotion
+      emotion: "\uAE34\uC7A5\uAC10"
+      label: "\uC2EC\uC7A5 \uC18C\uB9AC\uAC00 \uB4E4\uD0AC \uAC83 \uAC19\uC558\uC5B4."
+      target: 
+      tag: 
+      to: h5
+      text: "\uAD8C\uCD1D\uC744 \uC954 \uC190\uC774 \uC544\uC9C1\uB3C4 \uB5A8\uB9B0\uB2E4."
+    - kind: emotion
+      emotion: "\uAC10\uD0C4"
+      label: "\uC815\uB9D0 \uD648\uC988 \uB9D0\uB300\uB85C\uC57C."
+      target: 
+      tag: 
+      to: h5
+      text: "\uD648\uC988\uB294 \uC544\uBB34\uB807\uC9C0 \uC54A\uAC8C \uC218\uAC11\uC744 \uCC44\uC6B4\uB2E4."
+    - kind: emotion
+      emotion: "\uD638\uAE30\uC2EC"
+      label: "\uC5F0\uB9F9\uC740 \uB300\uCCB4 \uC65C \uB9CC\uB4E0 \uAC78\uAE4C?"
+      target: 
+      tag: 
+      to: h5
+      text: "\uB2F9\uC2E0\uC740 \uC218\uCCA9\uC744 \uAEBC\uB0B4 \uC9C8\uBB38\uBD80\uD130 \uC801\uB294\uB2E4."
+  - id: h5
+    title: "\uC0C8\uBCBD\uC758 \uC124\uBA85"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uC5F0\uB9F9\uC740 \uC758\uB8B0\uC778\uC744 \uAC00\uAC8C\uC5D0\uC11C \uB5BC\uC5B4 \uB193\uC73C\uB824\uB294 \uBBF8\uB07C\uC600\uB2E4"
+    ask: "\uCC98\uC74C\uC5D4 \uC6B0\uC2A4\uC6B4 \uC0AC\uAC74 \uAC19\uC558\uB294\uB370 \uD558\uB098\uD558\uB098 \uB9DE\uC544\uB5A8\uC5B4\uC9C0\uB294 \uC124\uBA85\uC744 \uB4E3\uACE0 \uC18C\uB984\uC774 \uB3CB\uB294 \uC774\uC57C\uAE30\uAC00 \uC88B\uC544\uC694."
+    next: 
+    money: 0
+    step: 4
+    party: []
+    bg: holmes-room
+    fx: 
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: 
+    - id: holmes
+      x: 58
+      bottom: 5
+      size: 19
+      face: happy
+    spots: []
+    onStage:
+    - me
+    - holmes
+    lines:
+    - who: holmes
+      text: "\uC5F0\uB9F9\uC740 \uC70C\uC2A8 \uC528\uB97C \uB0A0\uB9C8\uB2E4 \uBA87 \uC2DC\uAC04\uC529 \uAC00\uAC8C\uC5D0\uC11C \uB5BC\uC5B4 \uB193\uC744 \uBBF8\uB07C\uC600\uB124."
+    - who: holmes
+      text: "\uBCF4\uB3C4\uB97C \uB450\uB4DC\uB9B0 \uAC74 \uAD74\uC774 \uAC00\uAC8C \uC55E\uC774 \uC544\uB2C8\uB77C \uB4A4\uB85C \uB0AC\uB294\uC9C0 \uBCF4\uB824\uB358 \uAC70\uACE0."
+    - who: holmes
+      text: "\uB2F3\uC740 \uBB34\uB98E\uC740 \uBA87 \uC8FC \uB3D9\uC548 \uAD74\uC744 \uD310 \uD754\uC801\uC774\uC5C8\uC9C0."
+    choices:
+    - kind: emotion
+      emotion: "\uAC10\uD0C4"
+      label: "\uD558\uCC2E\uC740 \uB2E8\uC11C\uAC00 \uB2E4 \uC774\uC5B4\uC838 \uC788\uC5C8\uC5B4."
+      target: 
+      tag: 
+      to: h6
+      text: "\uB2F9\uC2E0\uC740 \uC624\uB298 \uBC24\uC744 \uCC98\uC74C\uBD80\uD130 \uB2E4\uC2DC \uB5A0\uC62C\uB9B0\uB2E4."
+    - kind: emotion
+      emotion: "\uD638\uAE30\uC2EC"
+      label: "\uB2E4\uC74C \uC0AC\uAC74\uC740 \uB610 \uBB58\uAE4C."
+      target: 
+      tag: 
+      to: h6
+      text: "\uCC3D\uBC16 \uAC70\uB9AC\uC758 \uC0AC\uB78C\uB4E4\uC774 \uBAA8\uB450 \uC0AC\uC5F0 \uC788\uC5B4 \uBCF4\uC778\uB2E4."
+    - kind: emotion
+      emotion: "\uAE34\uC7A5\uAC10"
+      label: "\uD558\uB8E8\uB9CC \uB2A6\uC5C8\uC5B4\uB3C4 \uAE08\uD654\uB294 \uC0AC\uB77C\uC84C\uACA0\uC9C0."
+      target: 
+      tag: 
+      to: h6
+      text: "\uC2DD\uC740 \uCC28\uB97C \uD55C \uBAA8\uAE08 \uB9C8\uC2E0\uB2E4."
+  - id: h6
+    title: "\uC0AC\uAC74 \uAE30\uB85D"
+    hidden: 0
+    prompt: 
+    memory: "\uD648\uC988\uB294 \uC791\uC740 \uC0AC\uAC74\uC774 \uB530\uBD84\uD568\uC744 \uB35C\uC5B4 \uC900\uB2E4\uACE0 \uD588\uB2E4"
+    ask: 
+    next: end
+    money: 0
+    step: 4
+    party: []
+    bg: holmes-room
+    fx: 
+    stage:
+    - id: me
+      x: 34
+      bottom: 5
+      size: 19
+      face: happy
+    - id: holmes
+      x: 60
+      bottom: 5
+      size: 19
+      face: 
+    spots: []
+    onStage:
+    - me
+    - holmes
+    lines:
+    - who: holmes
+      text: "\uB0B4 \uC0B6\uC740 \uB530\uBD84\uD568\uC5D0\uC11C \uBC97\uC5B4\uB098\uB824\uB294 \uAE34 \uBAB8\uBD80\uB9BC\uC774\uC9C0."
+    - who: holmes
+      text: "\uC774\uB7F0 \uC791\uC740 \uC0AC\uAC74\uB4E4\uC774 \uADF8\uAC78 \uC870\uAE08 \uB3C4\uC640\uC900\uB2E4\uB124."
+    - who: 
+      text: "\uB2F9\uC2E0\uC740 \uC218\uCCA9 \uB9E8 \uC704\uC5D0 \uC801\uB294\uB2E4. \u300C\uBE68\uAC04 \uBA38\uB9AC \uC5F0\uB9F9\u300D."
+    choices: []

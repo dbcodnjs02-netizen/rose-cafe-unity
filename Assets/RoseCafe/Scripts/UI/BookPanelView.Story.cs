@@ -103,7 +103,7 @@ namespace RoseCafe
             // 위쪽 표시
             int at = Mathf.Clamp(sc.step, 0, Mathf.Max(0, b.steps.Count - 1));
             track.text = b.steps.Count > 0 ? $"{(b.hud == "day" ? "지금" : "여기")}: {b.steps[at]} ({at + 1}/{b.steps.Count})" : "";
-            money.text = b.hud == "day" ? $"번 돈 {Won(run.money)}" : "";
+            money.text = b.hud == "day" && b.scenes.Exists(s => s.money > 0) ? $"번 돈 {Won(run.money)}" : "";
             party.text = b.hud == "map" && sc.party.Count > 0 ? "함께 걷는 친구: " + string.Join(", ", sc.party.Select(Name)) : "";
             pages.text = "남은 페이지 " + new string('■', Mathf.Max(0, run.pages)) + new string('□', Mathf.Max(0, b.pages - run.pages));
 

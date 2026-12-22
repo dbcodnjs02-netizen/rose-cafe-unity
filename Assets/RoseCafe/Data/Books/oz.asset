@@ -16,6 +16,7 @@ MonoBehaviour:
   title: "\uC624\uC988\uC758 \uB9C8\uBC95\uC0AC"
   author: "L. \uD504\uB7AD\uD06C \uBC14\uC6C0"
   year: 1900
+  yearText: 1900
   play: "\uBAA8\uD5D8"
   role: "\uD68C\uC624\uB9AC\uBC14\uB78C\uC5D0 \uC2E4\uB824 \uC628 \uC544\uC774"
   color: '#4f8a5b'

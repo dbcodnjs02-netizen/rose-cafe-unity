@@ -1,0 +1,541 @@
+{
+ "id": "socrates",
+ "title": "소크라테스의 변명",
+ "author": "플라톤",
+ "year": -399,
+ "yearText": "BC 399",
+ "play": "법정극",
+ "role": "사형 재판에 선 일흔 살 철학자",
+ "color": "#a08a5a",
+ "intro": "아테네 법정에서, 젊은이를 망쳤다는 죄로 고발된 채 스스로를 변론한다.",
+ "notice": "사형 판결이 나와요.",
+ "pages": 3,
+ "hud": "day",
+ "steps": [
+  "재판 아침",
+  "변론",
+  "첫 표결",
+  "형량",
+  "해 질 녘"
+ ],
+ "emotions": [
+  "신념",
+  "담담함",
+  "아쉬움"
+ ],
+ "themes": [
+  {
+   "name": "재판",
+   "detail": "죽을 수도 있는 재판에서 생각을 굽히지 않아요"
+  }
+ ],
+ "mood": "돌기둥이 늘어선 법정에서 수백 명의 시민 앞에 홀로 선 장면",
+ "start": "c1",
+ "emotionAsks": [
+  {
+   "pair": "신념+담담함",
+   "line": "끝이 정해졌는데도 제가 옳다고 믿는 걸 조용히 지키는 마음이에요."
+  },
+  {
+   "pair": "신념+아쉬움",
+   "line": "후회는 없지만, 남겨 두고 가는 사람들 생각에 마음이 쓰여요."
+  },
+  {
+   "pair": "담담함+아쉬움",
+   "line": "받아들이려고 하는데, 더 하고 싶은 이야기가 남아 있는 기분이에요."
+  }
+ ],
+ "cast": [
+  {
+   "id": "meletus",
+   "name": "멜레토스"
+  },
+  {
+   "id": "crito",
+   "name": "크리톤"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "c1",
+   "title": "오백 명의 배심원",
+   "hidden": false,
+   "prompt": "어떻게 변론을 시작할까?",
+   "memory": "오백 명의 시민 앞에서 젊은이를 망쳤다는 고발을 들었다",
+   "ask": "평생 처음 수많은 사람 앞에 서서 제가 한 일을 변명해야 했어요. 그런 장면이 나오는 책 있을까요?",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "meletus"
+   ],
+   "bg": "soc-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 38,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "meletus",
+     "x": 70,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "아테네 법정. 오백 명의 시민이 돌계단에 앉아 당신을 본다."
+    },
+    {
+     "who": "meletus",
+     "text": "이자는 나라의 신을 믿지 않고, 젊은이들을 타락시켰습니다!"
+    },
+    {
+     "who": "",
+     "text": "당신은 일흔 살이다. 법정에 선 것은 처음이다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "꾸밈없이 말하겠다고 한다",
+     "target": "",
+     "tag": "",
+     "to": "c2",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "델포이 신탁 이야기를 꺼낸다",
+     "target": "",
+     "tag": "",
+     "to": "c1b",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "눈물로 동정을 구한다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "당신이 울며 매달리자 돌기둥이 하나씩 기운다. 눈을 뜨면 고발문 낭독이 처음부터 들린다."
+    }
+   ]
+  },
+  {
+   "id": "c1b",
+   "title": "신탁의 뜻",
+   "hidden": true,
+   "prompt": "",
+   "memory": "신탁의 뜻을 찾다가, 모른다는 걸 아는 것이 지혜임을 알았다",
+   "ask": "나는 아무것도 모른다는 걸 안다, 그 말이 나오는 책이 궁금해요.",
+   "money": 0,
+   "next": "c2",
+   "onStage": [
+    "me",
+    "meletus"
+   ],
+   "bg": "soc-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 42,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "meletus",
+     "x": 72,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 1,
+   "party": [],
+   "lines": [
+    {
+     "who": "me",
+     "text": "친구가 델포이에 가서 물었소. 소크라테스보다 지혜로운 이가 있느냐고."
+    },
+    {
+     "who": "me",
+     "text": "신은 없다고 했소. 나는 그 뜻을 알려고 지혜롭다는 이들을 찾아다녔소."
+    },
+    {
+     "who": "",
+     "text": "그들은 모르면서 안다고 믿었다. 당신은 모른다는 것을 알았다."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "c2",
+   "title": "멜레토스에게 묻다",
+   "hidden": false,
+   "prompt": "다음은?",
+   "memory": "질문 몇 개로 고발인 멜레토스의 말이 앞뒤가 안 맞음을 보였다",
+   "ask": "말싸움에서 화내지 않고 질문만으로 상대가 스스로 모순을 드러내게 하는 장면을 읽고 싶어요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "meletus"
+   ],
+   "bg": "soc-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 36,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "meletus",
+     "x": 70,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 1,
+   "party": [],
+   "lines": [
+    {
+     "who": "me",
+     "text": "멜레토스, 그럼 젊은이를 낫게 만드는 이는 누구요?"
+    },
+    {
+     "who": "meletus",
+     "text": "법률입니다. 아니, 여기 배심원 모두입니다."
+    },
+    {
+     "who": "me",
+     "text": "아테네 사람 모두가 이롭게 하는데, 나 하나만 해롭게 한다?"
+    },
+    {
+     "who": "",
+     "text": "배심원석에서 웃음이 터진다. 멜레토스의 얼굴이 붉어진다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "질문을 이어 간다",
+     "target": "meletus",
+     "tag": "",
+     "to": "c3",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "멜레토스를 비웃는다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "웃음소리가 커질수록 글자가 흐려진다. 당신은 다시 첫 질문 앞에 서 있다."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "서른 표",
+   "hidden": false,
+   "prompt": "무엇을 제안할까?",
+   "memory": "서른 표 차이로 유죄가 났고, 스스로 받을 벌을 제안해야 했다",
+   "ask": "아슬아슬한 차이로 결과가 갈렸어요. 그다음에 무엇을 고를지가 남은 이야기요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "crito"
+   ],
+   "bg": "soc-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 38,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "crito",
+     "x": 66,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 2,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "유죄 280표, 무죄 220표. 서른 표만 달랐어도 풀려났다."
+    },
+    {
+     "who": "",
+     "text": "이제 당신이 스스로 받을 벌을 제안할 차례다."
+    },
+    {
+     "who": "crito",
+     "text": "벌금을 내겠다고 하게. 돈은 우리가 모으겠네."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "나라에서 밥을 먹여 달라고 한다",
+     "target": "",
+     "tag": "",
+     "to": "c4",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "친구들이 모은 벌금을 말한다",
+     "target": "crito",
+     "tag": "",
+     "to": "c4",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "아테네를 떠나겠다고 한다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "“떠나겠소.” 말하자 돌계단이 바다로 변한다. 돌아보면 배심원들이 다시 표를 세고 있다."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "사형 판결",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "사형 판결 뒤에 \"나는 죽으러, 여러분은 살러\" 간다고 말했다",
+   "ask": "끝이 정해진 순간에도 담담하게 작별 인사를 건네는 사람이 나오는 책을 찾아요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "meletus"
+   ],
+   "bg": "soc-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 40,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "meletus",
+     "x": 72,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
+   "step": 3,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "두 번째 표결. 더 많은 표가 사형에 모인다."
+    },
+    {
+     "who": "me",
+     "text": "이제 떠날 시간이오. 나는 죽으러, 여러분은 살러."
+    },
+    {
+     "who": "me",
+     "text": "어느 쪽이 더 나은지는 신만이 아시오."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "신념",
+     "label": "나는 부끄러운 일을 하지 않았다.",
+     "target": "",
+     "tag": "",
+     "to": "c5",
+     "text": "당신은 고개를 든다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "담담함",
+     "label": "죽음은 긴 잠이거나 먼 여행이겠지.",
+     "target": "",
+     "tag": "",
+     "to": "c5",
+     "text": "숨이 고르게 내쉬어진다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "아쉬움",
+     "label": "젊은이들과 더 이야기하고 싶었는데.",
+     "target": "",
+     "tag": "",
+     "to": "c5",
+     "text": "돌계단 끝의 낯익은 얼굴들을 본다."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "무죄에 표를 던진 이들에게",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "마음속 목소리가 말리지 않았으니 나쁜 일이 아니라고 했다",
+   "ask": "마음속 목소리가 말리지 않았으니 괜찮다고 믿는 사람, 그런 신념을 다룬 책이 궁금해요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "crito"
+   ],
+   "bg": "soc-dusk",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 36,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "crito",
+     "x": 64,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "me",
+     "text": "내 안의 목소리는 오늘 한 번도 나를 말리지 않았소."
+    },
+    {
+     "who": "me",
+     "text": "그러니 이 일은 나쁜 일이 아닐 것이오."
+    },
+    {
+     "who": "crito",
+     "text": "그래도 나는… 자네를 잃고 싶지 않네."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "신념",
+     "label": "옳다고 믿은 길이니 후회는 없어.",
+     "target": "",
+     "tag": "",
+     "to": "c6",
+     "text": "노을이 돌기둥을 붉게 물들인다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "담담함",
+     "label": "모두 각자의 길로 가는 것뿐이야.",
+     "target": "",
+     "tag": "",
+     "to": "c6",
+     "text": "당신은 크리톤의 어깨를 두드린다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "아쉬움",
+     "label": "친구를 두고 가는 게 마음에 걸려.",
+     "target": "",
+     "tag": "",
+     "to": "c6",
+     "text": "크리톤의 눈가가 젖어 있다."
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "마지막 부탁",
+   "hidden": false,
+   "prompt": "",
+   "memory": "아들들이 덕보다 돈을 아끼면 꾸짖어 달라고 부탁했다",
+   "ask": "",
+   "money": 0,
+   "next": "end",
+   "onStage": [
+    "me",
+    "crito"
+   ],
+   "bg": "soc-dusk",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 40,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "crito",
+     "x": 66,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "me",
+     "text": "내 아들들이 자라서 덕보다 돈을 아끼거든, 나처럼 꾸짖어 주시오."
+    },
+    {
+     "who": "",
+     "text": "당신은 천천히 법정을 걸어 나간다."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

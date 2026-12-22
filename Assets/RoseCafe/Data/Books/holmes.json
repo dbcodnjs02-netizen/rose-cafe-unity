@@ -1,0 +1,633 @@
+{
+ "id": "holmes",
+ "title": "셜록 홈즈의 모험",
+ "author": "아서 코난 도일",
+ "year": 1892,
+ "yearText": "1892",
+ "play": "추리극",
+ "role": "홈즈의 친구이자 사건 기록자 (「빨간 머리 연맹」 편)",
+ "color": "#4f5d6e",
+ "intro": "빨간 머리 남자만 뽑던 수상한 일자리가 사라졌다. 그 뒤에 숨은 계획을 쫓는다.",
+ "notice": "",
+ "pages": 3,
+ "hud": "day",
+ "steps": [
+  "토요일 아침",
+  "한낮",
+  "밤 열 시",
+  "자정",
+  "새벽"
+ ],
+ "emotions": [
+  "호기심",
+  "긴장감",
+  "감탄"
+ ],
+ "themes": [
+  {
+   "name": "수수께끼",
+   "detail": "하찮아 보이는 일자리 뒤에 숨은 계획을 풀어요"
+  }
+ ],
+ "mood": "안개 낀 도시, 벽난로 앞 파이프 연기 속에서 이상한 의뢰를 듣는 장면",
+ "start": "h1",
+ "emotionAsks": [
+  {
+   "pair": "호기심+긴장감",
+   "line": "궁금해서 계속 따라가는데, 들킬까 봐 숨도 크게 못 쉬는 이야기요."
+  },
+  {
+   "pair": "호기심+감탄",
+   "line": "왜 그런지 궁금했던 게 하나씩 풀리면서 우와 소리가 나오는 이야기요."
+  },
+  {
+   "pair": "긴장감+감탄",
+   "line": "손에 땀을 쥐다가 마지막에 모든 게 맞아떨어지는 순간이 좋았어요."
+  }
+ ],
+ "cast": [
+  {
+   "id": "wilson",
+   "name": "윌슨 씨"
+  },
+  {
+   "id": "holmes",
+   "name": "셜록 홈즈"
+  },
+  {
+   "id": "notice",
+   "name": "연맹 해산 공고"
+  },
+  {
+   "id": "clay",
+   "name": "점원"
+  },
+  {
+   "id": "banker",
+   "name": "메리웨더 씨"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "h1",
+   "title": "베이커가 221B",
+   "hidden": false,
+   "prompt": "무엇을 살펴볼까?",
+   "memory": "빨간 머리만 뽑던 연맹이 하루아침에 사라졌다는 의뢰를 들었다",
+   "ask": "말도 안 되게 좋은 일자리가 갑자기 사라졌대요. 그 뒤에 무슨 꿍꿍이가 있었는지 파헤치는 이야기 없을까요?",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "holmes",
+    "notice",
+    "wilson"
+   ],
+   "bg": "holmes-room",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 22,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "holmes",
+     "x": 44,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "notice",
+     "x": 60,
+     "bottom": 26,
+     "size": 8,
+     "face": ""
+    },
+    {
+     "id": "wilson",
+     "x": 78,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "wilson",
+     "text": "제 머리가 이렇게 빨간 덕분에 일자리를 얻었지 뭡니까."
+    },
+    {
+     "who": "",
+     "text": "전당포 주인 윌슨 씨. 빨간 머리 연맹이 매주 사 파운드를 줬다고 한다."
+    },
+    {
+     "who": "wilson",
+     "text": "백과사전을 베끼는 일이었는데, 오늘 아침 연맹이 사라졌어요."
+    },
+    {
+     "who": "holmes",
+     "text": "{name}, 자네라면 무엇부터 보겠나?"
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "연맹의 해산 공고를 읽는다",
+     "target": "notice",
+     "tag": "공고",
+     "to": "h2",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "윌슨 씨의 손과 소매를 본다",
+     "target": "wilson",
+     "tag": "",
+     "to": "h1b",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "장난이라며 돌려보낸다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "윌슨 씨가 모자를 쓰고 나가자 방의 시계가 거꾸로 돈다. 문이 다시 열리고, 빨간 머리가 들어온다."
+    }
+   ]
+  },
+  {
+   "id": "h1b",
+   "title": "소매의 반들거림",
+   "hidden": true,
+   "prompt": "",
+   "memory": "의뢰인의 손과 소매만 보고 지나온 일을 짐작했다",
+   "ask": "탐정이 손님 소매만 보고도 무슨 일을 하는지 맞히는 장면이 나오는 책을 찾아요.",
+   "money": 0,
+   "next": "h2",
+   "onStage": [
+    "me",
+    "holmes",
+    "wilson"
+   ],
+   "bg": "holmes-room",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 26,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "holmes",
+     "x": 48,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "wilson",
+     "x": 76,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "오른손이 왼손보다 크다. 오래 몸을 쓰는 일을 했다는 뜻이다."
+    },
+    {
+     "who": "",
+     "text": "오른쪽 소매 끝이 반들반들하다. 요즘 글을 많이 쓴 사람의 소매다."
+    },
+    {
+     "who": "holmes",
+     "text": "훌륭하네. 보는 것과 관찰하는 것은 다르지."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "h2",
+   "title": "전당포 앞",
+   "hidden": false,
+   "prompt": "어디를 볼까?",
+   "memory": "반값 월급에 일한다는 점원의 바지 무릎이 닳아 있었다",
+   "ask": "친절한 직원이 사실 수상했어요. 탐정은 얼굴보다 바지 무릎을 봤대요. 그런 책 있나요?",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "holmes",
+    "clay"
+   ],
+   "bg": "holmes-street",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 24,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "holmes",
+     "x": 42,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "clay",
+     "x": 72,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [
+    {
+     "id": "pave",
+     "x": 34,
+     "y": 78,
+     "w": 22,
+     "h": 12
+    }
+   ],
+   "step": 1,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "홈즈는 지팡이로 전당포 앞 보도를 두세 번 두드린다."
+    },
+    {
+     "who": "clay",
+     "text": "길을 물으시려고요? 오른쪽으로 세 번째, 왼쪽으로 네 번째요."
+    },
+    {
+     "who": "",
+     "text": "싹싹한 점원이다. 반값 월급에 일한다는 바로 그 사람이다."
+    },
+    {
+     "who": "holmes",
+     "text": "나는 그의 얼굴보다 바지 무릎을 보고 싶었네."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "점원의 바지 무릎을 본다",
+     "target": "clay",
+     "tag": "",
+     "to": "h3",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "두드린 보도에 귀를 댄다",
+     "target": "pave",
+     "tag": "보도",
+     "to": "h3",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "점원을 그 자리에서 붙잡는다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "“무슨 증거로요?” 점원이 웃는다. 눈을 깜빡이자 당신은 다시 보도 위에 서 있다."
+    }
+   ]
+  },
+  {
+   "id": "h3",
+   "title": "은행의 지하 금고",
+   "hidden": false,
+   "prompt": "어디에 숨을까?",
+   "memory": "불 꺼진 은행 금고에서 금화 상자 뒤에 숨어 기다렸다",
+   "ask": "깜깜한 금고에서 숨죽이고 범인을 기다리는 장면이 있는 책이요. 손에 땀이 나는 이야기를 원해요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "holmes",
+    "banker"
+   ],
+   "bg": "holmes-vault",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 26,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "holmes",
+     "x": 46,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "banker",
+     "x": 70,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [
+    {
+     "id": "crates",
+     "x": 64,
+     "y": 50,
+     "w": 28,
+     "h": 26
+    }
+   ],
+   "step": 2,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "밤 열 시. 전당포 뒤 은행의 지하 금고에 금화 상자가 쌓여 있다."
+    },
+    {
+     "who": "banker",
+     "text": "이 금화를 노리는 자가 있다는 겁니까?"
+    },
+    {
+     "who": "holmes",
+     "text": "전당포 지하에서 이쪽으로 굴을 팠을 겁니다. 오늘 밤이지요."
+    },
+    {
+     "who": "holmes",
+     "text": "등불을 가리게. 이제부터는 어둠 속에서 기다려야 하네."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "금화 상자 뒤에 숨는다",
+     "target": "crates",
+     "tag": "상자",
+     "to": "h4",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "등불을 켠 채 기다린다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "불빛이 바닥 틈으로 새어 나간다. 발소리가 멀어지고, 시계가 다시 밤 열 시를 친다."
+    }
+   ]
+  },
+  {
+   "id": "h4",
+   "title": "바닥의 틈",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "바닥 틈에서 올라온 점원은 은행털이 존 클레이였다",
+   "ask": "어둠 속에서 바닥 틈이 열리고 범인이 올라오는 순간, 숨이 멎는 장면이 나오는 책이요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "holmes",
+    "clay"
+   ],
+   "bg": "holmes-vault",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 24,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "holmes",
+     "x": 44,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "clay",
+     "x": 72,
+     "bottom": 5,
+     "size": 19,
+     "face": "angry"
+    }
+   ],
+   "spots": [],
+   "step": 3,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "한 시간 넘게 흘렀을까. 바닥 돌 틈에서 가느다란 빛이 샌다."
+    },
+    {
+     "who": "",
+     "text": "돌이 들리고, 하얀 손이 올라온다. 이어서 낯익은 얼굴."
+    },
+    {
+     "who": "holmes",
+     "text": "거기까지네, 존 클레이."
+    },
+    {
+     "who": "clay",
+     "text": "…완벽했는데. 빨간 머리 연맹까지 만들었는데."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "긴장감",
+     "label": "심장 소리가 들킬 것 같았어.",
+     "target": "",
+     "tag": "",
+     "to": "h5",
+     "text": "권총을 쥔 손이 아직도 떨린다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "감탄",
+     "label": "정말 홈즈 말대로야.",
+     "target": "",
+     "tag": "",
+     "to": "h5",
+     "text": "홈즈는 아무렇지 않게 수갑을 채운다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "호기심",
+     "label": "연맹은 대체 왜 만든 걸까?",
+     "target": "",
+     "tag": "",
+     "to": "h5",
+     "text": "당신은 수첩을 꺼내 질문부터 적는다."
+    }
+   ]
+  },
+  {
+   "id": "h5",
+   "title": "새벽의 설명",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "연맹은 의뢰인을 가게에서 떼어 놓으려는 미끼였다",
+   "ask": "처음엔 우스운 사건 같았는데 하나하나 맞아떨어지는 설명을 듣고 소름이 돋는 이야기가 좋아요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "holmes"
+   ],
+   "bg": "holmes-room",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 30,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "holmes",
+     "x": 58,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "holmes",
+     "text": "연맹은 윌슨 씨를 날마다 몇 시간씩 가게에서 떼어 놓을 미끼였네."
+    },
+    {
+     "who": "holmes",
+     "text": "보도를 두드린 건 굴이 가게 앞이 아니라 뒤로 났는지 보려던 거고."
+    },
+    {
+     "who": "holmes",
+     "text": "닳은 무릎은 몇 주 동안 굴을 판 흔적이었지."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "감탄",
+     "label": "하찮은 단서가 다 이어져 있었어.",
+     "target": "",
+     "tag": "",
+     "to": "h6",
+     "text": "당신은 오늘 밤을 처음부터 다시 떠올린다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "호기심",
+     "label": "다음 사건은 또 뭘까.",
+     "target": "",
+     "tag": "",
+     "to": "h6",
+     "text": "창밖 거리의 사람들이 모두 사연 있어 보인다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "긴장감",
+     "label": "하루만 늦었어도 금화는 사라졌겠지.",
+     "target": "",
+     "tag": "",
+     "to": "h6",
+     "text": "식은 차를 한 모금 마신다."
+    }
+   ]
+  },
+  {
+   "id": "h6",
+   "title": "사건 기록",
+   "hidden": false,
+   "prompt": "",
+   "memory": "홈즈는 작은 사건이 따분함을 덜어 준다고 했다",
+   "ask": "",
+   "money": 0,
+   "next": "end",
+   "onStage": [
+    "me",
+    "holmes"
+   ],
+   "bg": "holmes-room",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    },
+    {
+     "id": "holmes",
+     "x": 60,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "holmes",
+     "text": "내 삶은 따분함에서 벗어나려는 긴 몸부림이지."
+    },
+    {
+     "who": "holmes",
+     "text": "이런 작은 사건들이 그걸 조금 도와준다네."
+    },
+    {
+     "who": "",
+     "text": "당신은 수첩 맨 위에 적는다. 「빨간 머리 연맹」."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

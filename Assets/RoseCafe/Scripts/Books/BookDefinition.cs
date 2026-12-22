@@ -44,6 +44,8 @@ namespace RoseCafe
     {
         public string id, title, author;
         public int year;
+        [Tooltip("표지와 목록에 보일 연도 (기원전 책 등). 비면 year")] public string yearText;
+        public string YearLabel => string.IsNullOrEmpty(yearText) ? year.ToString() : yearText;
         public string play, role;
         [Tooltip("표지 색 (#rrggbb)")] public string color = "#888888";
         public Color Tint => ColorUtility.TryParseHtmlString(color, out var c) ? c : Color.gray;

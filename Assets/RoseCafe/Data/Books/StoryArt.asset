@@ -13,6 +13,34 @@ MonoBehaviour:
   m_Name: StoryArt
   m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.StoryArt
   backgrounds:
+  - id: alice-bank
+    sprite: {fileID: 21300000, guid: 41fae5b90b89c134bbe5ab8d73117de6, type: 3}
+  - id: alice-court
+    sprite: {fileID: 21300000, guid: 20dcdccfc336edc4597f3849cdb2879a, type: 3}
+  - id: alice-forest
+    sprite: {fileID: 21300000, guid: 0903847f517cea2488b2bd2cde44e137, type: 3}
+  - id: alice-hall
+    sprite: {fileID: 21300000, guid: c69d1a854bb53e54a9d6db8410303668, type: 3}
+  - id: alice-hole
+    sprite: {fileID: 21300000, guid: 753f7dbbd524f3e428bffc442f766ec3, type: 3}
+  - id: alice-tea
+    sprite: {fileID: 21300000, guid: d958ef95183aeab4a81920618c01b884, type: 3}
+  - id: frank-alps
+    sprite: {fileID: 21300000, guid: cc2fa8b1626ebf9448e03cadefab49f8, type: 3}
+  - id: frank-geneva
+    sprite: {fileID: 21300000, guid: 79241ce6bd98c224cb5ce0db4491be7d, type: 3}
+  - id: frank-hut
+    sprite: {fileID: 21300000, guid: 0bba72a05a68fca42a53520abae02742, type: 3}
+  - id: frank-ice
+    sprite: {fileID: 21300000, guid: 50ed73d34b5f1e24390207200e0a2090, type: 3}
+  - id: frank-lab
+    sprite: {fileID: 21300000, guid: 26e222b8905c9bf4eb27d8004e260cd8, type: 3}
+  - id: holmes-room
+    sprite: {fileID: 21300000, guid: 5139d67356442d2488206efadc09518e, type: 3}
+  - id: holmes-street
+    sprite: {fileID: 21300000, guid: 4d2a099066ee78846a38d0f52f58a621, type: 3}
+  - id: holmes-vault
+    sprite: {fileID: 21300000, guid: de24a79a597a99e43af7a29bac2b31b4, type: 3}
   - id: oz-corn
     sprite: {fileID: 21300000, guid: d9d79eb963edae54c8f34a8830ae951a, type: 3}
   - id: oz-emerald
@@ -29,6 +57,20 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b4c2cf573bc342943945ee87d8c8ad5a, type: 3}
   - id: oz-south
     sprite: {fileID: 21300000, guid: 14dabaab214ae6a4ebbf8e373451ecba, type: 3}
+  - id: pride-ball
+    sprite: {fileID: 21300000, guid: a079bd473fc2b274aaab92ba26afad94, type: 3}
+  - id: pride-estate
+    sprite: {fileID: 21300000, guid: 3fccf73be7a079b4eada7a7c73586e71, type: 3}
+  - id: pride-garden
+    sprite: {fileID: 21300000, guid: 272735914220c7845befd8b16c85c03f, type: 3}
+  - id: pride-parlor
+    sprite: {fileID: 21300000, guid: 6f16d551f335e5641a7fe7aeadcef34e, type: 3}
+  - id: pride-town
+    sprite: {fileID: 21300000, guid: fe427199ebd278340b35415f89b4d789, type: 3}
+  - id: soc-court
+    sprite: {fileID: 21300000, guid: 4d4b5c151512a3043a506bff21c18e43, type: 3}
+  - id: soc-dusk
+    sprite: {fileID: 21300000, guid: ac613850cc49c30429b24101070671af, type: 3}
   - id: unsu-fork
     sprite: {fileID: 21300000, guid: 241dec9f8c5c4454bbb8f7a2e0f26351, type: 3}
   - id: unsu-night
@@ -48,18 +90,80 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 36d5f717a034aca47a942df98dfc3251, type: 3}
   - id: aunt_talk
     sprite: {fileID: 21300000, guid: 791531471c3d5064998c902de365b33d, type: 3}
+  - id: banker_idle
+    sprite: {fileID: 21300000, guid: 61144a1a74012264a8b9ec5c307c31f3, type: 3}
+  - id: banker_talk
+    sprite: {fileID: 21300000, guid: f33811295d6c27f478cf2476908ca44f, type: 3}
+  - id: banker_worried
+    sprite: {fileID: 21300000, guid: 0d46a99fd25b7c049bccebab695e4e49, type: 3}
+  - id: bottle
+    sprite: {fileID: 21300000, guid: cf61a8ffebeb9124e80e1d345a29aee8, type: 3}
+  - id: cheshire_happy
+    sprite: {fileID: 21300000, guid: 450373c75645cb54eb9d37459843009f, type: 3}
+  - id: cheshire_idle
+    sprite: {fileID: 21300000, guid: 5764db6c9203be34daee2ed886584ec1, type: 3}
+  - id: cheshire_talk
+    sprite: {fileID: 21300000, guid: bbd747c14d6603443b8fe59ce976b242, type: 3}
   - id: chisam_idle
     sprite: {fileID: 21300000, guid: f3a6d4867c36d1b46b10c0a4fcad9d3b, type: 3}
   - id: chisam_talk
     sprite: {fileID: 21300000, guid: 5457b6b1eca2f984eaffd0bfb0ee1316, type: 3}
   - id: chisam_worried
     sprite: {fileID: 21300000, guid: 7e73c0bf60a37d048aaaccc72293f8ec, type: 3}
+  - id: clay_angry
+    sprite: {fileID: 21300000, guid: b3e8a508cd089874aab9614ffd566275, type: 3}
+  - id: clay_idle
+    sprite: {fileID: 21300000, guid: 94284353a9fcbe44489b563ea5fd20db, type: 3}
+  - id: clay_talk
+    sprite: {fileID: 21300000, guid: a4a46715581045742980020f16c6625c, type: 3}
+  - id: creature_idle
+    sprite: {fileID: 21300000, guid: 6635a346235f77d468b6918fd658ca41, type: 3}
+  - id: creature_talk
+    sprite: {fileID: 21300000, guid: 6cca49d0b82a49d4fa8492364f941a46, type: 3}
+  - id: crito_idle
+    sprite: {fileID: 21300000, guid: f671b942d51727e4990d3fb56123dc9e, type: 3}
+  - id: crito_talk
+    sprite: {fileID: 21300000, guid: 621eceddb5e32344cb4a520bc80984ba, type: 3}
+  - id: crito_worried
+    sprite: {fileID: 21300000, guid: 68e3b09926e0f2f49a8474939a7b2ac1, type: 3}
+  - id: darcy_happy
+    sprite: {fileID: 21300000, guid: d4d31839e6e07934b96a9cd44b48479e, type: 3}
+  - id: darcy_idle
+    sprite: {fileID: 21300000, guid: 58c586e2a514ebd48af59765f3e473c3, type: 3}
+  - id: darcy_talk
+    sprite: {fileID: 21300000, guid: 6e99aedfb633df34c8709da38c108e12, type: 3}
+  - id: elizabeth_idle
+    sprite: {fileID: 21300000, guid: 1b0e76c84deee7f4c808c18c1ea573e2, type: 3}
+  - id: elizabeth_talk
+    sprite: {fileID: 21300000, guid: 82ee35259b153b24caff8e0234019ca2, type: 3}
+  - id: elizabeth_worried
+    sprite: {fileID: 21300000, guid: b89eb03ffd4e2ff4f95502327c38f601, type: 3}
   - id: glinda_happy
     sprite: {fileID: 21300000, guid: c28e85137475bc14a90897dd878644a4, type: 3}
   - id: glinda_idle
     sprite: {fileID: 21300000, guid: 42f26e67c3de93949893374a48c1171b, type: 3}
   - id: glinda_talk
     sprite: {fileID: 21300000, guid: f860184548bb828489575214952b547b, type: 3}
+  - id: hare_idle
+    sprite: {fileID: 21300000, guid: 9c2b1fda165c7e74c962909deb121f43, type: 3}
+  - id: hare_talk
+    sprite: {fileID: 21300000, guid: 8030904fb325646459d7481b1d07f832, type: 3}
+  - id: hatter_idle
+    sprite: {fileID: 21300000, guid: a492614a5fe421e449430f84440a3820, type: 3}
+  - id: hatter_talk
+    sprite: {fileID: 21300000, guid: 93c7d23494c8fa545814312b6622db62, type: 3}
+  - id: holmes_happy
+    sprite: {fileID: 21300000, guid: 1bb3a2d6e60c2764987deb73ebae908d, type: 3}
+  - id: holmes_idle
+    sprite: {fileID: 21300000, guid: 50b0ce34d030c8948899fc1b1392acff, type: 3}
+  - id: holmes_talk
+    sprite: {fileID: 21300000, guid: 51c7bc860fd9bf64582ebac4479fef5b, type: 3}
+  - id: jane_idle
+    sprite: {fileID: 21300000, guid: 6b45ec4c13c7ee644ac360d6cb62220f, type: 3}
+  - id: jane_talk
+    sprite: {fileID: 21300000, guid: deb8b4b77b7b2254d8939aeca93de86e, type: 3}
+  - id: letter
+    sprite: {fileID: 21300000, guid: 3bf4689d28dde1e47995f80db3dac6c9, type: 3}
   - id: lion
     sprite: {fileID: 21300000, guid: d08c0c43a522fb44c9230de7ff186949, type: 3}
   - id: me_angry
@@ -72,10 +176,30 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 967563baa18d6714e95fc05667049b1d, type: 3}
   - id: me_worried
     sprite: {fileID: 21300000, guid: 842156846f136c944bfc13cd69b94f50, type: 3}
+  - id: meletus_happy
+    sprite: {fileID: 21300000, guid: cc7aeae9361b38941beae29dd8a24ca5, type: 3}
+  - id: meletus_idle
+    sprite: {fileID: 21300000, guid: d9fa7a6269e250b48bf2ccfaacba34d5, type: 3}
+  - id: meletus_talk
+    sprite: {fileID: 21300000, guid: e88b01fe84f994e438708d5e30a6401e, type: 3}
+  - id: meletus_worried
+    sprite: {fileID: 21300000, guid: 0083d48ccd67f3843b84f5142ecf537e, type: 3}
   - id: northWitch_idle
     sprite: {fileID: 21300000, guid: 9ac9584cf6e632e4ba34de6e460bce4a, type: 3}
   - id: northWitch_talk
     sprite: {fileID: 21300000, guid: 3a04d9e9bcb3cca48ba6440a82ed3251, type: 3}
+  - id: notice
+    sprite: {fileID: 21300000, guid: 9abf4ad9f9c20e64b81ee1ac4f5027e3, type: 3}
+  - id: queen_angry
+    sprite: {fileID: 21300000, guid: 31759db8772f7424b93e66d9d44fbc41, type: 3}
+  - id: queen_idle
+    sprite: {fileID: 21300000, guid: d8c6006f2be4db74fb7d5966d8d51446, type: 3}
+  - id: queen_talk
+    sprite: {fileID: 21300000, guid: e10bacc104ca81a4f854120831326a2b, type: 3}
+  - id: rabbit_idle
+    sprite: {fileID: 21300000, guid: 9b0e4199e57c77b4db047303c01665be, type: 3}
+  - id: rabbit_talk
+    sprite: {fileID: 21300000, guid: c5387584204f52e42a8066e81373e165, type: 3}
   - id: rickshaw
     sprite: {fileID: 21300000, guid: aa94494bf11b23b4ebb16d041a27dd14, type: 3}
   - id: rider
@@ -84,6 +208,10 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: c3e30de5575298d4680ae9aa1e9ce76d, type: 3}
   - id: shoes
     sprite: {fileID: 21300000, guid: 36057497ae07fa44d83b1356376269cd, type: 3}
+  - id: sister_idle
+    sprite: {fileID: 21300000, guid: d6cdd8b4630761049a83897a76c280b2, type: 3}
+  - id: sister_talk
+    sprite: {fileID: 21300000, guid: 79a04536db2ebd148801d1e625a43994, type: 3}
   - id: soup
     sprite: {fileID: 21300000, guid: 6fdcff8579d700349b1b1fe7a4eb8e69, type: 3}
   - id: student_idle
@@ -94,10 +222,26 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 0db56de6a59fbbd4fb593b5793e77aa3, type: 3}
   - id: toto
     sprite: {fileID: 21300000, guid: 21eca2239ce837443bc43591e4f7a304, type: 3}
+  - id: walton_idle
+    sprite: {fileID: 21300000, guid: 96d4b75424beef74c8ef6272ec3b6492, type: 3}
+  - id: walton_talk
+    sprite: {fileID: 21300000, guid: dfd8c08cc46fba44e8f1731dfa5353da, type: 3}
+  - id: walton_worried
+    sprite: {fileID: 21300000, guid: f08f9b6ff6ae19542abb20cc08dec749, type: 3}
+  - id: wickham_idle
+    sprite: {fileID: 21300000, guid: 4d986133047a87848b7c299ee5094230, type: 3}
+  - id: wickham_talk
+    sprite: {fileID: 21300000, guid: af59ab3e0a5caa94f833a9280ec43c76, type: 3}
   - id: wife
     sprite: {fileID: 21300000, guid: 7a9ec6eff941fe543a4840d0a456b6b1, type: 3}
   - id: wifeStill
     sprite: {fileID: 21300000, guid: e2be56aad96cf554eb80a9d00b5dace1, type: 3}
+  - id: wilson_idle
+    sprite: {fileID: 21300000, guid: e3b969a657fd38e44ae3cde2baac4dc3, type: 3}
+  - id: wilson_talk
+    sprite: {fileID: 21300000, guid: a148e57c901aba74499e52e39b0b6a87, type: 3}
+  - id: wilson_worried
+    sprite: {fileID: 21300000, guid: 88b4e32f3ca391c4fb7252d914ebf92d, type: 3}
   - id: wizard_idle
     sprite: {fileID: 21300000, guid: f54b74d92d551e848814056793005f23, type: 3}
   - id: wizard_talk

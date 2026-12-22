@@ -1,0 +1,564 @@
+{
+ "id": "pride",
+ "title": "오만과 편견",
+ "author": "제인 오스틴",
+ "year": 1813,
+ "yearText": "1813",
+ "play": "연애극",
+ "role": "롱번 베넷가의 둘째 딸",
+ "color": "#b0607a",
+ "intro": "무도회에서 들은 한마디 때문에 한 신사를 오해하고, 편지 한 통으로 다시 알아 간다.",
+ "notice": "",
+ "pages": 3,
+ "hud": "map",
+ "steps": [
+  "메리턴 무도회장",
+  "메리턴 거리",
+  "헌스퍼드 목사관",
+  "펨벌리",
+  "롱번"
+ ],
+ "emotions": [
+  "자존심",
+  "부끄러움",
+  "설렘"
+ ],
+ "themes": [
+  {
+   "name": "첫인상",
+   "detail": "무도회에서 들은 한마디로 사람을 다 안다고 믿었어요"
+  },
+  {
+   "name": "편지",
+   "detail": "편지 한 통에 오해가 하나씩 풀려요"
+  }
+ ],
+ "mood": "촛불 켠 무도회장, 음악 사이로 누군가의 차가운 한마디가 들리는 장면",
+ "start": "p1",
+ "emotionAsks": [
+  {
+   "pair": "자존심+부끄러움",
+   "line": "제가 틀렸다는 걸 알았는데, 그래도 먼저 숙이기는 싫은 마음이에요."
+  },
+  {
+   "pair": "자존심+설렘",
+   "line": "자꾸 마음이 가는데, 처음에 들은 말 때문에 쉽게 인정이 안 돼요."
+  },
+  {
+   "pair": "부끄러움+설렘",
+   "line": "오해했던 게 미안해서 얼굴이 빨개지는데, 그 사람이 다시 좋아 보여요."
+  }
+ ],
+ "cast": [
+  {
+   "id": "jane",
+   "name": "제인"
+  },
+  {
+   "id": "darcy",
+   "name": "다아시"
+  },
+  {
+   "id": "wickham",
+   "name": "위컴"
+  },
+  {
+   "id": "letter",
+   "name": "다아시의 편지"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "p1",
+   "title": "메리턴 무도회",
+   "hidden": false,
+   "prompt": "어떻게 할까?",
+   "memory": "무도회에서 다아시가 나를 두고 \"참을 만은 하다\"고 했다",
+   "ask": "처음 만난 자리에서 저를 깎아내리는 말을 엿들었어요. 그 사람이랑 자꾸 엮이게 되는 이야기가 있을까요?",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "jane",
+    "darcy"
+   ],
+   "bg": "pride-ball",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 26,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "jane",
+     "x": 44,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "darcy",
+     "x": 76,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "무도회장이 술렁인다. 연 수입이 만 파운드라는 신사가 왔다."
+    },
+    {
+     "who": "jane",
+     "text": "{name}, 저분이 다아시 씨래. 아직 한 번도 춤을 안 추셨대."
+    },
+    {
+     "who": "darcy",
+     "text": "참을 만은 하군. 하지만 내 마음이 움직일 만큼은 아니야."
+    },
+    {
+     "who": "",
+     "text": "분명히 들렸다. 당신 이야기다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "친구들에게 웃으며 이야기해 버린다",
+     "target": "jane",
+     "tag": "",
+     "to": "p2",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "다아시를 가만히 지켜본다",
+     "target": "darcy",
+     "tag": "",
+     "to": "p1b",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "다아시에게 춤을 청한다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "손을 내밀자 음악이 거꾸로 흐른다. 정신을 차리면 다시 그 한마디가 들리기 직전이다."
+    }
+   ]
+  },
+  {
+   "id": "p1b",
+   "title": "창가의 시선",
+   "hidden": true,
+   "prompt": "",
+   "memory": "다아시의 눈길이 자꾸 나에게 머물렀지만 흠을 찾는 줄 알았다",
+   "ask": "저를 싫어하는 줄 알았던 사람이 사실은 자꾸 저를 보고 있었대요. 그런 오해가 나오는 책 있나요?",
+   "money": 0,
+   "next": "p2",
+   "onStage": [
+    "me",
+    "darcy"
+   ],
+   "bg": "pride-ball",
+   "fx": "glow",
+   "stage": [
+    {
+     "id": "me",
+     "x": 30,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "darcy",
+     "x": 70,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "다아시는 아무와도 말을 섞지 않는다. 그런데 눈길이 자꾸 이쪽에 머문다."
+    },
+    {
+     "who": "",
+     "text": "당신이 돌아보면, 그는 곧장 창밖을 본다."
+    },
+    {
+     "who": "me",
+     "text": "흠잡을 데를 찾는 거겠지."
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "p2",
+   "title": "위컴의 이야기",
+   "hidden": false,
+   "prompt": "위컴의 말을…",
+   "memory": "상냥한 위컴에게서 다아시가 유산을 가로챘다는 말을 들었다",
+   "ask": "말 잘하는 사람이 들려준 이야기를 그대로 믿어 버렸어요. 나중에 진실을 알게 되는 이야기를 읽고 싶어요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "wickham"
+   ],
+   "bg": "pride-town",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 32,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "wickham",
+     "x": 62,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [],
+   "step": 1,
+   "party": [],
+   "lines": [
+    {
+     "who": "wickham",
+     "text": "다아시 말입니까? 그 사람이 제 몫의 유산을 가로챘지요."
+    },
+    {
+     "who": "",
+     "text": "상냥한 장교 위컴은 말솜씨가 좋다. 이야기가 귀에 쏙쏙 들어온다."
+    },
+    {
+     "who": "wickham",
+     "text": "오만한 사람이에요. 다들 아는 일이죠."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "그대로 믿는다",
+     "target": "wickham",
+     "tag": "",
+     "to": "p3",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "다아시에게 직접 따지러 간다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "문을 박차고 나서자 거리가 접힌 편지처럼 닫힌다. 위컴이 다시 같은 말을 시작한다."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "title": "뜻밖의 청혼",
+   "hidden": false,
+   "prompt": "어떻게 답할까?",
+   "memory": "집안 차이를 늘어놓는 다아시의 청혼을 받았다",
+   "ask": "좋아한다는 고백을 받았는데 오히려 자존심이 상했어요. 그런 고백 장면이 있는 소설을 찾아요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "darcy"
+   ],
+   "bg": "pride-parlor",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 30,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "darcy",
+     "x": 64,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [],
+   "step": 2,
+   "party": [],
+   "lines": [
+    {
+     "who": "darcy",
+     "text": "애써 봤지만 소용없습니다. 당신을 몹시 사랑합니다."
+    },
+    {
+     "who": "darcy",
+     "text": "집안 차이를 생각하면 이성에 어긋나는 일인 줄 알지만."
+    },
+    {
+     "who": "",
+     "text": "청혼인지 모욕인지 모를 말이다. 위컴의 이야기가 떠오른다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "청혼을 거절한다",
+     "target": "darcy",
+     "tag": "",
+     "to": "p4",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "청혼을 받아들인다",
+     "target": "",
+     "tag": "",
+     "to": "",
+     "text": "“네”라고 말하는 순간 방이 텅 빈다. 촛불이 다시 켜지고, 그가 같은 말을 처음부터 시작한다."
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "title": "편지 한 통",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "다아시의 편지로 위컴의 거짓을 알고, 나를 다시 보게 됐다",
+   "ask": "편지 한 통을 읽고 제가 얼마나 잘못 판단했는지 깨달았어요. 그런 마음이 담긴 책이 있을까요?",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "letter"
+   ],
+   "bg": "pride-garden",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 40,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "letter",
+     "x": 62,
+     "bottom": 24,
+     "size": 9,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 2,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "다음 날 아침, 다아시가 편지를 건네고 말없이 떠난다."
+    },
+    {
+     "who": "",
+     "text": "위컴은 유산 대신 돈을 받아 다 써 버렸다. 다아시의 어린 여동생과 몰래 달아나려 했다."
+    },
+    {
+     "who": "",
+     "text": "당신은 편지를 두 번, 세 번 읽는다."
+    },
+    {
+     "who": "me",
+     "text": "나는 지금까지 나 자신도 몰랐구나."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "부끄러움",
+     "label": "남을 판단하던 내가 제일 눈이 멀었어.",
+     "target": "",
+     "tag": "",
+     "to": "p5",
+     "text": "얼굴이 화끈거린다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "자존심",
+     "label": "그래도 그 무례한 청혼은 용서 못 해.",
+     "target": "",
+     "tag": "",
+     "to": "p5",
+     "text": "편지를 접는 손에 힘이 들어간다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "설렘",
+     "label": "그 사람이 이렇게까지 솔직할 줄은 몰랐어.",
+     "target": "",
+     "tag": "",
+     "to": "p5",
+     "text": "마지막 줄을 한 번 더 읽는다."
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "title": "펨벌리",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "펨벌리에서 다시 만난 다아시가 달라져 있었다",
+   "ask": "다시 만난 사람이 전혀 다르게 보였어요. 그 사람이 변한 건지 제가 변한 건지 모르겠는 이야기요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "darcy"
+   ],
+   "bg": "pride-estate",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 30,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "darcy",
+     "x": 62,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
+   "step": 3,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "여름 여행길에 들른 아름다운 저택 펨벌리. 다아시의 집이다."
+    },
+    {
+     "who": "",
+     "text": "하인들은 그를 다정한 주인이라고 입을 모은다."
+    },
+    {
+     "who": "darcy",
+     "text": "와 주셔서 기쁩니다. 동생에게도 소개하고 싶어요."
+    },
+    {
+     "who": "",
+     "text": "그의 말투가 달라졌다. 아니, 당신의 귀가 달라졌는지도 모른다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "설렘",
+     "label": "이 사람 옆에 서 있는 게 좋아.",
+     "target": "",
+     "tag": "",
+     "to": "p6",
+     "text": "정원 길이 짧게 느껴진다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "부끄러움",
+     "label": "그때 내가 한 말을 기억하고 있을까.",
+     "target": "",
+     "tag": "",
+     "to": "p6",
+     "text": "당신은 자꾸 연못만 바라본다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "자존심",
+     "label": "먼저 마음을 보이지는 않을 거야.",
+     "target": "",
+     "tag": "",
+     "to": "p6",
+     "text": "당신은 인사만 단정하게 건넨다."
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "title": "두 번째 고백",
+   "hidden": false,
+   "prompt": "",
+   "memory": "두 번째 고백에 이번에는 그렇다고 답했다",
+   "ask": "",
+   "money": 0,
+   "next": "end",
+   "onStage": [
+    "me",
+    "darcy"
+   ],
+   "bg": "pride-garden",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 38,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    },
+    {
+     "id": "darcy",
+     "x": 60,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "darcy",
+     "text": "제 마음은 그때와 같습니다. 당신 마음이 변했다면 말해 주세요."
+    },
+    {
+     "who": "me",
+     "text": "변했어요. 첫인상이 전부라고 믿던 저도요."
+    },
+    {
+     "who": "",
+     "text": "오만도 편견도 아침 안개처럼 걷힌다."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}

@@ -16,9 +16,11 @@ namespace RoseCafe.Tests
             JsonUtility.FromJsonOverwrite(File.ReadAllText(Path.Combine(Application.dataPath, "RoseCafe/Data/Books", id + ".json")), b);
             return b;
         }
+        static readonly string[] Ids = { "unsu", "oz", "alice", "pride", "holmes", "frank", "socrates" };
         BookDefinition unsu, oz;
-        IEnumerable<BookDefinition> Books => new[] { unsu, oz };
-        [SetUp] public void SetUp() { unsu = Load("unsu"); oz = Load("oz"); }
+        List<BookDefinition> all;
+        IEnumerable<BookDefinition> Books => all;
+        [SetUp] public void SetUp() { all = Ids.Select(Load).ToList(); unsu = all[0]; oz = all[1]; }
 
         static StoryRun Copy(StoryRun r) => JsonUtility.FromJson<StoryRun>(JsonUtility.ToJson(r));
         /// <summary>선택할 때까지 글을 넘긴다</summary>
@@ -193,11 +195,23 @@ namespace RoseCafe.Tests
             Assert.IsNull(again.Finish(), "두 번 정산하지 않는다");
         }
 
-        [Test] public void 목록에_책_두_권이_들어_있다()
+        [Test] public void 목록에_책_일곱_권이_들어_있다()
         {
             var c = AssetDatabase.LoadAssetAtPath<GameCatalog>("Assets/RoseCafe/Data/GameCatalog.asset");
-            CollectionAssert.AreEqual(new[] { "unsu", "oz" }, c.books.Select(b => b.id));
+            CollectionAssert.AreEqual(Ids, c.books.Select(b => b.id));
             Assert.AreEqual(9, c.books[0].scenes.Count); Assert.AreEqual(12, c.books[1].scenes.Count);
+            foreach (var b in c.books.Skip(2)) Assert.AreEqual(7, b.scenes.Count, b.title);
+            Assert.AreEqual("BC 399", c.books[6].YearLabel); Assert.AreEqual("1924", c.books[0].YearLabel);
+        }
+
+        [Test] public void 새로_넣은_다섯_권은_모두_단골_후보_퀴즈에_나오는_책이다()
+        {
+            foreach (var b in all.Skip(2))
+            {
+                Assert.IsTrue(Quiz.QuizData.Books.Any(q => q.title == b.title), b.title);
+                Assert.AreEqual(3, b.emotionAsks.Count, b.title);
+                Assert.IsTrue(b.scenes.Count(s => !string.IsNullOrEmpty(s.ask)) >= 5, b.title);
+            }
         }
 
         [Test] public void 모든_장면에_배경과_인물_그림이_있고_고르는_대상이_무대에_있다()

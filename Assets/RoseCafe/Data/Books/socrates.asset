@@ -1,0 +1,397 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a89abcf1f9d7fc048901928627a38116, type: 3}
+  m_Name: socrates
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.BookDefinition
+  id: socrates
+  title: "\uC18C\uD06C\uB77C\uD14C\uC2A4\uC758 \uBCC0\uBA85"
+  author: "\uD50C\uB77C\uD1A4"
+  year: -399
+  yearText: BC 399
+  play: "\uBC95\uC815\uADF9"
+  role: "\uC0AC\uD615 \uC7AC\uD310\uC5D0 \uC120 \uC77C\uD754 \uC0B4 \uCCA0\uD559\uC790"
+  color: '#a08a5a'
+  intro: "\uC544\uD14C\uB124 \uBC95\uC815\uC5D0\uC11C, \uC80A\uC740\uC774\uB97C \uB9DD\uCCE4\uB2E4\uB294 \uC8C4\uB85C \uACE0\uBC1C\uB41C \uCC44 \uC2A4\uC2A4\uB85C\uB97C \uBCC0\uB860\uD55C\uB2E4."
+  notice: "\uC0AC\uD615 \uD310\uACB0\uC774 \uB098\uC640\uC694."
+  pages: 3
+  hud: day
+  steps:
+  - "\uC7AC\uD310 \uC544\uCE68"
+  - "\uBCC0\uB860"
+  - "\uCCAB \uD45C\uACB0"
+  - "\uD615\uB7C9"
+  - "\uD574 \uC9C8 \uB158"
+  emotions:
+  - "\uC2E0\uB150"
+  - "\uB2F4\uB2F4\uD568"
+  - "\uC544\uC26C\uC6C0"
+  themes:
+  - name: "\uC7AC\uD310"
+    detail: "\uC8FD\uC744 \uC218\uB3C4 \uC788\uB294 \uC7AC\uD310\uC5D0\uC11C \uC0DD\uAC01\uC744 \uAD7D\uD788\uC9C0 \uC54A\uC544\uC694"
+  mood: "\uB3CC\uAE30\uB465\uC774 \uB298\uC5B4\uC120 \uBC95\uC815\uC5D0\uC11C \uC218\uBC31 \uBA85\uC758 \uC2DC\uBBFC \uC55E\uC5D0 \uD640\uB85C \uC120 \uC7A5\uBA74"
+  start: c1
+  emotionAsks:
+  - pair: "\uC2E0\uB150+\uB2F4\uB2F4\uD568"
+    line: "\uB05D\uC774 \uC815\uD574\uC84C\uB294\uB370\uB3C4 \uC81C\uAC00 \uC633\uB2E4\uACE0 \uBBFF\uB294 \uAC78 \uC870\uC6A9\uD788 \uC9C0\uD0A4\uB294 \uB9C8\uC74C\uC774\uC5D0\uC694."
+  - pair: "\uC2E0\uB150+\uC544\uC26C\uC6C0"
+    line: "\uD6C4\uD68C\uB294 \uC5C6\uC9C0\uB9CC, \uB0A8\uACA8 \uB450\uACE0 \uAC00\uB294 \uC0AC\uB78C\uB4E4 \uC0DD\uAC01\uC5D0 \uB9C8\uC74C\uC774 \uC4F0\uC5EC\uC694."
+  - pair: "\uB2F4\uB2F4\uD568+\uC544\uC26C\uC6C0"
+    line: "\uBC1B\uC544\uB4E4\uC774\uB824\uACE0 \uD558\uB294\uB370, \uB354 \uD558\uACE0 \uC2F6\uC740 \uC774\uC57C\uAE30\uAC00 \uB0A8\uC544 \uC788\uB294 \uAE30\uBD84\uC774\uC5D0\uC694."
+  cast:
+  - id: meletus
+    name: "\uBA5C\uB808\uD1A0\uC2A4"
+  - id: crito
+    name: "\uD06C\uB9AC\uD1A4"
+  scenes:
+  - id: c1
+    title: "\uC624\uBC31 \uBA85\uC758 \uBC30\uC2EC\uC6D0"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uBCC0\uB860\uC744 \uC2DC\uC791\uD560\uAE4C?"
+    memory: "\uC624\uBC31 \uBA85\uC758 \uC2DC\uBBFC \uC55E\uC5D0\uC11C \uC80A\uC740\uC774\uB97C \uB9DD\uCCE4\uB2E4\uB294 \uACE0\uBC1C\uC744 \uB4E4\uC5C8\uB2E4"
+    ask: "\uD3C9\uC0DD \uCC98\uC74C \uC218\uB9CE\uC740 \uC0AC\uB78C \uC55E\uC5D0 \uC11C\uC11C \uC81C\uAC00 \uD55C \uC77C\uC744 \uBCC0\uBA85\uD574\uC57C \uD588\uC5B4\uC694. \uADF8\uB7F0 \uC7A5\uBA74\uC774 \uB098\uC624\uB294 \uCC45 \uC788\uC744\uAE4C\uC694?"
+    next: 
+    money: 0
+    step: 0
+    party: []
+    bg: soc-court
+    fx: 
+    stage:
+    - id: me
+      x: 38
+      bottom: 5
+      size: 19
+      face: worried
+    - id: meletus
+      x: 70
+      bottom: 5
+      size: 19
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - meletus
+    lines:
+    - who: 
+      text: "\uC544\uD14C\uB124 \uBC95\uC815. \uC624\uBC31 \uBA85\uC758 \uC2DC\uBBFC\uC774 \uB3CC\uACC4\uB2E8\uC5D0 \uC549\uC544 \uB2F9\uC2E0\uC744 \uBCF8\uB2E4."
+    - who: meletus
+      text: "\uC774\uC790\uB294 \uB098\uB77C\uC758 \uC2E0\uC744 \uBBFF\uC9C0 \uC54A\uACE0, \uC80A\uC740\uC774\uB4E4\uC744 \uD0C0\uB77D\uC2DC\uCF30\uC2B5\uB2C8\uB2E4!"
+    - who: 
+      text: "\uB2F9\uC2E0\uC740 \uC77C\uD754 \uC0B4\uC774\uB2E4. \uBC95\uC815\uC5D0 \uC120 \uAC83\uC740 \uCC98\uC74C\uC774\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uAFB8\uBC08\uC5C6\uC774 \uB9D0\uD558\uACA0\uB2E4\uACE0 \uD55C\uB2E4"
+      target: 
+      tag: 
+      to: c2
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uB378\uD3EC\uC774 \uC2E0\uD0C1 \uC774\uC57C\uAE30\uB97C \uAEBC\uB0B8\uB2E4"
+      target: 
+      tag: 
+      to: c1b
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uB208\uBB3C\uB85C \uB3D9\uC815\uC744 \uAD6C\uD55C\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uB2F9\uC2E0\uC774 \uC6B8\uBA70 \uB9E4\uB2EC\uB9AC\uC790 \uB3CC\uAE30\uB465\uC774 \uD558\uB098\uC529 \uAE30\uC6B4\uB2E4. \uB208\uC744 \uB728\uBA74 \uACE0\uBC1C\uBB38 \uB0AD\uB3C5\uC774 \uCC98\uC74C\uBD80\uD130 \uB4E4\uB9B0\uB2E4."
+  - id: c1b
+    title: "\uC2E0\uD0C1\uC758 \uB73B"
+    hidden: 1
+    prompt: 
+    memory: "\uC2E0\uD0C1\uC758 \uB73B\uC744 \uCC3E\uB2E4\uAC00, \uBAA8\uB978\uB2E4\uB294 \uAC78 \uC544\uB294 \uAC83\uC774 \uC9C0\uD61C\uC784\uC744 \uC54C\uC558\uB2E4"
+    ask: "\uB098\uB294 \uC544\uBB34\uAC83\uB3C4 \uBAA8\uB978\uB2E4\uB294 \uAC78 \uC548\uB2E4, \uADF8 \uB9D0\uC774 \uB098\uC624\uB294 \uCC45\uC774 \uAD81\uAE08\uD574\uC694."
+    next: c2
+    money: 0
+    step: 1
+    party: []
+    bg: soc-court
+    fx: 
+    stage:
+    - id: me
+      x: 42
+      bottom: 5
+      size: 19
+      face: talk
+    - id: meletus
+      x: 72
+      bottom: 5
+      size: 19
+      face: 
+    spots: []
+    onStage:
+    - me
+    - meletus
+    lines:
+    - who: me
+      text: "\uCE5C\uAD6C\uAC00 \uB378\uD3EC\uC774\uC5D0 \uAC00\uC11C \uBB3C\uC5C8\uC18C. \uC18C\uD06C\uB77C\uD14C\uC2A4\uBCF4\uB2E4 \uC9C0\uD61C\uB85C\uC6B4 \uC774\uAC00 \uC788\uB290\uB0D0\uACE0."
+    - who: me
+      text: "\uC2E0\uC740 \uC5C6\uB2E4\uACE0 \uD588\uC18C. \uB098\uB294 \uADF8 \uB73B\uC744 \uC54C\uB824\uACE0 \uC9C0\uD61C\uB86D\uB2E4\uB294 \uC774\uB4E4\uC744 \uCC3E\uC544\uB2E4\uB154\uC18C."
+    - who: 
+      text: "\uADF8\uB4E4\uC740 \uBAA8\uB974\uBA74\uC11C \uC548\uB2E4\uACE0 \uBBFF\uC5C8\uB2E4. \uB2F9\uC2E0\uC740 \uBAA8\uB978\uB2E4\uB294 \uAC83\uC744 \uC54C\uC558\uB2E4."
+    choices: []
+  - id: c2
+    title: "\uBA5C\uB808\uD1A0\uC2A4\uC5D0\uAC8C \uBB3B\uB2E4"
+    hidden: 0
+    prompt: "\uB2E4\uC74C\uC740?"
+    memory: "\uC9C8\uBB38 \uBA87 \uAC1C\uB85C \uACE0\uBC1C\uC778 \uBA5C\uB808\uD1A0\uC2A4\uC758 \uB9D0\uC774 \uC55E\uB4A4\uAC00 \uC548 \uB9DE\uC74C\uC744 \uBCF4\uC600\uB2E4"
+    ask: "\uB9D0\uC2F8\uC6C0\uC5D0\uC11C \uD654\uB0B4\uC9C0 \uC54A\uACE0 \uC9C8\uBB38\uB9CC\uC73C\uB85C \uC0C1\uB300\uAC00 \uC2A4\uC2A4\uB85C \uBAA8\uC21C\uC744 \uB4DC\uB7EC\uB0B4\uAC8C \uD558\uB294 \uC7A5\uBA74\uC744 \uC77D\uACE0 \uC2F6\uC5B4\uC694."
+    next: 
+    money: 0
+    step: 1
+    party: []
+    bg: soc-court
+    fx: 
+    stage:
+    - id: me
+      x: 36
+      bottom: 5
+      size: 19
+      face: talk
+    - id: meletus
+      x: 70
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - meletus
+    lines:
+    - who: me
+      text: "\uBA5C\uB808\uD1A0\uC2A4, \uADF8\uB7FC \uC80A\uC740\uC774\uB97C \uB0AB\uAC8C \uB9CC\uB4DC\uB294 \uC774\uB294 \uB204\uAD6C\uC694?"
+    - who: meletus
+      text: "\uBC95\uB960\uC785\uB2C8\uB2E4. \uC544\uB2C8, \uC5EC\uAE30 \uBC30\uC2EC\uC6D0 \uBAA8\uB450\uC785\uB2C8\uB2E4."
+    - who: me
+      text: "\uC544\uD14C\uB124 \uC0AC\uB78C \uBAA8\uB450\uAC00 \uC774\uB86D\uAC8C \uD558\uB294\uB370, \uB098 \uD558\uB098\uB9CC \uD574\uB86D\uAC8C \uD55C\uB2E4?"
+    - who: 
+      text: "\uBC30\uC2EC\uC6D0\uC11D\uC5D0\uC11C \uC6C3\uC74C\uC774 \uD130\uC9C4\uB2E4. \uBA5C\uB808\uD1A0\uC2A4\uC758 \uC5BC\uAD74\uC774 \uBD89\uC5B4\uC9C4\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uC9C8\uBB38\uC744 \uC774\uC5B4 \uAC04\uB2E4"
+      target: meletus
+      tag: 
+      to: c3
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uBA5C\uB808\uD1A0\uC2A4\uB97C \uBE44\uC6C3\uB294\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uC6C3\uC74C\uC18C\uB9AC\uAC00 \uCEE4\uC9C8\uC218\uB85D \uAE00\uC790\uAC00 \uD750\uB824\uC9C4\uB2E4. \uB2F9\uC2E0\uC740 \uB2E4\uC2DC \uCCAB \uC9C8\uBB38 \uC55E\uC5D0 \uC11C \uC788\uB2E4."
+  - id: c3
+    title: "\uC11C\uB978 \uD45C"
+    hidden: 0
+    prompt: "\uBB34\uC5C7\uC744 \uC81C\uC548\uD560\uAE4C?"
+    memory: "\uC11C\uB978 \uD45C \uCC28\uC774\uB85C \uC720\uC8C4\uAC00 \uB0AC\uACE0, \uC2A4\uC2A4\uB85C \uBC1B\uC744 \uBC8C\uC744 \uC81C\uC548\uD574\uC57C \uD588\uB2E4"
+    ask: "\uC544\uC2AC\uC544\uC2AC\uD55C \uCC28\uC774\uB85C \uACB0\uACFC\uAC00 \uAC08\uB838\uC5B4\uC694. \uADF8\uB2E4\uC74C\uC5D0 \uBB34\uC5C7\uC744 \uACE0\uB97C\uC9C0\uAC00 \uB0A8\uC740 \uC774\uC57C\uAE30\uC694."
+    next: 
+    money: 0
+    step: 2
+    party: []
+    bg: soc-court
+    fx: 
+    stage:
+    - id: me
+      x: 38
+      bottom: 5
+      size: 19
+      face: 
+    - id: crito
+      x: 66
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - crito
+    lines:
+    - who: 
+      text: "\uC720\uC8C4 280\uD45C, \uBB34\uC8C4 220\uD45C. \uC11C\uB978 \uD45C\uB9CC \uB2EC\uB790\uC5B4\uB3C4 \uD480\uB824\uB0AC\uB2E4."
+    - who: 
+      text: "\uC774\uC81C \uB2F9\uC2E0\uC774 \uC2A4\uC2A4\uB85C \uBC1B\uC744 \uBC8C\uC744 \uC81C\uC548\uD560 \uCC28\uB840\uB2E4."
+    - who: crito
+      text: "\uBC8C\uAE08\uC744 \uB0B4\uACA0\uB2E4\uACE0 \uD558\uAC8C. \uB3C8\uC740 \uC6B0\uB9AC\uAC00 \uBAA8\uC73C\uACA0\uB124."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uB098\uB77C\uC5D0\uC11C \uBC25\uC744 \uBA39\uC5EC \uB2EC\uB77C\uACE0 \uD55C\uB2E4"
+      target: 
+      tag: 
+      to: c4
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uCE5C\uAD6C\uB4E4\uC774 \uBAA8\uC740 \uBC8C\uAE08\uC744 \uB9D0\uD55C\uB2E4"
+      target: crito
+      tag: 
+      to: c4
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uC544\uD14C\uB124\uB97C \uB5A0\uB098\uACA0\uB2E4\uACE0 \uD55C\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\u201C\uB5A0\uB098\uACA0\uC18C.\u201D \uB9D0\uD558\uC790 \uB3CC\uACC4\uB2E8\uC774 \uBC14\uB2E4\uB85C \uBCC0\uD55C\uB2E4. \uB3CC\uC544\uBCF4\uBA74 \uBC30\uC2EC\uC6D0\uB4E4\uC774 \uB2E4\uC2DC \uD45C\uB97C \uC138\uACE0 \uC788\uB2E4."
+  - id: c4
+    title: "\uC0AC\uD615 \uD310\uACB0"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uC0AC\uD615 \uD310\uACB0 \uB4A4\uC5D0 \"\uB098\uB294 \uC8FD\uC73C\uB7EC, \uC5EC\uB7EC\uBD84\uC740 \uC0B4\uB7EC\" \uAC04\uB2E4\uACE0 \uB9D0\uD588\uB2E4"
+    ask: "\uB05D\uC774 \uC815\uD574\uC9C4 \uC21C\uAC04\uC5D0\uB3C4 \uB2F4\uB2F4\uD558\uAC8C \uC791\uBCC4 \uC778\uC0AC\uB97C \uAC74\uB124\uB294 \uC0AC\uB78C\uC774 \uB098\uC624\uB294 \uCC45\uC744 \uCC3E\uC544\uC694."
+    next: 
+    money: 0
+    step: 3
+    party: []
+    bg: soc-court
+    fx: 
+    stage:
+    - id: me
+      x: 40
+      bottom: 5
+      size: 19
+      face: 
+    - id: meletus
+      x: 72
+      bottom: 5
+      size: 19
+      face: happy
+    spots: []
+    onStage:
+    - me
+    - meletus
+    lines:
+    - who: 
+      text: "\uB450 \uBC88\uC9F8 \uD45C\uACB0. \uB354 \uB9CE\uC740 \uD45C\uAC00 \uC0AC\uD615\uC5D0 \uBAA8\uC778\uB2E4."
+    - who: me
+      text: "\uC774\uC81C \uB5A0\uB0A0 \uC2DC\uAC04\uC774\uC624. \uB098\uB294 \uC8FD\uC73C\uB7EC, \uC5EC\uB7EC\uBD84\uC740 \uC0B4\uB7EC."
+    - who: me
+      text: "\uC5B4\uB290 \uCABD\uC774 \uB354 \uB098\uC740\uC9C0\uB294 \uC2E0\uB9CC\uC774 \uC544\uC2DC\uC624."
+    choices:
+    - kind: emotion
+      emotion: "\uC2E0\uB150"
+      label: "\uB098\uB294 \uBD80\uB044\uB7EC\uC6B4 \uC77C\uC744 \uD558\uC9C0 \uC54A\uC558\uB2E4."
+      target: 
+      tag: 
+      to: c5
+      text: "\uB2F9\uC2E0\uC740 \uACE0\uAC1C\uB97C \uB4E0\uB2E4."
+    - kind: emotion
+      emotion: "\uB2F4\uB2F4\uD568"
+      label: "\uC8FD\uC74C\uC740 \uAE34 \uC7A0\uC774\uAC70\uB098 \uBA3C \uC5EC\uD589\uC774\uACA0\uC9C0."
+      target: 
+      tag: 
+      to: c5
+      text: "\uC228\uC774 \uACE0\uB974\uAC8C \uB0B4\uC26C\uC5B4\uC9C4\uB2E4."
+    - kind: emotion
+      emotion: "\uC544\uC26C\uC6C0"
+      label: "\uC80A\uC740\uC774\uB4E4\uACFC \uB354 \uC774\uC57C\uAE30\uD558\uACE0 \uC2F6\uC5C8\uB294\uB370."
+      target: 
+      tag: 
+      to: c5
+      text: "\uB3CC\uACC4\uB2E8 \uB05D\uC758 \uB0AF\uC775\uC740 \uC5BC\uAD74\uB4E4\uC744 \uBCF8\uB2E4."
+  - id: c5
+    title: "\uBB34\uC8C4\uC5D0 \uD45C\uB97C \uB358\uC9C4 \uC774\uB4E4\uC5D0\uAC8C"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uB9C8\uC74C\uC18D \uBAA9\uC18C\uB9AC\uAC00 \uB9D0\uB9AC\uC9C0 \uC54A\uC558\uC73C\uB2C8 \uB098\uC05C \uC77C\uC774 \uC544\uB2C8\uB77C\uACE0 \uD588\uB2E4"
+    ask: "\uB9C8\uC74C\uC18D \uBAA9\uC18C\uB9AC\uAC00 \uB9D0\uB9AC\uC9C0 \uC54A\uC558\uC73C\uB2C8 \uAD1C\uCC2E\uB2E4\uACE0 \uBBFF\uB294 \uC0AC\uB78C, \uADF8\uB7F0 \uC2E0\uB150\uC744 \uB2E4\uB8EC \uCC45\uC774 \uAD81\uAE08\uD574\uC694."
+    next: 
+    money: 0
+    step: 4
+    party: []
+    bg: soc-dusk
+    fx: 
+    stage:
+    - id: me
+      x: 36
+      bottom: 5
+      size: 19
+      face: talk
+    - id: crito
+      x: 64
+      bottom: 5
+      size: 19
+      face: worried
+    spots: []
+    onStage:
+    - me
+    - crito
+    lines:
+    - who: me
+      text: "\uB0B4 \uC548\uC758 \uBAA9\uC18C\uB9AC\uB294 \uC624\uB298 \uD55C \uBC88\uB3C4 \uB098\uB97C \uB9D0\uB9AC\uC9C0 \uC54A\uC558\uC18C."
+    - who: me
+      text: "\uADF8\uB7EC\uB2C8 \uC774 \uC77C\uC740 \uB098\uC05C \uC77C\uC774 \uC544\uB2D0 \uAC83\uC774\uC624."
+    - who: crito
+      text: "\uADF8\uB798\uB3C4 \uB098\uB294\u2026 \uC790\uB124\uB97C \uC783\uACE0 \uC2F6\uC9C0 \uC54A\uB124."
+    choices:
+    - kind: emotion
+      emotion: "\uC2E0\uB150"
+      label: "\uC633\uB2E4\uACE0 \uBBFF\uC740 \uAE38\uC774\uB2C8 \uD6C4\uD68C\uB294 \uC5C6\uC5B4."
+      target: 
+      tag: 
+      to: c6
+      text: "\uB178\uC744\uC774 \uB3CC\uAE30\uB465\uC744 \uBD89\uAC8C \uBB3C\uB4E4\uC778\uB2E4."
+    - kind: emotion
+      emotion: "\uB2F4\uB2F4\uD568"
+      label: "\uBAA8\uB450 \uAC01\uC790\uC758 \uAE38\uB85C \uAC00\uB294 \uAC83\uBFD0\uC774\uC57C."
+      target: 
+      tag: 
+      to: c6
+      text: "\uB2F9\uC2E0\uC740 \uD06C\uB9AC\uD1A4\uC758 \uC5B4\uAE68\uB97C \uB450\uB4DC\uB9B0\uB2E4."
+    - kind: emotion
+      emotion: "\uC544\uC26C\uC6C0"
+      label: "\uCE5C\uAD6C\uB97C \uB450\uACE0 \uAC00\uB294 \uAC8C \uB9C8\uC74C\uC5D0 \uAC78\uB824."
+      target: 
+      tag: 
+      to: c6
+      text: "\uD06C\uB9AC\uD1A4\uC758 \uB208\uAC00\uAC00 \uC816\uC5B4 \uC788\uB2E4."
+  - id: c6
+    title: "\uB9C8\uC9C0\uB9C9 \uBD80\uD0C1"
+    hidden: 0
+    prompt: 
+    memory: "\uC544\uB4E4\uB4E4\uC774 \uB355\uBCF4\uB2E4 \uB3C8\uC744 \uC544\uB07C\uBA74 \uAFB8\uC9D6\uC5B4 \uB2EC\uB77C\uACE0 \uBD80\uD0C1\uD588\uB2E4"
+    ask: 
+    next: end
+    money: 0
+    step: 4
+    party: []
+    bg: soc-dusk
+    fx: 
+    stage:
+    - id: me
+      x: 40
+      bottom: 5
+      size: 19
+      face: 
+    - id: crito
+      x: 66
+      bottom: 5
+      size: 19
+      face: 
+    spots: []
+    onStage:
+    - me
+    - crito
+    lines:
+    - who: me
+      text: "\uB0B4 \uC544\uB4E4\uB4E4\uC774 \uC790\uB77C\uC11C \uB355\uBCF4\uB2E4 \uB3C8\uC744 \uC544\uB07C\uAC70\uB4E0, \uB098\uCC98\uB7FC \uAFB8\uC9D6\uC5B4 \uC8FC\uC2DC\uC624."
+    - who: 
+      text: "\uB2F9\uC2E0\uC740 \uCC9C\uCC9C\uD788 \uBC95\uC815\uC744 \uAC78\uC5B4 \uB098\uAC04\uB2E4."
+    choices: []

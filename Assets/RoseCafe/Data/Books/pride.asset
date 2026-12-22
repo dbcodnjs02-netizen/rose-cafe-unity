@@ -1,0 +1,408 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a89abcf1f9d7fc048901928627a38116, type: 3}
+  m_Name: pride
+  m_EditorClassIdentifier: RoseCafe.Runtime::RoseCafe.BookDefinition
+  id: pride
+  title: "\uC624\uB9CC\uACFC \uD3B8\uACAC"
+  author: "\uC81C\uC778 \uC624\uC2A4\uD2F4"
+  year: 1813
+  yearText: 1813
+  play: "\uC5F0\uC560\uADF9"
+  role: "\uB871\uBC88 \uBCA0\uB137\uAC00\uC758 \uB458\uC9F8 \uB538"
+  color: '#b0607a'
+  intro: "\uBB34\uB3C4\uD68C\uC5D0\uC11C \uB4E4\uC740 \uD55C\uB9C8\uB514 \uB54C\uBB38\uC5D0 \uD55C \uC2E0\uC0AC\uB97C \uC624\uD574\uD558\uACE0, \uD3B8\uC9C0 \uD55C \uD1B5\uC73C\uB85C \uB2E4\uC2DC \uC54C\uC544 \uAC04\uB2E4."
+  notice: 
+  pages: 3
+  hud: map
+  steps:
+  - "\uBA54\uB9AC\uD134 \uBB34\uB3C4\uD68C\uC7A5"
+  - "\uBA54\uB9AC\uD134 \uAC70\uB9AC"
+  - "\uD5CC\uC2A4\uD37C\uB4DC \uBAA9\uC0AC\uAD00"
+  - "\uD3A8\uBC8C\uB9AC"
+  - "\uB871\uBC88"
+  emotions:
+  - "\uC790\uC874\uC2EC"
+  - "\uBD80\uB044\uB7EC\uC6C0"
+  - "\uC124\uB818"
+  themes:
+  - name: "\uCCAB\uC778\uC0C1"
+    detail: "\uBB34\uB3C4\uD68C\uC5D0\uC11C \uB4E4\uC740 \uD55C\uB9C8\uB514\uB85C \uC0AC\uB78C\uC744 \uB2E4 \uC548\uB2E4\uACE0 \uBBFF\uC5C8\uC5B4\uC694"
+  - name: "\uD3B8\uC9C0"
+    detail: "\uD3B8\uC9C0 \uD55C \uD1B5\uC5D0 \uC624\uD574\uAC00 \uD558\uB098\uC529 \uD480\uB824\uC694"
+  mood: "\uCD1B\uBD88 \uCF20 \uBB34\uB3C4\uD68C\uC7A5, \uC74C\uC545 \uC0AC\uC774\uB85C \uB204\uAD70\uAC00\uC758 \uCC28\uAC00\uC6B4 \uD55C\uB9C8\uB514\uAC00 \uB4E4\uB9AC\uB294 \uC7A5\uBA74"
+  start: p1
+  emotionAsks:
+  - pair: "\uC790\uC874\uC2EC+\uBD80\uB044\uB7EC\uC6C0"
+    line: "\uC81C\uAC00 \uD2C0\uB838\uB2E4\uB294 \uAC78 \uC54C\uC558\uB294\uB370, \uADF8\uB798\uB3C4 \uBA3C\uC800 \uC219\uC774\uAE30\uB294 \uC2EB\uC740 \uB9C8\uC74C\uC774\uC5D0\uC694."
+  - pair: "\uC790\uC874\uC2EC+\uC124\uB818"
+    line: "\uC790\uAFB8 \uB9C8\uC74C\uC774 \uAC00\uB294\uB370, \uCC98\uC74C\uC5D0 \uB4E4\uC740 \uB9D0 \uB54C\uBB38\uC5D0 \uC27D\uAC8C \uC778\uC815\uC774 \uC548 \uB3FC\uC694."
+  - pair: "\uBD80\uB044\uB7EC\uC6C0+\uC124\uB818"
+    line: "\uC624\uD574\uD588\uB358 \uAC8C \uBBF8\uC548\uD574\uC11C \uC5BC\uAD74\uC774 \uBE68\uAC1C\uC9C0\uB294\uB370, \uADF8 \uC0AC\uB78C\uC774 \uB2E4\uC2DC \uC88B\uC544 \uBCF4\uC5EC\uC694."
+  cast:
+  - id: jane
+    name: "\uC81C\uC778"
+  - id: darcy
+    name: "\uB2E4\uC544\uC2DC"
+  - id: wickham
+    name: "\uC704\uCEF4"
+  - id: letter
+    name: "\uB2E4\uC544\uC2DC\uC758 \uD3B8\uC9C0"
+  scenes:
+  - id: p1
+    title: "\uBA54\uB9AC\uD134 \uBB34\uB3C4\uD68C"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uD560\uAE4C?"
+    memory: "\uBB34\uB3C4\uD68C\uC5D0\uC11C \uB2E4\uC544\uC2DC\uAC00 \uB098\uB97C \uB450\uACE0 \"\uCC38\uC744 \uB9CC\uC740 \uD558\uB2E4\"\uACE0 \uD588\uB2E4"
+    ask: "\uCC98\uC74C \uB9CC\uB09C \uC790\uB9AC\uC5D0\uC11C \uC800\uB97C \uAE4E\uC544\uB0B4\uB9AC\uB294 \uB9D0\uC744 \uC5FF\uB4E4\uC5C8\uC5B4\uC694. \uADF8 \uC0AC\uB78C\uC774\uB791 \uC790\uAFB8 \uC5EE\uC774\uAC8C \uB418\uB294 \uC774\uC57C\uAE30\uAC00 \uC788\uC744\uAE4C\uC694?"
+    next: 
+    money: 0
+    step: 0
+    party: []
+    bg: pride-ball
+    fx: glow
+    stage:
+    - id: me
+      x: 26
+      bottom: 5
+      size: 19
+      face: 
+    - id: jane
+      x: 44
+      bottom: 5
+      size: 19
+      face: talk
+    - id: darcy
+      x: 76
+      bottom: 5
+      size: 19
+      face: 
+    spots: []
+    onStage:
+    - me
+    - jane
+    - darcy
+    lines:
+    - who: 
+      text: "\uBB34\uB3C4\uD68C\uC7A5\uC774 \uC220\uB801\uC778\uB2E4. \uC5F0 \uC218\uC785\uC774 \uB9CC \uD30C\uC6B4\uB4DC\uB77C\uB294 \uC2E0\uC0AC\uAC00 \uC654\uB2E4."
+    - who: jane
+      text: "{name}, \uC800\uBD84\uC774 \uB2E4\uC544\uC2DC \uC528\uB798. \uC544\uC9C1 \uD55C \uBC88\uB3C4 \uCDA4\uC744 \uC548 \uCD94\uC168\uB300."
+    - who: darcy
+      text: "\uCC38\uC744 \uB9CC\uC740 \uD558\uAD70. \uD558\uC9C0\uB9CC \uB0B4 \uB9C8\uC74C\uC774 \uC6C0\uC9C1\uC77C \uB9CC\uD07C\uC740 \uC544\uB2C8\uC57C."
+    - who: 
+      text: "\uBD84\uBA85\uD788 \uB4E4\uB838\uB2E4. \uB2F9\uC2E0 \uC774\uC57C\uAE30\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uCE5C\uAD6C\uB4E4\uC5D0\uAC8C \uC6C3\uC73C\uBA70 \uC774\uC57C\uAE30\uD574 \uBC84\uB9B0\uB2E4"
+      target: jane
+      tag: 
+      to: p2
+      text: 
+    - kind: path
+      emotion: 
+      label: "\uB2E4\uC544\uC2DC\uB97C \uAC00\uB9CC\uD788 \uC9C0\uCF1C\uBCF8\uB2E4"
+      target: darcy
+      tag: 
+      to: p1b
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uB2E4\uC544\uC2DC\uC5D0\uAC8C \uCDA4\uC744 \uCCAD\uD55C\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uC190\uC744 \uB0B4\uBC00\uC790 \uC74C\uC545\uC774 \uAC70\uAFB8\uB85C \uD750\uB978\uB2E4. \uC815\uC2E0\uC744 \uCC28\uB9AC\uBA74 \uB2E4\uC2DC \uADF8 \uD55C\uB9C8\uB514\uAC00 \uB4E4\uB9AC\uAE30 \uC9C1\uC804\uC774\uB2E4."
+  - id: p1b
+    title: "\uCC3D\uAC00\uC758 \uC2DC\uC120"
+    hidden: 1
+    prompt: 
+    memory: "\uB2E4\uC544\uC2DC\uC758 \uB208\uAE38\uC774 \uC790\uAFB8 \uB098\uC5D0\uAC8C \uBA38\uBB3C\uB800\uC9C0\uB9CC \uD760\uC744 \uCC3E\uB294 \uC904 \uC54C\uC558\uB2E4"
+    ask: "\uC800\uB97C \uC2EB\uC5B4\uD558\uB294 \uC904 \uC54C\uC558\uB358 \uC0AC\uB78C\uC774 \uC0AC\uC2E4\uC740 \uC790\uAFB8 \uC800\uB97C \uBCF4\uACE0 \uC788\uC5C8\uB300\uC694. \uADF8\uB7F0 \uC624\uD574\uAC00 \uB098\uC624\uB294 \uCC45 \uC788\uB098\uC694?"
+    next: p2
+    money: 0
+    step: 0
+    party: []
+    bg: pride-ball
+    fx: glow
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: 
+    - id: darcy
+      x: 70
+      bottom: 5
+      size: 19
+      face: 
+    spots: []
+    onStage:
+    - me
+    - darcy
+    lines:
+    - who: 
+      text: "\uB2E4\uC544\uC2DC\uB294 \uC544\uBB34\uC640\uB3C4 \uB9D0\uC744 \uC11E\uC9C0 \uC54A\uB294\uB2E4. \uADF8\uB7F0\uB370 \uB208\uAE38\uC774 \uC790\uAFB8 \uC774\uCABD\uC5D0 \uBA38\uBB38\uB2E4."
+    - who: 
+      text: "\uB2F9\uC2E0\uC774 \uB3CC\uC544\uBCF4\uBA74, \uADF8\uB294 \uACE7\uC7A5 \uCC3D\uBC16\uC744 \uBCF8\uB2E4."
+    - who: me
+      text: "\uD760\uC7A1\uC744 \uB370\uB97C \uCC3E\uB294 \uAC70\uACA0\uC9C0."
+    choices: []
+  - id: p2
+    title: "\uC704\uCEF4\uC758 \uC774\uC57C\uAE30"
+    hidden: 0
+    prompt: "\uC704\uCEF4\uC758 \uB9D0\uC744\u2026"
+    memory: "\uC0C1\uB0E5\uD55C \uC704\uCEF4\uC5D0\uAC8C\uC11C \uB2E4\uC544\uC2DC\uAC00 \uC720\uC0B0\uC744 \uAC00\uB85C\uCC58\uB2E4\uB294 \uB9D0\uC744 \uB4E4\uC5C8\uB2E4"
+    ask: "\uB9D0 \uC798\uD558\uB294 \uC0AC\uB78C\uC774 \uB4E4\uB824\uC900 \uC774\uC57C\uAE30\uB97C \uADF8\uB300\uB85C \uBBFF\uC5B4 \uBC84\uB838\uC5B4\uC694. \uB098\uC911\uC5D0 \uC9C4\uC2E4\uC744 \uC54C\uAC8C \uB418\uB294 \uC774\uC57C\uAE30\uB97C \uC77D\uACE0 \uC2F6\uC5B4\uC694."
+    next: 
+    money: 0
+    step: 1
+    party: []
+    bg: pride-town
+    fx: 
+    stage:
+    - id: me
+      x: 32
+      bottom: 5
+      size: 19
+      face: 
+    - id: wickham
+      x: 62
+      bottom: 5
+      size: 19
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - wickham
+    lines:
+    - who: wickham
+      text: "\uB2E4\uC544\uC2DC \uB9D0\uC785\uB2C8\uAE4C? \uADF8 \uC0AC\uB78C\uC774 \uC81C \uBAAB\uC758 \uC720\uC0B0\uC744 \uAC00\uB85C\uCC58\uC9C0\uC694."
+    - who: 
+      text: "\uC0C1\uB0E5\uD55C \uC7A5\uAD50 \uC704\uCEF4\uC740 \uB9D0\uC19C\uC528\uAC00 \uC88B\uB2E4. \uC774\uC57C\uAE30\uAC00 \uADC0\uC5D0 \uC3D9\uC3D9 \uB4E4\uC5B4\uC628\uB2E4."
+    - who: wickham
+      text: "\uC624\uB9CC\uD55C \uC0AC\uB78C\uC774\uC5D0\uC694. \uB2E4\uB4E4 \uC544\uB294 \uC77C\uC774\uC8E0."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uADF8\uB300\uB85C \uBBFF\uB294\uB2E4"
+      target: wickham
+      tag: 
+      to: p3
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uB2E4\uC544\uC2DC\uC5D0\uAC8C \uC9C1\uC811 \uB530\uC9C0\uB7EC \uAC04\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\uBB38\uC744 \uBC15\uCC28\uACE0 \uB098\uC11C\uC790 \uAC70\uB9AC\uAC00 \uC811\uD78C \uD3B8\uC9C0\uCC98\uB7FC \uB2EB\uD78C\uB2E4. \uC704\uCEF4\uC774 \uB2E4\uC2DC \uAC19\uC740 \uB9D0\uC744 \uC2DC\uC791\uD55C\uB2E4."
+  - id: p3
+    title: "\uB73B\uBC16\uC758 \uCCAD\uD63C"
+    hidden: 0
+    prompt: "\uC5B4\uB5BB\uAC8C \uB2F5\uD560\uAE4C?"
+    memory: "\uC9D1\uC548 \uCC28\uC774\uB97C \uB298\uC5B4\uB193\uB294 \uB2E4\uC544\uC2DC\uC758 \uCCAD\uD63C\uC744 \uBC1B\uC558\uB2E4"
+    ask: "\uC88B\uC544\uD55C\uB2E4\uB294 \uACE0\uBC31\uC744 \uBC1B\uC558\uB294\uB370 \uC624\uD788\uB824 \uC790\uC874\uC2EC\uC774 \uC0C1\uD588\uC5B4\uC694. \uADF8\uB7F0 \uACE0\uBC31 \uC7A5\uBA74\uC774 \uC788\uB294 \uC18C\uC124\uC744 \uCC3E\uC544\uC694."
+    next: 
+    money: 0
+    step: 2
+    party: []
+    bg: pride-parlor
+    fx: 
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: worried
+    - id: darcy
+      x: 64
+      bottom: 5
+      size: 19
+      face: talk
+    spots: []
+    onStage:
+    - me
+    - darcy
+    lines:
+    - who: darcy
+      text: "\uC560\uC368 \uBD24\uC9C0\uB9CC \uC18C\uC6A9\uC5C6\uC2B5\uB2C8\uB2E4. \uB2F9\uC2E0\uC744 \uBAB9\uC2DC \uC0AC\uB791\uD569\uB2C8\uB2E4."
+    - who: darcy
+      text: "\uC9D1\uC548 \uCC28\uC774\uB97C \uC0DD\uAC01\uD558\uBA74 \uC774\uC131\uC5D0 \uC5B4\uAE0B\uB098\uB294 \uC77C\uC778 \uC904 \uC54C\uC9C0\uB9CC."
+    - who: 
+      text: "\uCCAD\uD63C\uC778\uC9C0 \uBAA8\uC695\uC778\uC9C0 \uBAA8\uB97C \uB9D0\uC774\uB2E4. \uC704\uCEF4\uC758 \uC774\uC57C\uAE30\uAC00 \uB5A0\uC624\uB978\uB2E4."
+    choices:
+    - kind: path
+      emotion: 
+      label: "\uCCAD\uD63C\uC744 \uAC70\uC808\uD55C\uB2E4"
+      target: darcy
+      tag: 
+      to: p4
+      text: 
+    - kind: break
+      emotion: 
+      label: "\uCCAD\uD63C\uC744 \uBC1B\uC544\uB4E4\uC778\uB2E4"
+      target: 
+      tag: 
+      to: 
+      text: "\u201C\uB124\u201D\uB77C\uACE0 \uB9D0\uD558\uB294 \uC21C\uAC04 \uBC29\uC774 \uD145 \uBE48\uB2E4. \uCD1B\uBD88\uC774 \uB2E4\uC2DC \uCF1C\uC9C0\uACE0, \uADF8\uAC00 \uAC19\uC740 \uB9D0\uC744 \uCC98\uC74C\uBD80\uD130 \uC2DC\uC791\uD55C\uB2E4."
+  - id: p4
+    title: "\uD3B8\uC9C0 \uD55C \uD1B5"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uB2E4\uC544\uC2DC\uC758 \uD3B8\uC9C0\uB85C \uC704\uCEF4\uC758 \uAC70\uC9D3\uC744 \uC54C\uACE0, \uB098\uB97C \uB2E4\uC2DC \uBCF4\uAC8C \uB410\uB2E4"
+    ask: "\uD3B8\uC9C0 \uD55C \uD1B5\uC744 \uC77D\uACE0 \uC81C\uAC00 \uC5BC\uB9C8\uB098 \uC798\uBABB \uD310\uB2E8\uD588\uB294\uC9C0 \uAE68\uB2EC\uC558\uC5B4\uC694. \uADF8\uB7F0 \uB9C8\uC74C\uC774 \uB2F4\uAE34 \uCC45\uC774 \uC788\uC744\uAE4C\uC694?"
+    next: 
+    money: 0
+    step: 2
+    party: []
+    bg: pride-garden
+    fx: 
+    stage:
+    - id: me
+      x: 40
+      bottom: 5
+      size: 19
+      face: worried
+    - id: letter
+      x: 62
+      bottom: 24
+      size: 9
+      face: 
+    spots: []
+    onStage:
+    - me
+    - letter
+    lines:
+    - who: 
+      text: "\uB2E4\uC74C \uB0A0 \uC544\uCE68, \uB2E4\uC544\uC2DC\uAC00 \uD3B8\uC9C0\uB97C \uAC74\uB124\uACE0 \uB9D0\uC5C6\uC774 \uB5A0\uB09C\uB2E4."
+    - who: 
+      text: "\uC704\uCEF4\uC740 \uC720\uC0B0 \uB300\uC2E0 \uB3C8\uC744 \uBC1B\uC544 \uB2E4 \uC368 \uBC84\uB838\uB2E4. \uB2E4\uC544\uC2DC\uC758 \uC5B4\uB9B0 \uC5EC\uB3D9\uC0DD\uACFC \uBAB0\uB798 \uB2EC\uC544\uB098\uB824 \uD588\uB2E4."
+    - who: 
+      text: "\uB2F9\uC2E0\uC740 \uD3B8\uC9C0\uB97C \uB450 \uBC88, \uC138 \uBC88 \uC77D\uB294\uB2E4."
+    - who: me
+      text: "\uB098\uB294 \uC9C0\uAE08\uAE4C\uC9C0 \uB098 \uC790\uC2E0\uB3C4 \uBAB0\uB790\uAD6C\uB098."
+    choices:
+    - kind: emotion
+      emotion: "\uBD80\uB044\uB7EC\uC6C0"
+      label: "\uB0A8\uC744 \uD310\uB2E8\uD558\uB358 \uB0B4\uAC00 \uC81C\uC77C \uB208\uC774 \uBA40\uC5C8\uC5B4."
+      target: 
+      tag: 
+      to: p5
+      text: "\uC5BC\uAD74\uC774 \uD654\uB048\uAC70\uB9B0\uB2E4."
+    - kind: emotion
+      emotion: "\uC790\uC874\uC2EC"
+      label: "\uADF8\uB798\uB3C4 \uADF8 \uBB34\uB840\uD55C \uCCAD\uD63C\uC740 \uC6A9\uC11C \uBABB \uD574."
+      target: 
+      tag: 
+      to: p5
+      text: "\uD3B8\uC9C0\uB97C \uC811\uB294 \uC190\uC5D0 \uD798\uC774 \uB4E4\uC5B4\uAC04\uB2E4."
+    - kind: emotion
+      emotion: "\uC124\uB818"
+      label: "\uADF8 \uC0AC\uB78C\uC774 \uC774\uB807\uAC8C\uAE4C\uC9C0 \uC194\uC9C1\uD560 \uC904\uC740 \uBAB0\uB790\uC5B4."
+      target: 
+      tag: 
+      to: p5
+      text: "\uB9C8\uC9C0\uB9C9 \uC904\uC744 \uD55C \uBC88 \uB354 \uC77D\uB294\uB2E4."
+  - id: p5
+    title: "\uD3A8\uBC8C\uB9AC"
+    hidden: 0
+    prompt: "\uC9C0\uAE08 \uB0B4 \uC18D\uB9C8\uC74C\uC740\u2026"
+    memory: "\uD3A8\uBC8C\uB9AC\uC5D0\uC11C \uB2E4\uC2DC \uB9CC\uB09C \uB2E4\uC544\uC2DC\uAC00 \uB2EC\uB77C\uC838 \uC788\uC5C8\uB2E4"
+    ask: "\uB2E4\uC2DC \uB9CC\uB09C \uC0AC\uB78C\uC774 \uC804\uD600 \uB2E4\uB974\uAC8C \uBCF4\uC600\uC5B4\uC694. \uADF8 \uC0AC\uB78C\uC774 \uBCC0\uD55C \uAC74\uC9C0 \uC81C\uAC00 \uBCC0\uD55C \uAC74\uC9C0 \uBAA8\uB974\uACA0\uB294 \uC774\uC57C\uAE30\uC694."
+    next: 
+    money: 0
+    step: 3
+    party: []
+    bg: pride-estate
+    fx: 
+    stage:
+    - id: me
+      x: 30
+      bottom: 5
+      size: 19
+      face: 
+    - id: darcy
+      x: 62
+      bottom: 5
+      size: 19
+      face: happy
+    spots: []
+    onStage:
+    - me
+    - darcy
+    lines:
+    - who: 
+      text: "\uC5EC\uB984 \uC5EC\uD589\uAE38\uC5D0 \uB4E4\uB978 \uC544\uB984\uB2E4\uC6B4 \uC800\uD0DD \uD3A8\uBC8C\uB9AC. \uB2E4\uC544\uC2DC\uC758 \uC9D1\uC774\uB2E4."
+    - who: 
+      text: "\uD558\uC778\uB4E4\uC740 \uADF8\uB97C \uB2E4\uC815\uD55C \uC8FC\uC778\uC774\uB77C\uACE0 \uC785\uC744 \uBAA8\uC740\uB2E4."
+    - who: darcy
+      text: "\uC640 \uC8FC\uC154\uC11C \uAE30\uC069\uB2C8\uB2E4. \uB3D9\uC0DD\uC5D0\uAC8C\uB3C4 \uC18C\uAC1C\uD558\uACE0 \uC2F6\uC5B4\uC694."
+    - who: 
+      text: "\uADF8\uC758 \uB9D0\uD22C\uAC00 \uB2EC\uB77C\uC84C\uB2E4. \uC544\uB2C8, \uB2F9\uC2E0\uC758 \uADC0\uAC00 \uB2EC\uB77C\uC84C\uB294\uC9C0\uB3C4 \uBAA8\uB978\uB2E4."
+    choices:
+    - kind: emotion
+      emotion: "\uC124\uB818"
+      label: "\uC774 \uC0AC\uB78C \uC606\uC5D0 \uC11C \uC788\uB294 \uAC8C \uC88B\uC544."
+      target: 
+      tag: 
+      to: p6
+      text: "\uC815\uC6D0 \uAE38\uC774 \uC9E7\uAC8C \uB290\uAEF4\uC9C4\uB2E4."
+    - kind: emotion
+      emotion: "\uBD80\uB044\uB7EC\uC6C0"
+      label: "\uADF8\uB54C \uB0B4\uAC00 \uD55C \uB9D0\uC744 \uAE30\uC5B5\uD558\uACE0 \uC788\uC744\uAE4C."
+      target: 
+      tag: 
+      to: p6
+      text: "\uB2F9\uC2E0\uC740 \uC790\uAFB8 \uC5F0\uBABB\uB9CC \uBC14\uB77C\uBCF8\uB2E4."
+    - kind: emotion
+      emotion: "\uC790\uC874\uC2EC"
+      label: "\uBA3C\uC800 \uB9C8\uC74C\uC744 \uBCF4\uC774\uC9C0\uB294 \uC54A\uC744 \uAC70\uC57C."
+      target: 
+      tag: 
+      to: p6
+      text: "\uB2F9\uC2E0\uC740 \uC778\uC0AC\uB9CC \uB2E8\uC815\uD558\uAC8C \uAC74\uB128\uB2E4."
+  - id: p6
+    title: "\uB450 \uBC88\uC9F8 \uACE0\uBC31"
+    hidden: 0
+    prompt: 
+    memory: "\uB450 \uBC88\uC9F8 \uACE0\uBC31\uC5D0 \uC774\uBC88\uC5D0\uB294 \uADF8\uB807\uB2E4\uACE0 \uB2F5\uD588\uB2E4"
+    ask: 
+    next: end
+    money: 0
+    step: 4
+    party: []
+    bg: pride-garden
+    fx: 
+    stage:
+    - id: me
+      x: 38
+      bottom: 5
+      size: 19
+      face: happy
+    - id: darcy
+      x: 60
+      bottom: 5
+      size: 19
+      face: happy
+    spots: []
+    onStage:
+    - me
+    - darcy
+    lines:
+    - who: darcy
+      text: "\uC81C \uB9C8\uC74C\uC740 \uADF8\uB54C\uC640 \uAC19\uC2B5\uB2C8\uB2E4. \uB2F9\uC2E0 \uB9C8\uC74C\uC774 \uBCC0\uD588\uB2E4\uBA74 \uB9D0\uD574 \uC8FC\uC138\uC694."
+    - who: me
+      text: "\uBCC0\uD588\uC5B4\uC694. \uCCAB\uC778\uC0C1\uC774 \uC804\uBD80\uB77C\uACE0 \uBBFF\uB358 \uC800\uB3C4\uC694."
+    - who: 
+      text: "\uC624\uB9CC\uB3C4 \uD3B8\uACAC\uB3C4 \uC544\uCE68 \uC548\uAC1C\uCC98\uB7FC \uAC77\uD78C\uB2E4."
+    choices: []

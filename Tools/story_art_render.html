@@ -10,15 +10,18 @@ window.addEventListener('load', async () => {
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   });
   const ratio = (svg) => { const m = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); return m ? m[2] / m[1] : 1; };
+  const X = window.ExtraBooks || { BOOKS: [], CAST: {}, OUTFITS: [], background: () => '', figure: () => null };
+  for (const o of X.OUTFITS) OUTFIT_BY_ID[o.id] = o; // 장면에만 쓰는 옷
+  const CAST = { ...StoryArt.CAST, ...X.CAST };
   const faces = {};
-  for (const b of StoryBooks.BOOKS) for (const s of Object.values(b.scenes)) {
-    if (!out.bg[s.bg]) out.bg[s.bg] = await svgPng(StoryArt.background(s.bg), 1600, 840);
+  for (const b of [...StoryBooks.BOOKS, ...X.BOOKS]) for (const s of Object.values(b.scenes)) {
+    if (!out.bg[s.bg]) out.bg[s.bg] = await svgPng(X.BACKGROUNDS && X.BACKGROUNDS[s.bg] ? X.background(s.bg) : StoryArt.background(s.bg), 1600, 840);
     for (const [id, , o = {}] of s.cast) { (faces[id] = faces[id] || new Set(['idle', 'talk'])); if (o.face) faces[id].add(o.face); }
   }
   for (const id of Object.keys(faces)) {
-    const art = id === 'me' ? null : StoryArt.figure(id);
+    const art = id === 'me' ? null : X.CAST[id] ? X.figure(id) : StoryArt.figure(id);
     if (art) { const r = ratio(art); out.cast[id] = { svg: await svgPng(art, 600, Math.round(600 * r)) }; continue; }
-    const look = id === 'me' ? avatarLook() : StoryArt.CAST[id].look;
+    const look = id === 'me' ? avatarLook() : CAST[id].look;
     out.cast[id] = {};
     for (const f of faces[id]) {
       const c = document.createElement('canvas'); c.width = 660; c.height = 840;

@@ -1,12 +1,14 @@
 // 북카페 타이쿤(bookcafe-tycoon)의 책 데이터를 Unity가 읽는 JSON으로 바꾼다. 원본 저장소는 읽기만 한다.
+// Bookstair에서 새로 쓴 책(Tools/stories/extra_books.js)도 뒤에 붙인다.
 //   node Tools/export_books.cjs [~/workspaces/bookcafe-tycoon]
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const src = path.resolve(process.argv[2] || path.join(process.env.HOME, 'workspaces/bookcafe-tycoon'));
-const load = (f) => { const ctx = { globalThis: {}, module: { exports: {} } }; ctx.globalThis = ctx; vm.runInNewContext(fs.readFileSync(path.join(src, f), 'utf8'), ctx); return ctx.module.exports; };
-const { BOOKS } = load('books.js');
-const { CAST } = load('art.js');
+const load = (f) => { const ctx = { globalThis: {}, module: { exports: {} } }; ctx.globalThis = ctx; vm.runInNewContext(fs.readFileSync(path.resolve(src, f), 'utf8'), ctx); return ctx.module.exports; };
+const extra = load(path.join(__dirname, 'stories/extra_books.js'));
+const BOOKS = [...load('books.js').BOOKS, ...extra.BOOKS];
+const CAST = { ...load('art.js').CAST, ...extra.CAST };
 const out = BOOKS.map((b) => ({
-  id: b.id, title: b.title, author: b.author, year: b.year, play: b.play, role: b.role, color: b.color,
+  id: b.id, title: b.title, author: b.author, year: b.year, yearText: b.yearText || String(b.year), play: b.play, role: b.role, color: b.color,
   intro: b.intro, notice: b.notice || '', pages: b.pages, hud: b.hud, steps: b.hud === 'day' ? b.times : b.places,
   emotions: b.emotions, themes: Object.entries(b.themes || {}).map(([name, detail]) => ({ name, detail })), mood: b.mood || '', start: b.start,
   emotionAsks: Object.entries(b.emotionAsks || {}).map(([pair, line]) => ({ pair, line })),

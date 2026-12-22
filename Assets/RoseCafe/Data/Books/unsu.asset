@@ -16,6 +16,7 @@ MonoBehaviour:
   title: "\uC6B4\uC218 \uC88B\uC740 \uB0A0"
   author: "\uD604\uC9C4\uAC74"
   year: 1924
+  yearText: 1924
   play: "\uC77C\uC0C1\uADF9"
   role: "\uBE44 \uC624\uB294 \uC11C\uC6B8\uC758 \uC778\uB825\uAC70\uAFBC"
   color: '#5d6f80'

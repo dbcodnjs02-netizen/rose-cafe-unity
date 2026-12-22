@@ -37,7 +37,8 @@ namespace RoseCafe
             var sm = BookAgent.Summarize(st, QuizData.Books.Length);
             stats[0].text = $"{sm.met} / {sm.total}"; stats[1].text = sm.mastered.ToString(); stats[2].text = sm.toReview.ToString();
             stats[3].text = sm.accuracy == null ? "-" : $"{Mathf.RoundToInt((float)sm.accuracy.Value * 100)}%";
-            joinedText.text = $"단골이 된 후보  {quiz.Joined.Count} / {QuizData.Candidates.Length}명";
+            int asked = st.regulars.Sum(m => m.seen), right = st.regulars.Sum(m => m.ok);
+            joinedText.text = $"단골이 된 후보  {quiz.Joined.Count} / {QuizData.Candidates.Length}명\n동물 단골 추천  {right} / {asked}번 맞힘";
 
             var notes = BookAgent.ReviewList(st).Take(5).ToList();
             reviewText.text = notes.Count == 0 ? "아직 틀린 책이 없어요." :
@@ -45,7 +46,7 @@ namespace RoseCafe
 
             var log = st.log.Take(30).ToList();
             emptyLog.gameObject.SetActive(log.Count == 0);
-            emptyLog.text = $"Lv.{game.Customers.QuizLevel}부터 단골 후보가 오면 기록이 쌓여요.";
+            emptyLog.text = "단골 후보나 동물 단골이 오면 기록이 쌓여요.";
             while (logLines.Count < log.Count) logLines.Add(LogLine());
             for (int i = 0; i < logLines.Count; i++)
             {
@@ -57,6 +58,9 @@ namespace RoseCafe
         }
 
         static string Tag(AgentLog e) =>
+            e.type == "regular" ? "<color=#C98E2E>[단골 이야기]</color>" :
+            e.type == "coach" ? "<color=#3F8FA8>[독서 코치]</color>" :
+            e.type == "regular-result" ? (e.ok ? "<color=#4F9E86>[단골 맞힘]</color>" : "<color=#D6564E>[단골 틀림]</color>") :
             e.type == "candidate" ? "<color=#8F7DC6>[보냄]</color>" :
             e.type == "question" ? "<color=#C98E2E>[문제]</color>" :
             e.ok ? "<color=#4F9E86>[맞힘]</color>" : "<color=#D6564E>[틀림]</color>";
@@ -73,7 +77,7 @@ namespace RoseCafe
             Dim("Dim");
             var card = Rect("Card", root, new Vector2(1640, 960)); Img(card, Cream, true);
             Anchor(Label("Title", card, "Bestseller 노트", 48, Brown, new Vector2(600, 70)).rectTransform, new Vector2(.5f, 1), new Vector2(0, -24));
-            var intro = Label("Intro", card, "Bestseller 에이전트는 점장님이 어떤 책을 알고 어떤 책을 헷갈리는지 기억해 두고, 다음 단골 후보가 어떤 책 이야기를 할지 정해요.", 26, Soft, new Vector2(1500, 40));
+            var intro = Label("Intro", card, "Bestseller 에이전트는 점장님이 어떤 책을 알고 어떤 책을 헷갈리는지 기억해 두고, 다음 단골 후보와 동물 단골이 어떤 책 이야기를 할지 정해요.", 26, Soft, new Vector2(1500, 40));
             Anchor(intro.rectTransform, new Vector2(.5f, 1), new Vector2(0, -98));
             close = Pill("Close", card, "닫기", Coral, new Vector2(170, 76)); Place(close, new Vector2(1, 1), new Vector2(-34, -26)); close.onClick.AddListener(Close);
 
@@ -87,9 +91,9 @@ namespace RoseCafe
                 Anchor(Label("Name", box, names[i], 24, Soft, new Vector2(300, 36)).rectTransform, new Vector2(.5f, 0), new Vector2(0, 10));
                 stats.Add(v);
             }
-            joinedText = Label("Joined", left, "", 28, Brown, new Vector2(640, 44), TextAnchor.MiddleLeft); Anchor(joinedText.rectTransform, new Vector2(0, 1), new Vector2(4, -280));
-            Anchor(Label("ReviewTitle", left, "오답 노트", 32, Brown, new Vector2(640, 48), TextAnchor.MiddleLeft).rectTransform, new Vector2(0, 1), new Vector2(4, -336));
-            var reviewBox = Rect("Review", left, new Vector2(640, 390), new Vector2(0, 1), new Vector2(0, -390)); Img(reviewBox, Paper);
+            joinedText = Label("Joined", left, "", 25, Brown, new Vector2(640, 68), TextAnchor.MiddleLeft); Anchor(joinedText.rectTransform, new Vector2(0, 1), new Vector2(4, -270));
+            Anchor(Label("ReviewTitle", left, "오답 노트", 32, Brown, new Vector2(640, 48), TextAnchor.MiddleLeft).rectTransform, new Vector2(0, 1), new Vector2(4, -342));
+            var reviewBox = Rect("Review", left, new Vector2(640, 380), new Vector2(0, 1), new Vector2(0, -396)); Img(reviewBox, Paper);
             reviewText = Label("Text", reviewBox, "", 23, Soft, new Vector2(600, 360), TextAnchor.UpperLeft); reviewText.horizontalOverflow = HorizontalWrapMode.Wrap; reviewText.verticalOverflow = VerticalWrapMode.Truncate; reviewText.supportRichText = true;
 
             // 오른쪽: 결정 기록 (스크롤)

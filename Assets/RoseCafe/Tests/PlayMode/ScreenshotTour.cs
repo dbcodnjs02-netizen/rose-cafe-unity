@@ -174,6 +174,18 @@ namespace RoseCafe.Tests
             yield return Shot("23_oz_phone_20x9", 2400, 1080);
             books.LeaveButton.onClick.Invoke(); yield return null;
 
+            // Bookstair에서 새로 넣은 다섯 권: 첫 선택 장면
+            foreach (var id in new[] { "alice", "pride", "holmes", "frank", "socrates" })
+            {
+                game.Hud.BooksButton.onClick.Invoke(); yield return null;
+                books.EnterButton(shelf.Find(id)).onClick.Invoke(); yield return null;
+                for (int g = 0; books.NoticeOpen && g < 3; g++) { books.NoticeEnter.onClick.Invoke(); yield return null; }
+                Assert.IsTrue(books.StoryOpen, id);
+                while (books.NextButton.gameObject.activeSelf) { books.NextButton.onClick.Invoke(); yield return null; }
+                yield return Shot("23_book_" + id, 1920, 1080);
+                books.LeaveButton.onClick.Invoke(); yield return null;
+            }
+
             // 손님: 주문 말풍선 → 단골 이야기 → 추천 → 자리에 앉음
             yield return Open();
             var shop = game.Customers; shop.AutoSpawn = false;

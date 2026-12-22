@@ -16,6 +16,12 @@ namespace RoseCafe
         BookShelf shelf;
         RectTransform shelfPanel, shelfRows, noticePanel, storyPanel, resultPanel;
         Text shelfTitle, noticeTitle, noticeBody;
+        // 독서 코치
+        RectTransform coachCard; Text coachText, coachWhy; Button coachOpen; ScrollRect shelfScroll;
+        Quiz.ReadingTip tip;
+        public Quiz.ReadingTip CoachTip => tip;
+        public Button CoachOpen => coachOpen;
+        public string CoachText => coachText ? coachText.text + "\n" + coachWhy.text : "";
         Button noticeEnter;
         BookDefinition pending;
         // 결과
@@ -90,25 +96,56 @@ namespace RoseCafe
         void RefreshShelf()
         {
             shelfTitle.text = $"서가 · 모은 책 {shelf.CollectedCount}/{shelf.Books.Count}";
+            RefreshCoach();
             foreach (Transform c in shelfRows) Destroy(c.gameObject);
             shelfRows.DetachChildren();
             foreach (var b in shelf.Books) BookRow(b);
+            if (shelfScroll) { Canvas.ForceUpdateCanvases(); shelfScroll.verticalNormalizedPosition = 1; }
+        }
+
+        /// <summary>서가를 코치가 볼 수 있는 모양으로 줄인다</summary>
+        public static List<Quiz.ShelfBook> CoachView(BookShelf s) => s.Books.Select(b =>
+        {
+            var r = s.Record(b);
+            var v = new Quiz.ShelfBook { id = b.id, title = b.title, level = r?.level ?? 0, runs = r?.runs ?? 0 };
+            foreach (var sc in b.scenes) { v.scenes.Add(sc.id); v.sceneTitles[sc.id] = sc.title; if (sc.hidden) v.hidden.Add(sc.id); }
+            if (r != null) foreach (var id in r.scenes) v.seen.Add(id);
+            return v;
+        }).ToList();
+
+        /// <summary>받침이 있으면 '을', 없으면 '를'</summary>
+        static string Eul(string word)
+        {
+            char c = string.IsNullOrEmpty(word) ? 'a' : word[word.Length - 1];
+            return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 != 0 ? "을" : "를";
+        }
+
+        void RefreshCoach()
+        {
+            var agent = game ? game.Customers?.Quiz?.Agent : null;
+            tip = agent != null ? Quiz.ReadingCoach.Advise(agent, CoachView(shelf)) : null;
+            if (tip != null) Quiz.ReadingCoach.Note(agent, tip);
+            coachText.text = tip == null ? "서가의 책을 모두 끝까지 겪었어요." : tip.scene != "" ? $"『{tip.title}』의 「{tip.sceneTitle}」{Eul(tip.sceneTitle)} 읽어 보세요" : $"『{tip.title}』{Eul(tip.title)} 읽어 보세요";
+            coachWhy.text = tip == null ? "" : tip.why;
+            coachOpen.gameObject.SetActive(tip != null);
         }
 
         void BookRow(BookDefinition b)
         {
             var rec = shelf.Record(b);
             var p = StoryEngine.Progress(b, rec);
-            var row = Rect(b.id, shelfRows, new Vector2(1240, 196));
+            var row = Rect(b.id, shelfRows, new Vector2(1200, 196));
             row.gameObject.AddComponent<LayoutElement>().preferredHeight = 196;
             Img(row, Paper);
+            if (tip != null && tip.bookId == b.id)
+                Label("Coach", row, "코치 추천", 24, Coral, new Vector2(160, 34), TextAnchor.MiddleRight).rectTransform.anchoredPosition = new Vector2(330, 70);
             var cover = Rect("Cover", row, new Vector2(118, 168), new Vector2(0, .5f), new Vector2(18, 0)); Img(cover, b.Tint);
-            Label("Year", cover, b.year.ToString(), 24, Color.white, new Vector2(110, 40)).rectTransform.anchoredPosition = new Vector2(0, -52);
-            Label("Title", row, b.title, 42, Brown, new Vector2(700, 56), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-120, 52);
-            Label("Meta", row, $"{b.author} · {b.year} · {b.play}", 27, Soft, new Vector2(700, 36), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-120, 8);
+            Label("Year", cover, b.YearLabel, 24, Color.white, new Vector2(110, 40)).rectTransform.anchoredPosition = new Vector2(0, -52);
+            Label("Title", row, b.title, 42, Brown, new Vector2(700, 56), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-100, 52);
+            Label("Meta", row, $"{b.author} · {b.YearLabel} · {b.play}", 27, Soft, new Vector2(700, 36), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-100, 8);
             var progress = rec == null ? "아직 들어가 보지 않았어요" : $"숨은 장면 {p.hidden}/{p.hiddenAll} · 감정 조각 {p.emotions}/{p.emotionsAll} · {rec.runs}번 들어감";
-            Label("Progress", row, progress, 27, Brown, new Vector2(700, 36), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-120, -36);
-            Label("Stars", row, Stars(shelf.Level(b)), 34, Butter, new Vector2(700, 40), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-120, -74);
+            Label("Progress", row, progress, 27, Brown, new Vector2(700, 36), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-100, -36);
+            Label("Stars", row, Stars(shelf.Level(b)), 34, Butter, new Vector2(700, 40), TextAnchor.MiddleLeft).rectTransform.anchoredPosition = new Vector2(-100, -74);
             bool reading = shelf.Run != null && shelf.Run.bookId == b.id;
             var enter = Pill("Enter", row, reading ? "이어 읽기" : "들어가기", reading ? Butter : Coral, new Vector2(230, 90));
             Place(enter, new Vector2(1, .5f), new Vector2(-28, 0));
@@ -143,9 +180,25 @@ namespace RoseCafe
             var sbox = Rect("Box", shelfPanel, new Vector2(1320, 900)); Img(sbox, Cream);
             shelfTitle = Label("Title", sbox, "", 50, Brown, new Vector2(1000, 70)); shelfTitle.rectTransform.anchoredPosition = new Vector2(0, 380);
             Label("Sub", sbox, "책 속에 들어가 끝까지 겪으면 서가에 꽂혀요. 원작을 벗어나면 페이지가 찢어져요.", 28, Soft, new Vector2(1200, 40)).rectTransform.anchoredPosition = new Vector2(0, 322);
-            shelfRows = Rect("Rows", sbox, new Vector2(1240, 600)); shelfRows.anchoredPosition = new Vector2(0, -20);
+
+            // Bestseller 독서 코치: 퀴즈와 동물 단골 기록을 보고 다음에 읽을 책을 권한다
+            coachCard = Rect("Coach", sbox, new Vector2(1240, 116)); coachCard.anchoredPosition = new Vector2(0, 226); Img(coachCard, Paper);
+            Anchor(Label("Head", coachCard, "Bestseller 독서 코치", 24, Coral, new Vector2(400, 32), TextAnchor.MiddleLeft).rectTransform, new Vector2(0, 1), new Vector2(24, -8));
+            coachText = Label("Text", coachCard, "", 32, Brown, new Vector2(900, 42), TextAnchor.MiddleLeft); Anchor(coachText.rectTransform, new Vector2(0, .5f), new Vector2(24, -2));
+            coachWhy = Label("Why", coachCard, "", 22, Soft, new Vector2(940, 32), TextAnchor.MiddleLeft); Anchor(coachWhy.rectTransform, new Vector2(0, 0), new Vector2(24, 8));
+            coachWhy.horizontalOverflow = HorizontalWrapMode.Wrap;
+            coachOpen = Pill("Open", coachCard, "이 책 펼치기", Coral, new Vector2(240, 80)); Place(coachOpen, new Vector2(1, .5f), new Vector2(-20, 0));
+            coachOpen.onClick.AddListener(() => { var b = tip != null ? shelf.Find(tip.bookId) : null; if (b) TryEnter(b); });
+
+            // 책 목록 (스크롤)
+            var view = Rect("Viewport", sbox, new Vector2(1240, 470)); view.anchoredPosition = new Vector2(0, -80);
+            view.gameObject.AddComponent<RectMask2D>(); Img(view, Cream, true);
+            shelfRows = Rect("Rows", view, new Vector2(1240, 0), new Vector2(.5f, 1), Vector2.zero);
             var v = shelfRows.gameObject.AddComponent<VerticalLayoutGroup>(); v.spacing = 22; v.childAlignment = TextAnchor.UpperCenter;
             v.childControlWidth = v.childControlHeight = false; v.childForceExpandWidth = v.childForceExpandHeight = false;
+            shelfRows.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            shelfScroll = view.gameObject.AddComponent<ScrollRect>(); shelfScroll.content = shelfRows; shelfScroll.viewport = view; shelfScroll.horizontal = false;
+            shelfScroll.movementType = ScrollRect.MovementType.Clamped; shelfScroll.scrollSensitivity = 40;
             var close = Pill("Close", sbox, "닫기", Grey, new Vector2(200, 80)); Place(close, new Vector2(.5f, 0), new Vector2(0, 36));
             close.onClick.AddListener(CloseAll);
 

@@ -18,7 +18,7 @@ namespace RoseCafe
         RectTransform card, choose, result, bookRow, drinkRow;
         Image face;
         RectTransform affinityFill;
-        Text nameText, jobText, affinityText, talkText, resultTitle, resultBody;
+        Text nameText, jobText, affinityText, talkText, memoText, resultTitle, resultBody;
         Button submit, close, honest;
         readonly List<(string id, Button b)> books = new List<(string, Button)>();
         readonly List<(string id, Button b)> drinks = new List<(string, Button)>();
@@ -35,6 +35,7 @@ namespace RoseCafe
         public int BookCount => books.Count;
         public string AffinityText => affinityText.text;
         public string Talk => talkText.text;
+        public string Memo => memoText.text;
         public string ResultTitle => resultTitle.text;
         public string ResultBody => resultBody.text;
         public RecommendResult? Last { get; private set; }
@@ -57,6 +58,7 @@ namespace RoseCafe
             ShowAffinity(rec.affinity);
             string hello = game.Customers.Regulars.Greeting(r, null);
             talkText.text = $"{hello}{(ask.special ? "\n<color=#F59480>★ 특별 주문</color>" : "")}\n\n<color=#66453A><b>“{ask.clue}”</b></color>\n\n{ask.moodLine}";
+            memoText.text = string.IsNullOrEmpty(ask.why) ? "" : "Bestseller 메모: " + ask.why;
 
             foreach (var x in books) Destroy(x.b.gameObject);
             books.Clear();
@@ -198,6 +200,8 @@ namespace RoseCafe
                 drinks.Add((d.id, b));
             }
             submit = Pill("Submit", choose, "추천하기", Coral, new Vector2(300, 96)); Place(submit, new Vector2(1, 0), new Vector2(-20, 0));
+            var memo = Rect("Memo", choose, new Vector2(1120, 96), new Vector2(0, 0), new Vector2(20, 0));
+            memoText = Label("Text", memo, "", 24, Soft, new Vector2(1120, 96), TextAnchor.MiddleLeft); memoText.horizontalOverflow = HorizontalWrapMode.Wrap;
             submit.onClick.AddListener(Submit);
 
             // 결과

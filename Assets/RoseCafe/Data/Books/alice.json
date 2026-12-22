@@ -1,0 +1,648 @@
+{
+ "id": "alice",
+ "title": "이상한 나라의 앨리스",
+ "author": "루이스 캐럴",
+ "year": 1865,
+ "yearText": "1865",
+ "play": "환상극",
+ "role": "하얀 토끼를 따라 굴에 떨어진 아이",
+ "color": "#7a6fb0",
+ "intro": "시계를 든 토끼를 따라갔다가, 몸이 커졌다 작아지는 뒤죽박죽 나라를 헤맨다.",
+ "notice": "",
+ "pages": 3,
+ "hud": "map",
+ "steps": [
+  "강둑",
+  "굴 아래 복도",
+  "숲",
+  "모자 장수의 정원",
+  "여왕의 법정"
+ ],
+ "emotions": [
+  "호기심",
+  "당혹감",
+  "자신감"
+ ],
+ "themes": [
+  {
+   "name": "낯선 나라",
+   "detail": "굴 아래, 말도 규칙도 뒤죽박죽인 나라를 헤매요"
+  },
+  {
+   "name": "재판",
+   "detail": "판결부터 내리고 증거는 나중에 보는 엉터리 재판이에요"
+  }
+ ],
+ "mood": "나른한 오후 풀밭에서 졸다가, 작은 굴 속으로 한없이 떨어지는 장면",
+ "start": "a1",
+ "emotionAsks": [
+  {
+   "pair": "호기심+당혹감",
+   "line": "하나도 이해가 안 되는데 이상하게 자꾸 더 보고 싶은 기분이에요."
+  },
+  {
+   "pair": "호기심+자신감",
+   "line": "처음 보는 곳이 궁금했는데, 헤매다 보니 제 목소리도 커졌어요."
+  },
+  {
+   "pair": "당혹감+자신감",
+   "line": "다들 말이 안 통해서 답답했는데, 결국엔 제가 먼저 할 말을 했어요."
+  }
+ ],
+ "cast": [
+  {
+   "id": "rabbit",
+   "name": "하얀 토끼"
+  },
+  {
+   "id": "sister",
+   "name": "언니"
+  },
+  {
+   "id": "bottle",
+   "name": "“나를 마셔요” 병"
+  },
+  {
+   "id": "cheshire",
+   "name": "체셔 고양이"
+  },
+  {
+   "id": "hatter",
+   "name": "모자 장수"
+  },
+  {
+   "id": "hare",
+   "name": "삼월 토끼"
+  },
+  {
+   "id": "queen",
+   "name": "하트 여왕"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "title": "강둑의 오후",
+   "hidden": false,
+   "prompt": "어떻게 할까?",
+   "memory": "조끼 입은 토끼가 시계를 보며 굴로 뛰어들었다",
+   "ask": "심심한 오후에 이상한 걸 보고 앞뒤 생각 없이 따라가 버리는 이야기가 읽고 싶어요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "sister",
+    "me",
+    "rabbit"
+   ],
+   "bg": "alice-bank",
+   "fx": "",
+   "stage": [
+    {
+     "id": "sister",
+     "x": 14,
+     "bottom": 5,
+     "size": 19,
+     "face": "idle"
+    },
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "rabbit",
+     "x": 58,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [
+    {
+     "id": "hole",
+     "x": 70,
+     "y": 74,
+     "w": 18,
+     "h": 14
+    }
+   ],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "언니 옆에서 책을 들여다보다 졸음이 쏟아진다. 그림도 대화도 없는 책이다."
+    },
+    {
+     "who": "rabbit",
+     "text": "큰일 났다, 큰일 났어! 늦겠어!"
+    },
+    {
+     "who": "",
+     "text": "조끼를 입은 하얀 토끼가 주머니에서 시계를 꺼내 보더니 뛰어간다."
+    },
+    {
+     "who": "",
+     "text": "토끼가 울타리 밑 커다란 굴로 쏙 들어간다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "토끼를 따라 굴로 뛰어든다",
+     "target": "rabbit",
+     "tag": "",
+     "to": "a2",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "굴 속을 들여다본다",
+     "target": "hole",
+     "tag": "굴",
+     "to": "a1b",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "다시 책을 읽는다",
+     "target": "sister",
+     "tag": "",
+     "to": "",
+     "text": "책장을 넘기자 글자가 모두 토끼 발자국으로 바뀐다. 고개를 드니 토끼가 또 시계를 꺼내 보고 있다."
+    }
+   ]
+  },
+  {
+   "id": "a1b",
+   "title": "끝없는 굴",
+   "hidden": true,
+   "prompt": "",
+   "memory": "천천히 떨어지며 벽 찬장의 빈 잼 병을 집어 보았다",
+   "ask": "어딘가로 아주 오래 떨어지면서 별생각을 다 하게 되는, 그런 장면이 나오는 책 있을까요?",
+   "money": 0,
+   "next": "a2",
+   "onStage": [
+    "me"
+   ],
+   "bg": "alice-hole",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 50,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "몸을 기울이자 발이 미끄러진다. 굴은 우물처럼 곧장 아래로 꺼진다."
+    },
+    {
+     "who": "",
+     "text": "당신은 천천히, 아주 천천히 떨어진다. 벽 찬장에 잼 병이 보인다."
+    },
+    {
+     "who": "",
+     "text": "“오렌지 마멀레이드.” 집어 보니 빈 병이다."
+    },
+    {
+     "who": "me",
+     "text": "이러다 지구 반대편까지 떨어지는 거 아냐?"
+    }
+   ],
+   "choices": []
+  },
+  {
+   "id": "a2",
+   "title": "작은 문",
+   "hidden": false,
+   "prompt": "정원에 들어가려면?",
+   "memory": "“나를 마셔요” 병을 마시고 손바닥만 한 문 앞에 섰다",
+   "ask": "들어가고 싶은 곳이 있는데 제 몸이 안 맞았어요. 커졌다 작아졌다 하면서 애쓰는 이야기를 찾아요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "bottle"
+   ],
+   "bg": "alice-hall",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 28,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "bottle",
+     "x": 50,
+     "bottom": 30,
+     "size": 7,
+     "face": ""
+    }
+   ],
+   "spots": [
+    {
+     "id": "door",
+     "x": 86,
+     "y": 60,
+     "w": 10,
+     "h": 16
+    }
+   ],
+   "step": 1,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "쿵. 긴 복도에 문이 잔뜩 있지만 모두 잠겨 있다."
+    },
+    {
+     "who": "",
+     "text": "커튼 뒤에서 손바닥만 한 문을 찾았다. 그 너머로 눈부신 정원이 보인다."
+    },
+    {
+     "who": "",
+     "text": "하지만 당신은 너무 크다. 유리 탁자에 병이 하나 놓였다."
+    },
+    {
+     "who": "",
+     "text": "꼬리표에 “나를 마셔요”라고 쓰여 있다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "병을 마신다",
+     "target": "bottle",
+     "tag": "병",
+     "to": "a3",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "문을 억지로 비틀어 연다",
+     "target": "door",
+     "tag": "작은 문",
+     "to": "",
+     "text": "손잡이가 엿가락처럼 늘어났다가 처음 모양으로 돌아간다. 문은 여전히 손바닥만 하다."
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "title": "나무 위의 고양이",
+   "hidden": false,
+   "prompt": "어느 쪽으로 갈까?",
+   "memory": "웃는 고양이가 꼬리부터 사라지고 웃음만 남았다",
+   "ask": "길을 물었더니 어디로 가고 싶냐고 되묻는 이상한 친구가 나오는 책이요. 마지막엔 웃음만 남고 사라져요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "cheshire"
+   ],
+   "bg": "alice-forest",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 34,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "cheshire",
+     "x": 66,
+     "bottom": 30,
+     "size": 15,
+     "face": "happy"
+    }
+   ],
+   "spots": [
+    {
+     "id": "right",
+     "x": 18,
+     "y": 44,
+     "w": 12,
+     "h": 10
+    },
+    {
+     "id": "left",
+     "x": 0,
+     "y": 54,
+     "w": 12,
+     "h": 10
+    }
+   ],
+   "step": 2,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "줄었다 늘었다를 몇 번 하고 나서야, 당신은 숲에 닿았다."
+    },
+    {
+     "who": "me",
+     "text": "여기서 어느 길로 가야 하나요?"
+    },
+    {
+     "who": "cheshire",
+     "text": "어디로 가고 싶은지에 따라 다르지."
+    },
+    {
+     "who": "me",
+     "text": "어디든 상관없어요. 어딘가에만 닿으면요."
+    },
+    {
+     "who": "cheshire",
+     "text": "그럼 어느 길로 가도 돼. 오래 걷기만 하면."
+    },
+    {
+     "who": "",
+     "text": "고양이가 꼬리부터 사라진다. 웃음만 허공에 남는다."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "모자 장수가 사는 쪽",
+     "target": "right",
+     "tag": "모자 장수",
+     "to": "a4",
+     "text": ""
+    },
+    {
+     "kind": "path",
+     "emotion": "",
+     "label": "삼월 토끼가 사는 쪽",
+     "target": "left",
+     "tag": "삼월 토끼",
+     "to": "a4",
+     "text": ""
+    },
+    {
+     "kind": "break",
+     "emotion": "",
+     "label": "고양이를 따라 나무에 오른다",
+     "target": "cheshire",
+     "tag": "",
+     "to": "",
+     "text": "나뭇가지를 잡는 순간 나무도 꼬리부터 사라진다. 당신은 다시 두 표지판 앞에 서 있다."
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "title": "끝나지 않는 차 모임",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "답 없는 수수께끼를 내는 모자 장수의 차 모임에 앉았다",
+   "ask": "답이 없는 수수께끼만 내고 늘 같은 시간에 멈춰 있는 차 모임 이야기, 그런 책이 있다고 들었어요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "me",
+    "hatter",
+    "hare"
+   ],
+   "bg": "alice-tea",
+   "fx": "",
+   "stage": [
+    {
+     "id": "me",
+     "x": 22,
+     "bottom": 5,
+     "size": 19,
+     "face": ""
+    },
+    {
+     "id": "hatter",
+     "x": 52,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "hare",
+     "x": 76,
+     "bottom": 5,
+     "size": 16,
+     "face": ""
+    }
+   ],
+   "spots": [],
+   "step": 3,
+   "party": [],
+   "lines": [
+    {
+     "who": "hatter",
+     "text": "자리 없어! 자리 없어!"
+    },
+    {
+     "who": "",
+     "text": "긴 식탁은 텅 비었는데, 둘은 한쪽 끝에 몰려 앉아 있다."
+    },
+    {
+     "who": "hatter",
+     "text": "까마귀와 책상이 닮은 까닭은?"
+    },
+    {
+     "who": "me",
+     "text": "…정답이 뭔데요?"
+    },
+    {
+     "who": "hatter",
+     "text": "나도 몰라. 시간이랑 싸운 뒤로 여기는 늘 여섯 시야."
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "호기심",
+     "label": "이 사람들, 대체 뭘 하는 걸까?",
+     "target": "",
+     "tag": "",
+     "to": "a5",
+     "text": "찻잔을 옮겨 앉는 규칙이 궁금해진다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "당혹감",
+     "label": "말이 하나도 안 통해.",
+     "target": "",
+     "tag": "",
+     "to": "a5",
+     "text": "대답할 때마다 질문이 하나씩 늘어난다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "자신감",
+     "label": "이런 엉터리 모임은 내가 먼저 떠날래.",
+     "target": "",
+     "tag": "",
+     "to": "a5",
+     "text": "당신은 찻잔을 내려놓고 일어선다."
+    }
+   ]
+  },
+  {
+   "id": "a5",
+   "title": "여왕의 법정",
+   "hidden": false,
+   "prompt": "지금 내 속마음은…",
+   "memory": "판결부터 하라는 여왕 앞에서 몸이 다시 커졌다",
+   "ask": "말도 안 되는 재판에서 무서운 어른한테 처음으로 맞서는 장면이 있는 책을 찾고 있어요.",
+   "money": 0,
+   "next": "",
+   "onStage": [
+    "queen",
+    "me",
+    "rabbit"
+   ],
+   "bg": "alice-court",
+   "fx": "",
+   "stage": [
+    {
+     "id": "queen",
+     "x": 28,
+     "bottom": 5,
+     "size": 19,
+     "face": "angry"
+    },
+    {
+     "id": "me",
+     "x": 56,
+     "bottom": 5,
+     "size": 19,
+     "face": "worried"
+    },
+    {
+     "id": "rabbit",
+     "x": 80,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    }
+   ],
+   "spots": [],
+   "step": 4,
+   "party": [],
+   "lines": [
+    {
+     "who": "rabbit",
+     "text": "하트 여왕님 납시오! 과자 도둑 재판을 시작합니다!"
+    },
+    {
+     "who": "queen",
+     "text": "판결부터 하고, 증거는 나중에!"
+    },
+    {
+     "who": "",
+     "text": "그사이 당신의 몸이 슬금슬금 다시 커진다."
+    },
+    {
+     "who": "queen",
+     "text": "저 아이의 목을 베라!"
+    }
+   ],
+   "choices": [
+    {
+     "kind": "emotion",
+     "emotion": "자신감",
+     "label": "당신들은 카드 한 벌일 뿐이야!",
+     "target": "",
+     "tag": "",
+     "to": "a6",
+     "text": "말하는 순간 목소리가 법정을 가득 채운다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "당혹감",
+     "label": "왜 다들 이게 이상한 줄 모르지?",
+     "target": "",
+     "tag": "",
+     "to": "a6",
+     "text": "배심원 도마뱀이 열심히 받아 적는다."
+    },
+    {
+     "kind": "emotion",
+     "emotion": "호기심",
+     "label": "이 나라는 끝까지 이렇게 굴러갈까?",
+     "target": "",
+     "tag": "",
+     "to": "a6",
+     "text": "카드 병정들이 일제히 당신을 돌아본다."
+    }
+   ]
+  },
+  {
+   "id": "a6",
+   "title": "언니의 무릎",
+   "hidden": false,
+   "prompt": "",
+   "memory": "깨어 보니 언니 무릎이었고, 쏟아진 카드는 나뭇잎이었다",
+   "ask": "",
+   "money": 0,
+   "next": "end",
+   "onStage": [
+    "sister",
+    "me"
+   ],
+   "bg": "alice-bank",
+   "fx": "",
+   "stage": [
+    {
+     "id": "sister",
+     "x": 40,
+     "bottom": 5,
+     "size": 19,
+     "face": "talk"
+    },
+    {
+     "id": "me",
+     "x": 62,
+     "bottom": 5,
+     "size": 19,
+     "face": "happy"
+    }
+   ],
+   "spots": [],
+   "step": 0,
+   "party": [],
+   "lines": [
+    {
+     "who": "",
+     "text": "카드가 한꺼번에 날아올라 당신에게 쏟아진다."
+    },
+    {
+     "who": "sister",
+     "text": "{name}, 일어나. 꽤 오래 잤구나."
+    },
+    {
+     "who": "",
+     "text": "얼굴에 떨어진 건 나뭇잎이었다. 당신은 꿈 이야기를 들려준다."
+    }
+   ],
+   "choices": []
+  }
+ ]
+}
