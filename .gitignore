@@ -7,3 +7,6 @@
 *.csproj
 *.sln
 *.slnx
+
+# Cloudflare wrangler cache (account info)
+.wrangler/
