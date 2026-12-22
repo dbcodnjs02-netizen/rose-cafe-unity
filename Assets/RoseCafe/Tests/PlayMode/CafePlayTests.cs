@@ -127,6 +127,7 @@ namespace RoseCafe.Tests
         [UnityTest] public IEnumerator 버튼과_끌기로_놓고_돌리고_옮기고_보관하면_재실행_뒤에도_남는다()
         {
             yield return Open();
+            game.Room.SetOwned("table", 1);
             var hud = game.Hud; var edit = game.Decorate;
             yield return Click(hud.DecorateButton);
             Assert.IsTrue(edit.IsEditing);
@@ -188,6 +189,7 @@ namespace RoseCafe.Tests
         [UnityTest] public IEnumerator 옮기다_취소하면_원래_자리에_남는다()
         {
             yield return Open();
+            game.Room.SetOwned("table", 1);
             var item = game.Room.Place(Def("table"), new GridPose(new Vector2Int(2, 2), 0));
             game.Decorate.SetEditing(true);
             game.Decorate.BeginMove(item);
@@ -307,7 +309,7 @@ namespace RoseCafe.Tests
             yield return Click(hud.DecorateButton);
             yield return null;
             Assert.AreEqual(4, tut.Index);
-            yield return Click(hud.Cards.First(x => x.Definition.id == "table").Button);
+            yield return Click(hud.Cards.First(x => x.Definition.id == "chair").Button);
             yield return null;
             Assert.AreEqual(5, tut.Index);
             if (!hud.ConfirmButton.interactable) game.Decorate.MoveHeldTo(new Vector2Int(4, 3));
@@ -348,6 +350,7 @@ namespace RoseCafe.Tests
             Assert.AreEqual(new Vector2Int(1, 1), a.Cell, $"walking {a.Walking} t {Time.time:0.0} pos {a.transform.position} active {a.isActiveAndEnabled}");
             Assert.Greater((a.transform.position - start).magnitude, .5f);
             // 서 있는 칸에 가구를 놓으면 비어 있는 칸으로 옮겨 간다
+            game.Room.SetOwned("table", 1);
             var placed = game.Room.Place(Def("table"), new GridPose(new Vector2Int(1, 1), 0));
             Assert.NotNull(placed);
             yield return null;
@@ -358,7 +361,7 @@ namespace RoseCafe.Tests
         {
             yield return Open();
             var shop = game.Customers; var bubbles = game.Hud.Bubbles;
-            Assert.AreEqual(new[] { 1, 2, 1, 1 }, new[] { "table", "chair", "counter", "coffee_machine" }.Select(id => game.Room.OwnedCount(Def(id))).ToArray());
+            Assert.AreEqual(new[] { 0, 2, 1, 1 }, new[] { "table", "chair", "counter", "coffee_machine" }.Select(id => game.Room.OwnedCount(Def(id))).ToArray());
             shop.AutoSpawn = false; // 부른 손님만
             Assert.IsNull(shop.Spawn(), "카운터가 없으면 오지 않는다");
             Assert.IsTrue(bubbles.HintVisible);
@@ -371,7 +374,9 @@ namespace RoseCafe.Tests
             yield return Until(() => c.State == CustomerState.Waiting, 40);
             Assert.Less(c.Cell.y, 7, "카운터 앞(매장 안쪽)에서 주문한다");
             yield return null;
-            int gold = game.Profile.Gold;
+            var drink = CafeMenu.FindDrink(c.DrinkId); Assert.AreEqual(1, game.Catalog.DrinkLevel(drink.id), "열린 음료만 주문한다");
+            StringAssert.Contains(drink.name, bubbles.SpeechOf(c)); Assert.AreEqual(game.Catalog.DrinkIcon(drink.id), bubbles.PictureOf(c), "말과 함께 음료 그림");
+            int gold = game.Profile.Gold, xp = game.Profile.Experience;
             yield return Click(bubbles.ButtonOf(c));
             // 점장이 손님에게 가야 주문이 들어가고, 커피머신 앞에서만 음료가 만들어진다
             var me = game.Avatar; float Gap(Vector3 a) { a -= me.transform.position; a.y = 0; return a.magnitude; }
@@ -401,7 +406,7 @@ namespace RoseCafe.Tests
             yield return Click(bubbles.ButtonOf(c));
             Assert.AreEqual(gold, game.Profile.Gold);
             yield return Until(() => c.State == CustomerState.Leaving, 30);
-            Assert.AreEqual(gold + price, game.Profile.Gold); Assert.Less(Gap(c.transform.position), 1.1f, "자리로 가서 돈을 받는다");
+            Assert.AreEqual(gold + price, game.Profile.Gold); Assert.Less(Gap(c.transform.position), 1.1f, "자리로 가서 돈을 받는다"); Assert.Greater(game.Profile.Experience, xp, "계산하면 경험치도 오른다");
             yield return Until(() => c == null, 40);
 
             // 다음 손님: 앉아 있을 때
@@ -457,11 +462,13 @@ namespace RoseCafe.Tests
             Assert.NotNull(c); Assert.IsTrue(c.IsRegular);
             yield return Until(() => c.State == CustomerState.Waiting, 40);
             yield return null;
+            Assert.IsNull(game.Hud.Bubbles.PictureOf(c), "추천하기 전에 답을 보여 주지 않는다");
             yield return Click(game.Hud.Bubbles.ButtonOf(c));
             Assert.IsFalse(rec.Visible, "점장이 가야 이야기를 듣는다");
             yield return Until(() => rec.Visible, 30); yield return null;
             Assert.AreEqual(2, rec.BookCount);
             StringAssert.Contains(c.Ask.clue, rec.Talk); StringAssert.Contains(c.Ask.moodLine, rec.Talk);
+            Assert.IsFalse(rec.DrinkButton("cocoa").interactable, "아직 열리지 않은 음료");
             Assert.IsFalse(rec.SubmitButton.interactable, "책과 음료를 모두 골라야 한다");
             yield return Click(c.Ask.wantBookId == null ? rec.HonestButton : rec.BookButton(c.Ask.wantBookId));
             Assert.IsFalse(rec.SubmitButton.interactable);
@@ -484,9 +491,35 @@ namespace RoseCafe.Tests
             Assert.GreaterOrEqual(saved.affinity, 4);
         }
 
+        [UnityTest] public IEnumerator 레벨이_오르면_열린_것을_알리고_상점에서_산_가구가_남는다()
+        {
+            yield return Open();
+            var hud = game.Hud; var store = hud.Store; var table = Def("table"); var chair = Def("chair");
+            game.Customers.AutoSpawn = false;
+            yield return Click(hud.StoreButton); Assert.IsTrue(store.Visible);
+            Assert.IsFalse(store.BuyButton("table").interactable); StringAssert.Contains("Lv.2", store.BuyText("table"));
+            Assert.IsFalse(store.BuyButton("chair").interactable, "레벨 1은 의자 둘까지"); Assert.IsFalse(game.Buy(chair)); Assert.IsFalse(game.Buy(table));
+            yield return Click(store.CloseButton); Assert.IsFalse(store.Visible);
+
+            game.Profile.AddExperience(100); yield return null; yield return null;
+            Assert.AreEqual(2, game.Profile.Level); Assert.IsTrue(hud.LevelUp.Visible);
+            foreach (var word in new[] { "레벨 2", "보리차", "테이블", "의자 +1" }) StringAssert.Contains(word, hud.LevelUp.Text);
+
+            yield return Click(hud.StoreButton); int gold = game.Profile.Gold;
+            yield return Click(store.BuyButton("table")); yield return Click(store.BuyButton("chair"));
+            Assert.AreEqual(gold - table.price - chair.price, game.Profile.Gold);
+            Assert.AreEqual((1, 3), (game.Room.OwnedCount(table), game.Room.OwnedCount(chair)));
+            Assert.IsFalse(store.BuyButton("chair").interactable, "한도까지 샀다");
+            game.Profile.AddGold(-game.Profile.Gold); game.Profile.AddExperience(150); yield return null;
+            Assert.AreEqual(3, game.Profile.Level); Assert.IsFalse(store.BuyButton("chair").interactable, "돈이 없으면 살 수 없다");
+
+            yield return Open();
+            Assert.AreEqual((3, 1, 3), (game.Profile.Level, game.Room.OwnedCount(table), game.Room.OwnedCount(chair)));
+        }
+
         void Furnish()
         {
-            foreach (var (id, x, y, r) in new[] { ("counter", 1, 7, 0), ("coffee_machine", 4, 7, 0), ("table", 5, 4, 0), ("chair", 4, 4, 3), ("chair", 6, 4, 1) })
+            foreach (var (id, x, y, r) in new[] { ("counter", 1, 7, 0), ("coffee_machine", 4, 7, 0), ("chair", 4, 4, 3), ("chair", 6, 4, 1) })
                 Assert.NotNull(game.Room.Place(Def(id), new GridPose(new Vector2Int(x, y), r)), id);
         }
 

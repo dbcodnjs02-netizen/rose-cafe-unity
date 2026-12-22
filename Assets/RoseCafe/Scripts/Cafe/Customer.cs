@@ -9,6 +9,7 @@ namespace RoseCafe
     /// <summary>
     /// 매장 손님 한 명. 움직임만 맡고, 언제 어디로 갈지는 CustomerManager가 정한다.
     /// 일반 손님은 음료만 주문한다. 단골은 이야기를 털어놓고 책과 음료를 추천받는다.
+    /// 단골 후보는 찾는 책 이야기를 한 뒤(책 추천 문제) 음료를 주문한다.
     /// </summary>
     public class Customer : MonoBehaviour
     {
@@ -18,6 +19,15 @@ namespace RoseCafe
         public bool IsRegular => Regular != null;
         public string DrinkId { get; internal set; }
         public RegularAsk Ask { get; internal set; }
+        /// <summary>책 이야기를 하러 온 단골 후보면 그 후보, 아니면 null (모습은 일반 손님과 같다)</summary>
+        public Quiz.Candidate Candidate { get; internal set; }
+        public bool IsCandidate => Candidate != null;
+        /// <summary>에이전트가 낸 문제와 그 문제 번호</summary>
+        public Quiz.Question Question { get; internal set; }
+        internal int questionT;
+        /// <summary>책 추천에 답했다 / 맞혔다</summary>
+        public bool QuizDone { get; internal set; }
+        public bool QuizOk { get; internal set; }
         public CustomerState State { get; internal set; }
         /// <summary>음료 준비 진행 (0~1)</summary>
         public float Progress { get; internal set; }
@@ -35,6 +45,7 @@ namespace RoseCafe
         internal bool settled;
         internal bool unhappy;
         internal string afterServe;
+        internal int orderLine;
         /// <summary>점장을 불렀다: 말풍선을 눌러 차례를 기다리는 중</summary>
         public bool Called { get; internal set; }
         /// <summary>계산할 돈</summary>
@@ -150,8 +161,9 @@ namespace RoseCafe
                 var around = lift <= 0 ? room.Grid.FindPath(Cell, destination, taken) : null;
                 if (around == null || around.Count < 2) return false;
                 around.RemoveAt(0); path.Clear(); path.AddRange(around);
+                retry = UnityEngine.Random.Range(.2f, 1f); // 마주 선 둘이 같은 쪽으로 동시에 비키기를 되풀이하지 않게
             }
-            blocked = retry = 0;
+            blocked = 0;
             claim = path[0];
             return true;
         }

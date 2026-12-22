@@ -32,6 +32,7 @@ namespace RoseCafe.Tests
             yield return null; yield return null;
             game = Object.FindAnyObjectByType<GameRoot>();
             game.Customers.AutoSpawn = false; // 부른 손님만
+            if (game.Room.OwnedCount(game.Catalog.FindFurniture("table")) == 0) game.Room.SetOwned("table", 1);
             if (game.Room.Placed.Count == 0) // 다시 켰을 때는 저장된 배치 그대로
             foreach (var (id, x, y, r) in new[] { ("counter", 1, 7, 0), ("coffee_machine", 4, 7, 0), ("table", 5, 4, 0), ("chair", 4, 4, 3), ("chair", 6, 4, 1) })
                 Assert.NotNull(game.Room.Place(game.Catalog.FindFurniture(id), new GridPose(new Vector2Int(x, y), r)), id);
@@ -76,7 +77,8 @@ namespace RoseCafe.Tests
             yield return null;
         }
 
-        protected IEnumerator Until(System.Func<bool> done, float seconds) { for (float t = Time.time + seconds; !done() && Time.time < t;) yield return null; Assert.IsTrue(done()); }
+        protected IEnumerator Until(System.Func<bool> done, float seconds) { for (float t = Time.time + seconds; !done() && Time.time < t;) yield return null; if (!done()) Assert.Fail("시간 안에 끝나지 않았다: " + State()); }
+        string State() => $"점장 {game.Avatar.Cell} 할 일 {game.Customers.JobCount} 멈춤 {game.Customers.Paused} 빈자리 {game.Customers.SeatLeft} | " + string.Join(" | ", game.Customers.Customers.Select(c => $"{(c.IsRegular ? c.Regular.customerId : "토끼")} {c.State} {c.Cell} 기다림 {c.Waited:0}/{c.Patience:0}"));
     }
 
     /// <summary>토끼 손님이 들어와서 나갈 때까지: 동작 순서, 바닥, 겹침</summary>

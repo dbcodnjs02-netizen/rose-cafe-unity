@@ -13,6 +13,8 @@ namespace RoseCafe
         public int Gems { get; private set; }
         public int ExperienceToNext => rules.ExperienceToNext(Level);
         public event Action Changed;
+        /// <summary>레벨이 올랐다 (새 레벨)</summary>
+        public event Action<int> LeveledUp;
 
         public PlayerProfile(PlayerStartData rules, PlayerSave save)
         {
@@ -26,8 +28,10 @@ namespace RoseCafe
         public void AddExperience(int amount)
         {
             Experience += Mathf.Max(0, amount);
+            int before = Level;
             while (Experience >= ExperienceToNext) { Experience -= ExperienceToNext; Level++; }
             Changed?.Invoke();
+            for (int l = before + 1; l <= Level; l++) LeveledUp?.Invoke(l);
         }
 
         public void AddGold(int amount) { Gold = Mathf.Max(0, Gold + amount); Changed?.Invoke(); }

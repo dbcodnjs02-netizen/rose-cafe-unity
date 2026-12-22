@@ -14,16 +14,17 @@ namespace RoseCafe
         {
             public RectTransform rt;
             public Button button;
-            public Image bg, fill, dot;
+            public Image bg, fill, dot, picture;
             public Text text, speech;
             public RectTransform star, speechBox;
-            public string line;
+            public string line, shown;
+            public Sprite sprite;
             public float speakUntil;
         }
 
         [SerializeField] Sprite star, heart;
         [SerializeField, Tooltip("대사를 보여 주는 시간 (초)")] float speechSeconds = 4;
-        const float SpeechWidth = 400;
+        const float SpeechWidth = 430, PictureSize = 84;
 
         GameRoot game;
         CustomerManager manager;
@@ -32,7 +33,7 @@ namespace RoseCafe
         readonly Stack<Bubble> pool = new Stack<Bubble>();
         readonly List<(Text t, float until, Vector3 world)> pops = new List<(Text, float, Vector3)>();
         readonly List<(Image i, float start, Vector3 world, float x)> hearts = new List<(Image, float, Vector3, float)>();
-        readonly Dictionary<Customer, string> waitingLines = new Dictionary<Customer, string>();
+        readonly Dictionary<Customer, (string line, Sprite sprite)> waitingLines = new Dictionary<Customer, (string, Sprite)>();
         readonly Queue<(RegularCustomerData who, AffinityChange change)> news = new Queue<(RegularCustomerData, AffinityChange)>();
         RectTransform hint, toast;
         Text hintText, toastTitle, toastBody;
@@ -43,6 +44,8 @@ namespace RoseCafe
         public string ToastText => toastTitle.text + "\n" + toastBody.text;
         public int HeartCount => hearts.Count;
         public bool StarVisible(Customer c) => bubbles.TryGetValue(c, out var b) && b.star.gameObject.activeInHierarchy;
+        /// <summary>대사와 함께 보이는 그림 (없으면 null)</summary>
+        public Sprite PictureOf(Customer c) => SpeechOf(c) != "" && bubbles[c].picture.gameObject.activeSelf ? bubbles[c].picture.sprite : null;
         public string SpeechOf(Customer c) => bubbles.TryGetValue(c, out var b) && b.speechBox.gameObject.activeInHierarchy ? b.speech.text : "";
 
         public bool HintVisible => hint && hint.gameObject.activeSelf;
@@ -61,7 +64,7 @@ namespace RoseCafe
             hintText = Label("Text", hint, "", 30, Brown, new Vector2(800, 60));
             hint.gameObject.SetActive(false);
             manager.Paid += (c, coins) => Pop(c, coins);
-            manager.Said += (c, line) => waitingLines[c] = line;
+            manager.Said += (c, line, sprite) => waitingLines[c] = (line, sprite);
             manager.AffinityChanged += (c, change) =>
             {
                 if (change.Delta > 0) for (int i = 0; i < Mathf.Clamp(change.Delta, 2, 6); i++) pendingHearts.Add((c, i));
@@ -86,7 +89,7 @@ namespace RoseCafe
         void UpdateToast(bool blocked)
         {
             if (toast.gameObject.activeSelf && Time.unscaledTime >= toastUntil) toast.gameObject.SetActive(false);
-            if (blocked || toast.gameObject.activeSelf || news.Count == 0) return;
+            if (blocked || game.Hud.LevelUp.Visible || toast.gameObject.activeSelf || news.Count == 0) return;
             var (who, change) = news.Dequeue();
             var info = manager.Regulars.Settings.Info(change.levelAfter);
             toastFace.sprite = who.profileImage;
@@ -117,7 +120,7 @@ namespace RoseCafe
             }
         }
 
-        bool Blocked => game.Decorate.IsEditing || game.Hud.Books.AnyOpen || game.Hud.Recommend.Visible || game.Hud.Album.Visible || game.Hud.Onboarding.Visible;
+        bool Blocked => game.Hud.Busy;
 
         void LateUpdate()
         {
@@ -136,7 +139,7 @@ namespace RoseCafe
             // 다른 창이 열려 있을 때 한 말은 창이 닫힌 뒤에 보여 준다
             if (!blocked && waitingLines.Count > 0)
             {
-                foreach (var kv in waitingLines) if (kv.Key && bubbles.TryGetValue(kv.Key, out var b)) { b.line = kv.Value; b.speakUntil = Time.time + speechSeconds; }
+                foreach (var kv in waitingLines) if (kv.Key && bubbles.TryGetValue(kv.Key, out var b)) { (b.line, b.sprite) = kv.Value; b.shown = null; b.speakUntil = Time.time + speechSeconds; }
                 waitingLines.Clear();
             }
             foreach (var kv in bubbles) Show(kv.Key, kv.Value, blocked);
@@ -170,12 +173,16 @@ namespace RoseCafe
             b.star.anchoredPosition = on ? new Vector2(-152, 44) : Vector2.zero;
             if (talking)
             {
-                if (b.speech.text != b.line)
+                if (b.shown != b.line)
                 {
-                    b.speech.text = b.line;
-                    b.speechBox.sizeDelta = new Vector2(Mathf.Min(SpeechWidth, Mathf.Ceil(b.speech.preferredWidth) + 72), 0);
-                    b.speech.rectTransform.sizeDelta = new Vector2(b.speechBox.sizeDelta.x - 44, 0);
-                    b.speechBox.sizeDelta = new Vector2(b.speechBox.sizeDelta.x, b.speech.preferredHeight + 30);
+                    b.speech.text = b.shown = b.line;
+                    float pic = b.sprite ? PictureSize + 8 : 0; // 음료 그림은 글 왼쪽에
+                    b.picture.gameObject.SetActive(b.sprite); b.picture.sprite = b.sprite;
+                    float width = Mathf.Min(SpeechWidth, Mathf.Ceil(b.speech.preferredWidth) + 72 + pic);
+                    b.speechBox.sizeDelta = new Vector2(width, 0);
+                    b.speech.rectTransform.sizeDelta = new Vector2(width - 44 - pic, 0);
+                    b.speech.rectTransform.anchoredPosition = new Vector2(pic / 2, 0);
+                    b.speechBox.sizeDelta = new Vector2(width, Mathf.Max(b.speech.preferredHeight + 30, b.sprite ? PictureSize + 16 : 0));
                 }
                 b.speechBox.anchoredPosition = new Vector2(0, on ? 98 : 58);
             }
@@ -188,12 +195,13 @@ namespace RoseCafe
             b.fill.gameObject.SetActive(making || tired);
             b.fill.fillAmount = preparing ? c.Progress : c.PatienceLeft * 2;
             b.fill.color = preparing ? Mint : Color.white;
-            b.dot.color = drink != null ? drink.color : Grey;
-            b.dot.gameObject.SetActive(preparing || (waiting && !c.IsRegular));
+            b.dot.sprite = drink != null ? game.Catalog.DrinkIcon(drink.id) : null;
+            b.dot.gameObject.SetActive(preparing || (waiting && !c.IsRegular && !(c.IsCandidate && !c.QuizDone)));
             if (preparing) { b.bg.color = Paper; b.text.text = (drink?.name ?? "음료") + (c.Progress <= 0 ? " 만들러 가요" : c.Progress < 1 ? " 만드는 중" : " 가져가요"); b.text.color = Brown; }
-            else if (c.Called) { b.bg.color = Paper; b.text.text = !manager.Attending(c) ? "차례를 기다려요" : paying ? "계산하러 가는 중" : "점장이 가는 중"; b.text.color = Brown; }
+            else if (c.Called) { var helper = manager.StaffFor(c); b.bg.color = Paper; b.text.text = !manager.Attending(c) ? "차례를 기다려요" : helper != null ? helper + " 씨가 가는 중" : paying ? "계산하러 가는 중" : "점장이 가는 중"; b.text.color = Brown; }
             else if (paying) { b.bg.color = Mint; b.text.text = "계산하기 · " + c.Owed; b.text.color = Color.white; }
             else if (c.IsRegular) { b.bg.color = Coral; b.text.text = "이야기 듣기"; b.text.color = Color.white; }
+            else if (c.IsCandidate && !c.QuizDone) { b.bg.color = Lavender; b.text.text = $"책 이야기 듣기 · {manager.Quiz.Find(c.Candidate.id)?.hits ?? 0}/{Quiz.QuizData.CourtNeed}"; b.text.color = Color.white; }
             else { b.bg.color = Butter; b.text.text = (drink?.name ?? "음료") + " · 주문 받기"; b.text.color = Color.white; }
         }
 
@@ -257,9 +265,8 @@ namespace RoseCafe
             var sh = brt.gameObject.AddComponent<Shadow>(); sh.effectColor = new Color(.3f, .18f, .1f, .3f); sh.effectDistance = new Vector2(0, -4);
             var fillRt = Rect("Fill", brt, new Vector2(300, 8), new Vector2(.5f, 0), new Vector2(0, 10));
             b.fill = Img(fillRt, Mint); b.fill.sprite = null; b.fill.type = Image.Type.Filled; b.fill.fillMethod = Image.FillMethod.Horizontal;
-            var dotRt = Rect("Dot", brt, new Vector2(30, 30), new Vector2(0, .5f), new Vector2(20, 0));
-            b.dot = Img(dotRt, Grey); b.dot.pixelsPerUnitMultiplier = 6;
-            b.text = Label("Text", brt, "", 28, Color.white, new Vector2(270, 60)); b.text.rectTransform.anchoredPosition = new Vector2(14, 0);
+            b.dot = Icon("Drink", brt, null, Color.white, new Vector2(62, 62), new Vector2(0, .5f), new Vector2(8, 2));
+            b.text = Label("Text", brt, "", 28, Color.white, new Vector2(250, 60)); b.text.rectTransform.anchoredPosition = new Vector2(28, 0);
             b.button = brt.gameObject.AddComponent<Button>(); b.button.targetGraphic = b.bg; var tint = b.button.colors; tint.disabledColor = Color.white; tint.fadeDuration = .06f; b.button.colors = tint; b.button.navigation = new Navigation { mode = Navigation.Mode.None };
             b.star = Rect("Star", b.rt, new Vector2(50, 50), new Vector2(.5f, 0));
             var ring = Img(b.star, Cream); ring.pixelsPerUnitMultiplier = 1.7f;
@@ -268,6 +275,7 @@ namespace RoseCafe
             Img(b.speechBox, Cream).pixelsPerUnitMultiplier = 2f;
             var ssh = b.speechBox.gameObject.AddComponent<Shadow>(); ssh.effectColor = new Color(.3f, .18f, .1f, .3f); ssh.effectDistance = new Vector2(0, -4);
             b.speech = Label("Text", b.speechBox, "", 26, Brown, new Vector2(SpeechWidth - 44, 60)); b.speech.horizontalOverflow = HorizontalWrapMode.Wrap;
+            b.picture = Icon("Picture", b.speechBox, null, Color.white, new Vector2(PictureSize, PictureSize), new Vector2(0, .5f), new Vector2(14, 0));
             var bubble = b;
             b.button.onClick.AddListener(() => { foreach (var kv in bubbles) if (kv.Value == bubble) { manager.Tap(kv.Key); break; } });
             return b;

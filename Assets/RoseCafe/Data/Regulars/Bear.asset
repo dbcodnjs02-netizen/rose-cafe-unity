@@ -26,7 +26,7 @@ MonoBehaviour:
   friendVisitBonus: 0
   visitCooldown: 90
   unlockCondition:
-    playerLevel: 1
+    playerLevel: 4
     served: 0
   patienceMultiplier: 1.6
   affinityMultiplier: 1

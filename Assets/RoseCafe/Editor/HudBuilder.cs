@@ -112,6 +112,8 @@ namespace RoseCafe.Editor
             var quest = Big("Quest", main, new Vector2(0, 0), new Vector2(34, 34), "Quest", "퀘스트", Butter);
             var books = Big("Books", main, new Vector2(0, 0), new Vector2(204, 34), "Book", "서가", new Color(.55f, .62f, .86f));
             var albumButton = Big("Album", main, new Vector2(0, 0), new Vector2(374, 34), "Paw", "단골", new Color(.93f, .60f, .66f));
+            var noteButton = Big("Note", main, new Vector2(0, 0), new Vector2(544, 34), "Note", "노트", new Color(.60f, .53f, .82f));
+            var staffButton = Big("Staff", main, new Vector2(1, 0), new Vector2(-374, 34), "Staff", "직원", new Color(.55f, .70f, .86f));
             var store = Big("Store", main, new Vector2(1, 0), new Vector2(-204, 34), "Store", "상점", Mint);
             var deco = Big("Decorate", main, new Vector2(1, 0), new Vector2(-34, 34), "Brush", "꾸미기", Coral);
 
@@ -151,10 +153,29 @@ namespace RoseCafe.Editor
             var recommend = recommendRoot.gameObject.AddComponent<RecommendView>();
             ProjectBuilder.Set(recommend, ("font", font), ("round", S("Round")), ("heart", S("Heart")));
 
+            // 단골 후보의 책 이야기, Bestseller 노트, 직원
+            var quizRoot = Stretch("Quiz", go.transform);
+            var quiz = quizRoot.gameObject.AddComponent<QuizView>();
+            ProjectBuilder.Set(quiz, ("font", font), ("round", S("Round")), ("heart", S("Heart")));
+            var noteRoot = Stretch("Note", go.transform);
+            var note = noteRoot.gameObject.AddComponent<AgentNoteView>();
+            ProjectBuilder.Set(note, ("font", font), ("round", S("Round")));
+            var staffRoot = Stretch("Staff Panel", go.transform);
+            var staffView = staffRoot.gameObject.AddComponent<StaffView>();
+            ProjectBuilder.Set(staffView, ("font", font), ("round", S("Round")));
+
             // 단골 도감
             var albumRoot = Stretch("Album", go.transform);
             var album = albumRoot.gameObject.AddComponent<RegularAlbumView>();
             ProjectBuilder.Set(album, ("font", font), ("round", S("Round")), ("heart", S("Heart")));
+
+            // 상점, 레벨업 알림
+            var storeRoot = Stretch("Store Panel", go.transform);
+            var storeView = storeRoot.gameObject.AddComponent<StoreView>();
+            ProjectBuilder.Set(storeView, ("font", font), ("round", S("Round")));
+            var levelRoot = Stretch("Level Up", go.transform);
+            var levelUp = levelRoot.gameObject.AddComponent<LevelUpView>();
+            ProjectBuilder.Set(levelUp, ("font", font), ("round", S("Round")));
 
             // 튜토리얼(맨 위)과 가입·캐릭터 만들기(그보다 위)
             var tutorialRoot = Stretch("Tutorial", go.transform);
@@ -164,7 +185,7 @@ namespace RoseCafe.Editor
             var onboarding = onboardingRoot.gameObject.AddComponent<OnboardingView>();
             ProjectBuilder.Set(onboarding, ("font", font), ("round", S("Round")));
 
-            ProjectBuilder.Set(hud, ("booksButton", books), ("albumButton", albumButton), ("album", album), ("bookPanel", bookPanel), ("onboarding", onboarding), ("tutorial", tutorial), ("bubbles", bubbles), ("recommend", recommend), ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
+            ProjectBuilder.Set(hud, ("noteButton", noteButton), ("staffButton", staffButton), ("note", note), ("staff", staffView), ("quiz", quiz), ("booksButton", books), ("albumButton", albumButton), ("album", album), ("store", storeView), ("levelUp", levelUp), ("bookPanel", bookPanel), ("onboarding", onboarding), ("tutorial", tutorial), ("bubbles", bubbles), ("recommend", recommend), ("levelText", level), ("experienceText", xp), ("experienceFill", fill), ("goldText", gold), ("gemText", gems),
                 ("mainButtons", main.gameObject), ("decorateButton", deco), ("storeButton", store), ("questButton", quest),
                 ("decoratePanel", panel.gameObject), ("tray", tray.gameObject), ("cardRoot", cards), ("cardPrefab", card), ("doneButton", done),
                 ("actionBar", actions.gameObject), ("rotateButton", rotate), ("confirmButton", confirm), ("stashButton", stash), ("cancelButton", cancel),

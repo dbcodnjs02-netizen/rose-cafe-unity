@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace RoseCafe
@@ -55,8 +56,8 @@ namespace RoseCafe
 
         static T Any<T>(IList<T> list, System.Random r) => list[r.Next(list.Count)];
 
-        /// <summary>오늘의 이야기를 만든다. level(book)은 내 서가의 ★ 수, record(book)은 본 장면과 얻은 감정.</summary>
-        public static RegularAsk Make(RegularCustomerData who, RegularSave played, IReadOnlyList<BookDefinition> books, Func<BookDefinition, BookRecord> record, System.Random r)
+        /// <summary>오늘의 이야기를 만든다. level(book)은 내 서가의 ★ 수, record(book)은 본 장면과 얻은 감정, menu는 지금 만들 수 있는 음료.</summary>
+        public static RegularAsk Make(RegularCustomerData who, RegularSave played, IReadOnlyList<BookDefinition> books, Func<BookDefinition, BookRecord> record, System.Random r, IReadOnlyList<Drink> menu = null)
         {
             var owned = new List<BookDefinition>();
             var unowned = new List<BookDefinition>();
@@ -64,11 +65,11 @@ namespace RoseCafe
 
             var ask = new RegularAsk { regularId = who.customerId };
             foreach (var b in owned) ask.options.Add(b.id);
-            var drink = PickDrink(who, played, r);
+            var drink = PickDrink(who, played, r, menu ??= CafeMenu.Drinks);
             ask.drinkId = drink.id;
             ask.moodLine = Any(drink.moods, r);
             var order = who.dialogue.specialOrder;
-            if (played.events.Contains(RegularBook.SpecialOrderEvent) && !string.IsNullOrEmpty(order.line) && CafeMenu.FindDrink(who.favoriteMenu) != null && r.NextDouble() < order.chance)
+            if (played.events.Contains(RegularBook.SpecialOrderEvent) && !string.IsNullOrEmpty(order.line) && menu.Contains(CafeMenu.FindDrink(who.favoriteMenu)) && r.NextDouble() < order.chance)
             { ask.special = true; ask.drinkId = who.favoriteMenu; ask.moodLine = order.line; }
 
             bool stranger = owned.Count == 0 || (unowned.Count > 0 && r.NextDouble() < StrangerChance);
@@ -104,16 +105,16 @@ namespace RoseCafe
         }
 
         /// <summary>오늘 마시고 싶은 음료: 새 메뉴를 좋아하면 안 마셔 본 것부터, 아니면 favoriteChance만큼 선호 메뉴</summary>
-        static Drink PickDrink(RegularCustomerData who, RegularSave rec, System.Random r)
+        static Drink PickDrink(RegularCustomerData who, RegularSave rec, System.Random r, IReadOnlyList<Drink> menu)
         {
-            var all = new List<Drink>(CafeMenu.Drinks);
+            var all = new List<Drink>(menu);
             if (who.lovesNewMenu)
             {
                 var fresh = all.FindAll(d => !rec.tasted.Contains(d.id));
                 if (fresh.Count > 0) return Any(fresh, r);
             }
             var fav = CafeMenu.FindDrink(who.favoriteMenu);
-            return fav != null && r.NextDouble() < who.favoriteChance ? fav : Any(all, r);
+            return all.Contains(fav) && r.NextDouble() < who.favoriteChance ? fav : Any(all, r);
         }
 
         static bool Felt(PairLine p, BookRecord rec)

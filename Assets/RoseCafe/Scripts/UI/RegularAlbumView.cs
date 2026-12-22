@@ -63,7 +63,12 @@ namespace RoseCafe
             unknown.gameObject.SetActive(!known);
             face.transform.parent.gameObject.SetActive(true);
             face.sprite = known ? who.profileImage : who.silhouette;
-            if (!known) return;
+            if (!known)
+            {
+                int need = who.unlockCondition.playerLevel;
+                unknown.text = "아직 만나지 못한 단골이에요.\n" + (game.Profile.Level < need ? $"레벨 {need}부터 찾아와요." : "카페를 열어 두면 어느 날 문을 열고 들어올 거예요.");
+                return;
+            }
             int lv = Book.Level(who); var info = rules.Info(lv);
             title.text = $"{who.characterName} <size=28><color=#9E8070>{who.species}</color></size>";
             personality.text = who.personality;

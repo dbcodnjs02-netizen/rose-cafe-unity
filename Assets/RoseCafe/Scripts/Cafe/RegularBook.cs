@@ -59,8 +59,10 @@ namespace RoseCafe
 
         public bool CanVisit(RegularCustomerData r, int playerLevel, int served)
         {
-            if (!r.characterPrefab || r.spawnWeight <= 0 || playerLevel < r.unlockCondition.playerLevel || served < r.unlockCondition.served) return false;
+            if (!r.characterPrefab || r.spawnWeight <= 0) return false;
             var rec = Record(r);
+            // 이미 만난 단골은 조건이 바뀌어도 계속 온다
+            if (rec.visits == 0 && (playerLevel < r.unlockCondition.playerLevel || served < r.unlockCondition.served)) return false;
             long gone = Now() - rec.lastVisit;
             return rec.visits == 0 || gone >= r.visitCooldown || gone < 0; // 기기 시계를 되돌렸으면 기다리게 하지 않는다
         }

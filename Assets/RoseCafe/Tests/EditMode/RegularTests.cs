@@ -28,10 +28,10 @@ namespace RoseCafe.Tests
         RegularAsk Ask(int seed) { var all = Catalog.regulars; var who = all[seed % all.Count]; return RegularTalk.Make(who, new RegularSave { id = who.customerId }, books, Rec, new System.Random(seed)); }
         RecommendResult Judge(RegularAsk a, string book, string drink) => RegularTalk.Judge(a, book, drink, Find, id => Rec(Find(id))?.level ?? 0, 100);
 
-        [Test] public void 처음에는_의자2_테이블1_커피머신1_카운터1()
+        [Test] public void 처음에는_의자2_커피머신1_카운터1()
         {
             var c = Catalog;
-            CollectionAssert.AreEquivalent(new[] { "chair2", "table1", "coffee_machine1", "counter1" }, c.furniture.Where(f => f.startingStock > 0).Select(f => f.id + f.startingStock));
+            CollectionAssert.AreEquivalent(new[] { "chair2", "coffee_machine1", "counter1" }, c.furniture.Where(f => f.startingStock > 0).Select(f => f.id + f.startingStock));
         }
 
         [Test] public void 음료와_기분은_하나씩만_짝이다()

@@ -11,7 +11,7 @@ namespace RoseCafe
 
         protected static readonly Color Cream = new Color(1f, .975f, .93f), Brown = new Color(.40f, .27f, .21f), Soft = new Color(.62f, .50f, .43f),
             Coral = new Color(.96f, .58f, .50f), Mint = new Color(.45f, .77f, .67f), Butter = new Color(.97f, .76f, .38f), Grey = new Color(.72f, .64f, .58f),
-            Paper = new Color(.99f, .96f, .89f), TornRed = new Color(.86f, .36f, .33f);
+            Paper = new Color(.99f, .96f, .89f), TornRed = new Color(.86f, .36f, .33f), Lavender = new Color(.60f, .53f, .82f);
 
         protected RectTransform root => (RectTransform)transform;
 

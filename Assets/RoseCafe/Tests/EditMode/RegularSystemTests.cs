@@ -90,12 +90,12 @@ namespace RoseCafe.Tests
         [Test] public void 다녀간_뒤에는_쿨타임이_지나야_다시_온다()
         {
             var b = Book(); var fox = b.Find("fox");
-            Assert.IsTrue(b.CanVisit(fox, 1, 0));
+            Assert.IsTrue(b.CanVisit(fox, fox.unlockCondition.playerLevel, 0));
             b.Arrive(fox); now += 40; b.Depart(fox);
-            Assert.IsFalse(b.CanVisit(fox, 1, 0));
-            now += Mathf.CeilToInt(fox.visitCooldown) - 1; Assert.IsFalse(b.CanVisit(fox, 1, 0));
-            now += 1; Assert.IsTrue(b.CanVisit(fox, 1, 0));
-            now -= 100000; Assert.IsTrue(b.CanVisit(fox, 1, 0), "시계를 되돌려도 갇히지 않는다");
+            Assert.IsFalse(b.CanVisit(fox, fox.unlockCondition.playerLevel, 0));
+            now += Mathf.CeilToInt(fox.visitCooldown) - 1; Assert.IsFalse(b.CanVisit(fox, fox.unlockCondition.playerLevel, 0));
+            now += 1; Assert.IsTrue(b.CanVisit(fox, fox.unlockCondition.playerLevel, 0));
+            now -= 100000; Assert.IsTrue(b.CanVisit(fox, fox.unlockCondition.playerLevel, 0), "시계를 되돌려도 갇히지 않는다");
         }
 
         [Test] public void 해금_조건을_채워야_찾아온다()

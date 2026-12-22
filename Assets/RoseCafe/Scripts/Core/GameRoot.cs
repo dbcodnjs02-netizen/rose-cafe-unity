@@ -67,8 +67,10 @@ namespace RoseCafe
             hud.Tutorial.Initialize(this, (step, done) => { TutorialStep = step; TutorialDone = done; Save(); });
             hud.Onboarding.Initialize(this);
             hud.Recommend.Initialize(this);
+            hud.Quiz.Initialize(this);
             hud.Bubbles.Initialize(this);
             customers.Talk += hud.Recommend.Show;
+            customers.BookTalk += hud.Quiz.Show;
             if (!Created) hud.Onboarding.Show("", Look, CreateCharacter);
             else if (!TutorialDone) hud.Tutorial.Begin(TutorialStep);
 
@@ -82,7 +84,18 @@ namespace RoseCafe
         void Update()
         {
             // 책을 읽거나 다른 창이 열려 있는 동안 손님은 기다린다
-            customers.Hold = hud.Books.AnyOpen || hud.Recommend.Visible || hud.Album.Visible || hud.Onboarding.Visible;
+            customers.Hold = hud.AnyPanel;
+        }
+
+        /// <summary>지금 살 수 있는가: 레벨이 되고, 개수 한도가 남았고, 돈이 있다</summary>
+        public bool CanBuy(FurnitureDefinition f) => room.OwnedCount(f) < Unlocks.Limit(f, Profile.Level) && Profile.Gold >= f.price;
+
+        /// <summary>가구를 사서 보관함에 넣는다. 놓는 것은 꾸미기에서 한다.</summary>
+        public bool Buy(FurnitureDefinition f)
+        {
+            if (!CanBuy(f)) return false;
+            room.SetOwned(f.id, room.OwnedCount(f) + 1);
+            return Profile.TrySpendGold(f.price); // 여기서 저장된다
         }
 
         /// <summary>가입을 마치면: 이름과 생김새를 저장하고 튜토리얼을 시작한다</summary>

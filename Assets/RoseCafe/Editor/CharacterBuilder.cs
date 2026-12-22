@@ -128,40 +128,14 @@ namespace RoseCafe.Editor
         }
 
         /// <summary>씬: 매장을 걷는 내 캐릭터와 화면 밖 촬영장</summary>
-        /// <summary>점장이 나를 때 손에 드는 컵. 음료 색은 PlayerAvatar.Carry가 바꾼다.</summary>
-        static (GameObject cup, Renderer drink) Cup(Transform parent)
-        {
-            Material Mat(string name, Color c)
-            {
-                var path = ProjectBuilder.Root + "Materials/" + name + ".mat";
-                var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-                if (!m) { m = new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(m, path); }
-                m.SetColor("_BaseColor", c); m.SetFloat("_Smoothness", .2f); EditorUtility.SetDirty(m);
-                return m;
-            }
-            Renderer Part(string name, Transform p, Vector3 pos, Vector3 size, Material mat)
-            {
-                var g = GameObject.CreatePrimitive(PrimitiveType.Cylinder); g.name = name; Object.DestroyImmediate(g.GetComponent<Collider>());
-                g.transform.SetParent(p, false); g.transform.localPosition = pos; g.transform.localScale = size;
-                var r = g.GetComponent<Renderer>(); r.sharedMaterial = mat; return r;
-            }
-            var cup = new GameObject("Cup"); cup.transform.SetParent(parent, false); cup.transform.localPosition = new Vector3(0, .36f, .25f);
-            var white = Mat("Cup", new Color(.99f, .96f, .90f));
-            Part("Saucer", cup.transform, Vector3.zero, new Vector3(.19f, .006f, .19f), white);
-            Part("Body", cup.transform, new Vector3(0, .05f, 0), new Vector3(.125f, .045f, .125f), white);
-            var drink = Part("Drink", cup.transform, new Vector3(0, .093f, 0), new Vector3(.105f, .004f, .105f), Mat("CupDrink", Color.white));
-            cup.SetActive(false);
-            return (cup, drink);
-        }
-
         public static (PlayerAvatar avatar, AvatarStudio studio, CustomerManager customers) PlaceInScene(GameObject pip, List<GameObject> rabbits, CafeRoom room, DecorateController decorate)
         {
             var avatarGo = new GameObject("Player Avatar");
             var body = (GameObject)PrefabUtility.InstantiatePrefab(pip, avatarGo.transform);
             var avatar = avatarGo.AddComponent<PlayerAvatar>();
             ProjectBuilder.Set(avatar, ("room", room), ("decorate", decorate), ("appearance", body.GetComponent<PipAppearance>()));
-            var (cup, drink) = Cup(avatarGo.transform);
-            ProjectBuilder.Set(avatar, ("cup", cup), ("cupDrink", drink));
+            var hand = new GameObject("Hand").transform; hand.SetParent(avatarGo.transform, false); hand.localPosition = new Vector3(0, .36f, .25f);
+            ProjectBuilder.Set(avatar, ("hand", hand));
 
             var studioGo = new GameObject("Avatar Studio");
             studioGo.transform.position = new Vector3(0, -80, 0);

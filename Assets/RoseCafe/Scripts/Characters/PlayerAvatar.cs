@@ -17,8 +17,7 @@ namespace RoseCafe
         [SerializeField, Tooltip("걷는 속도 (m/초)")] float speed = .7f;
         [SerializeField, Tooltip("크기 1에서 걷기 동작이 1배로 재생되는 속도 (발이 미끄러지지 않게)")] float animationSpeed = .32f;
         [SerializeField, Tooltip("손님에게 가거나 음료를 나를 때 걷는 속도 (m/초)")] float workSpeed = 1.25f;
-        [SerializeField, Tooltip("음료를 나를 때 손에 드는 컵")] GameObject cup;
-        [SerializeField] Renderer cupDrink;
+        [SerializeField, Tooltip("음료를 드는 자리")] Transform hand;
         [SerializeField] Vector2 restSeconds = new Vector2(1.5f, 4f);
 
         readonly List<Vector2Int> path = new List<Vector2Int>();
@@ -37,7 +36,8 @@ namespace RoseCafe
         /// <summary>이만큼 길이 막히면 손님 사이를 비집고 간다 (일이 영영 멈추지 않게)</summary>
         const float MaxBlocked = 3;
         public bool Working => working;
-        public bool Carrying => cup && cup.activeSelf;
+        public bool Carrying => held;
+        GameObject held;
         public bool Occupies(Vector2Int c) => isActiveAndEnabled && (cell == c || (stepping && path.Count > 0 && path[0] == c));
 
         public void Initialize(CharacterLook look, int seed = 0)
@@ -108,13 +108,18 @@ namespace RoseCafe
             restUntil = Time.time + 1; Carry(null);
         }
 
-        /// <summary>음료를 손에 든다. null이면 내려놓는다.</summary>
-        public void Carry(Color? drink)
+        /// <summary>음료 모형을 손에 든다. null이면 내려놓는다.</summary>
+        public void Carry(GameObject model)
         {
-            if (!cup) return;
-            cup.SetActive(drink.HasValue);
-            if (!drink.HasValue || !cupDrink) return;
-            var block = new MaterialPropertyBlock(); block.SetColor("_BaseColor", drink.Value); cupDrink.SetPropertyBlock(block);
+            if (held) Destroy(held);
+            held = model ? Instantiate(model, hand, false) : null;
+        }
+
+        /// <summary>손에 든 것을 모두 치운다 (이 캐릭터를 본떠 직원을 만들 때)</summary>
+        public void ClearHand()
+        {
+            held = null;
+            if (hand) for (int i = hand.childCount - 1; i >= 0; i--) Destroy(hand.GetChild(i).gameObject);
         }
 
         void OnDestroy()
@@ -183,8 +188,8 @@ namespace RoseCafe
             }
             if (!stepping && !squeeze && Taken != null && Taken(path[0]))
             {
-                // 손님이 앞에 있으면 돌아가고, 길이 없으면 잠깐 쉬었다가 다른 곳으로 간다
-                var around = room.Grid.FindPath(cell, path[path.Count - 1], Taken);
+                // 일하러 갈 때는 손님을 돌아가고, 산책 중이면 손님이 지나가게 멈췄다가 다른 곳으로 간다
+                var around = !working ? null : room.Grid.FindPath(cell, path[path.Count - 1], Taken);
                 path.Clear();
                 if (around == null) { appearance.SetWalking(false); restUntil = Time.time + .6f; return; }
                 around.RemoveAt(0); path.AddRange(around);

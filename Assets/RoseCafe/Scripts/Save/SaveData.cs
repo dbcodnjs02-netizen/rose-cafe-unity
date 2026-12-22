@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RoseCafe.Quiz;
 
 namespace RoseCafe
 {
@@ -26,7 +27,7 @@ namespace RoseCafe
     [Serializable]
     public class SaveData
     {
-        public const int CurrentVersion = 4; // 2: 책 기록과 읽던 책, 닉네임 / 3: 가입, 캐릭터 생김새, 튜토리얼 / 4: 단골 친밀도
+        public const int CurrentVersion = 5; // 2: 책 기록과 읽던 책, 닉네임 / 3: 가입, 캐릭터 생김새, 튜토리얼 / 4: 단골 친밀도 / 5: Bestseller 에이전트, 단골 후보, 직원
         public int version = CurrentVersion;
         public PlayerSave player = new PlayerSave();
         public string layoutId;
@@ -42,5 +43,11 @@ namespace RoseCafe
         public StoryRun run = new StoryRun();
         public List<RegularSave> regulars = new List<RegularSave>();
         public int served; // 음료를 낸 손님 수 (일반 손님과 단골 모두)
+        /// <summary>Bestseller 에이전트의 기록 (책별 기억, 결정 로그). 4 이하의 세이브에는 없어서 새로 시작한다.</summary>
+        public AgentState agent = new AgentState();
+        /// <summary>단골 후보별 책 추천 기록, 단골이 된 후보</summary>
+        public List<Court> courtship = new List<Court>();
+        public List<int> quizRegulars = new List<int>();
+        public List<StaffSave> staff = new List<StaffSave>();
     }
 }

@@ -47,6 +47,7 @@ namespace RoseCafe.Editor
             switch (id)
             {
                 case "Bear":
+                    d.unlockCondition.playerLevel = 4; // 좋아하는 음료가 열리는 레벨
                     d.characterName = "모카"; d.species = "곰"; d.personality = "느긋하고 온화해요. 오래 기다려도 웃으면서 괜찮다고 해요.";
                     d.favoriteMenu = "cocoa"; d.patienceMultiplier = 1.6f; d.moveSpeedMultiplier = .8f;
                     t.greetings = new List<LevelLine> { L("bear_hi1", 1, "안녕하세요… 여기, 참 포근하네요."), L("bear_hi2", 2, "또 왔어요. 천천히 하셔도 돼요."), L("bear_hi4", 4, "점장님 얼굴 보니까 하루가 다 풀려요."), L("bear_hi6", 6, "제일 좋아하는 친구네 가게에 왔어요.") };
@@ -56,6 +57,7 @@ namespace RoseCafe.Editor
                     t.specialOrder.line = "오늘은 좀 특별한 날이라서요. 제가 제일 좋아하는 그거, 부탁해도 될까요?";
                     break;
                 case "Cat":
+                    d.unlockCondition.playerLevel = 1; // 좋아하는 음료가 열리는 레벨
                     d.characterName = "치즈"; d.species = "고양이"; d.personality = "도도하고 깔끔해요. 좋아하는 메뉴가 아주 뚜렷해요.";
                     d.favoriteMenu = "latte"; d.favoriteChance = .75f; d.patienceMultiplier = .75f;
                     t.greetings = new List<LevelLine> { L("cat_hi1", 1, "흠, 컵은 깨끗하네. 합격."), L("cat_hi2", 2, "딱히 보고 싶어서 온 건 아니야."), L("cat_hi4", 4, "내 자리, 비워 뒀지? …고마워."), L("cat_hi6", 6, "여기서는 꼬리를 숨기지 않아도 돼서 좋아.") };
@@ -65,6 +67,7 @@ namespace RoseCafe.Editor
                     t.specialOrder.line = "거품은 얇게, 우유는 듬뿍. 늘 마시던 그거. 말 안 해도 알지?";
                     break;
                 case "Fox":
+                    d.unlockCondition.playerLevel = 3; // 좋아하는 음료가 열리는 레벨
                     d.characterName = "루비"; d.species = "여우"; d.personality = "영리하고 호기심이 많아요. 안 마셔 본 메뉴부터 찾아요.";
                     d.favoriteMenu = "yuja"; d.lovesNewMenu = true;
                     t.greetings = new List<LevelLine> { L("fox_hi1", 1, "여기가 소문난 그 카페군요? 킁킁."), L("fox_hi2", 2, "오늘은 새로운 거 없어요? 궁금해서 왔어요."), L("fox_hi4", 4, "점장님, 재밌는 소식 하나 물어 왔어요!"), L("fox_hi6", 6, "세상 구경 다 해 봐도 여기가 제일 재밌어요.") };
@@ -74,6 +77,7 @@ namespace RoseCafe.Editor
                     t.specialOrder.line = "새 메뉴도 좋지만 오늘은 수첩 1등, 상큼한 그걸로 할래요!";
                     break;
                 case "Wolf":
+                    d.unlockCondition.playerLevel = 5; // 좋아하는 음료가 열리는 레벨
                     d.characterName = "루카"; d.species = "늑대"; d.personality = "조용하고 신중해요. 마음을 열면 누구보다 자주 찾아와요.";
                     d.favoriteMenu = "chamomile"; d.friendVisitBonus = 1; d.patienceMultiplier = 1.2f; d.moveSpeedMultiplier = .9f;
                     t.greetings = new List<LevelLine> { L("wolf_hi1", 1, "…자리, 있습니까."), L("wolf_hi2", 2, "조용해서 왔습니다."), L("wolf_hi4", 4, "발길이 저절로 이쪽으로 오더군요."), L("wolf_hi6", 6, "다녀왔습니다. …이 말, 해 보고 싶었습니다.") };
@@ -83,6 +87,7 @@ namespace RoseCafe.Editor
                     t.specialOrder.line = "…긴 밤이 될 것 같습니다. 제가 늘 마시는 것으로 부탁드립니다.";
                     break;
                 case "Puppy":
+                    d.unlockCondition.playerLevel = 2; // 좋아하는 음료가 열리는 레벨
                     d.characterName = "보리"; d.species = "강아지"; d.personality = "활발하고 다정해요. 금방 친해지고 꼬리를 숨기지 못해요.";
                     d.favoriteMenu = "barley"; d.affinityMultiplier = 1.5f; d.moveSpeedMultiplier = 1.2f; d.patienceMultiplier = .9f;
                     t.greetings = new List<LevelLine> { L("puppy_hi1", 1, "안녕하세요! 저 보리예요! 여기 좋은 냄새 나요!"), L("puppy_hi2", 2, "점장님! 저 기억하죠? 보리예요, 보리!"), L("puppy_hi4", 4, "뛰어왔어요! 빨리 보고 싶어서요!"), L("puppy_hi6", 6, "점장님은 내 제일 친한 친구예요! 멍!") };

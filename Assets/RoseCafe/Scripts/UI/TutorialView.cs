@@ -56,13 +56,13 @@ namespace RoseCafe
             steps.Add(new Step { text = "화면을 끌어서 거리를 둘러보세요.", done = () => (cam.Focus - startFocus).magnitude > 1.2f });
             steps.Add(new Step { text = "두 손가락을 벌리거나 오므려서 (마우스는 휠) 확대해 보세요.", done = () => Mathf.Abs(cam.Size - startSize) > .8f });
             steps.Add(new Step { text = "가게를 꾸며 볼까요? [꾸미기]를 눌러 주세요.", target = () => R(hud.DecorateButton), done = () => deco.IsEditing });
-            steps.Add(new Step { text = "아래에서 탁자를 골라 주세요.", target = () => R(hud.Cards.FirstOrDefault(c => c.Definition.id == "table")), done = () => deco.IsHolding || game.Room.Placed.Count > startPlaced });
+            steps.Add(new Step { text = "아래에서 의자를 골라 주세요.", target = () => R(hud.Cards.FirstOrDefault(c => c.Definition.id == "chair")), done = () => deco.IsHolding || game.Room.Placed.Count > startPlaced });
             steps.Add(new Step { text = "끌어서 자리를 정하고 [놓기]를 눌러요. 초록 칸이면 놓을 수 있어요.", target = () => R(hud.ConfirmButton), done = () => game.Room.Placed.Count > startPlaced });
             steps.Add(new Step { text = "잘했어요! [완료]를 누르면 꾸미기가 끝나요.", target = () => R(hud.DoneButton), done = () => !deco.IsEditing });
             steps.Add(new Step { text = "이 카페의 진짜 보물은 책이에요. [서가]를 열어 보세요.", target = () => R(hud.BooksButton), done = () => books.ShelfOpen || books.StoryOpen });
             steps.Add(new Step { text = "책을 골라 [들어가기]를 누르면 이야기 속으로 들어가요.", target = () => R(books.FirstEnterButton), done = () => books.StoryOpen, cardY = -180 });
             steps.Add(new Step { text = "책 속에서는 점장님이 주인공이에요. 화면을 눌러 넘기고, 고를 때는 그림 속 인물이나 장소를 눌러요. 원작에 없는 행동을 하면 페이지가 찢어져요!", next = true, cardY = -300 });
-            steps.Add(new Step { text = "끝까지 겪은 책은 서가에 꽂혀요. 카운터, 커피머신, 테이블과 의자를 놓으면 손님이 와요. 말풍선을 누르면 점장님이 직접 가서 주문을 받고, 다 마시면 계산하러 가요!", next = true, cardY = -300 });
+            steps.Add(new Step { text = "끝까지 겪은 책은 서가에 꽂혀요. 카운터, 커피머신, 의자를 놓으면 손님이 와요. 말풍선을 누르면 점장님이 직접 가서 주문을 받고 계산해요. 레벨이 오르면 새 음료, 가구, 단골이 열려요!", next = true, cardY = -300 });
         }
 
         /// <summary>from 단계부터 시작한다 (이어 하기)</summary>

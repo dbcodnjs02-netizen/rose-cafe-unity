@@ -55,6 +55,7 @@ namespace RoseCafe.Editor
             var pip = CharacterBuilder.BuildPip();
             var rabbits = AnimalBuilder.BuildRabbits();
             RegularDataBuilder.Build(catalog, AnimalBuilder.BuildRegulars());
+            DrinkBuilder.Build(catalog);
             var hud = HudBuilder.Build();
             BuildScene(catalog, block, hud, pip, rabbits);
             PlayerConfig();
@@ -204,7 +205,7 @@ namespace RoseCafe.Editor
             return go;
         }
 
-        static GameObject SavePrefab(GameObject go, string path)
+        internal static GameObject SavePrefab(GameObject go, string path)
         {
             var p = PrefabUtility.SaveAsPrefabAsset(go, Root + "Prefabs/" + path + ".prefab");
             Object.DestroyImmediate(go);
@@ -236,20 +237,22 @@ namespace RoseCafe.Editor
 
         static List<FurnitureDefinition> BuildFurniture()
         {
+            // id, 모델, 이름, 종류, 칸, 처음 개수, 가격, 열리는 레벨, 그때 가질 수 있는 수, 레벨마다 늘어나는 수, 최대
             var rows = new[] {
-                ("table", "Furn_Table", "테이블", FurnitureCategory.Table, new Vector2Int(1, 1), 1, 120),
-                ("chair", "Furn_Chair", "의자", FurnitureCategory.Seat, new Vector2Int(1, 1), 2, 60),
-                ("counter", "Furn_Counter", "카운터", FurnitureCategory.Counter, new Vector2Int(3, 1), 1, 300),
-                ("coffee_machine", "Furn_CoffeeMachine", "커피머신", FurnitureCategory.Machine, new Vector2Int(1, 1), 1, 450),
+                ("table", "Furn_Table", "테이블", FurnitureCategory.Table, new Vector2Int(1, 1), 0, 120, 2, 1, 1, 4),
+                ("chair", "Furn_Chair", "의자", FurnitureCategory.Seat, new Vector2Int(1, 1), 2, 60, 1, 2, 1, 7),
+                ("counter", "Furn_Counter", "카운터", FurnitureCategory.Counter, new Vector2Int(3, 1), 1, 300, 1, 1, 0, 1),
+                ("coffee_machine", "Furn_CoffeeMachine", "커피머신", FurnitureCategory.Machine, new Vector2Int(1, 1), 1, 450, 1, 1, 0, 1),
             };
             var list = new List<FurnitureDefinition>();
-            foreach (var (id, model, title, category, size, stock, price) in rows)
+            foreach (var (id, model, title, category, size, stock, price, open, limit, grow, max) in rows)
             {
                 var go = new GameObject(model);
                 go.AddComponent<PlacedFurniture>();
                 Model("Furniture", model, go.transform, false);
                 var d = Asset<FurnitureDefinition>($"Data/Furniture/{id}.asset");
                 d.id = id; d.displayName = title; d.category = category; d.size = size; d.startingStock = stock; d.price = price; d.needsAccess = true;
+                d.unlockLevel = open; d.baseLimit = limit; d.limitPerLevel = grow; d.maxOwned = max;
                 d.prefab = SavePrefab(go, "Furniture/" + model);
                 d.icon = RenderIcon(d.prefab, id);
                 list.Add(d);
@@ -258,7 +261,7 @@ namespace RoseCafe.Editor
         }
 
         /// <summary>게임과 같은 각도로 가구 아이콘을 찍는다.</summary>
-        static Sprite RenderIcon(GameObject prefab, string id)
+        internal static Sprite RenderIcon(GameObject prefab, string id)
         {
             var scene = EditorSceneManager.NewPreviewScene();
             var path = $"{Root}UI/Icons/{id}.png";
@@ -266,7 +269,7 @@ namespace RoseCafe.Editor
             try
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
-                var b = go.GetComponentInChildren<Renderer>().bounds;
+                var all = go.GetComponentsInChildren<Renderer>(); var b = all[0].bounds; foreach (var r in all) b.Encapsulate(r.bounds);
                 var light = new GameObject("Light").AddComponent<Light>(); SceneManager.MoveGameObjectToScene(light.gameObject, scene);
                 light.type = LightType.Directional; light.intensity = 1.25f; light.transform.rotation = Quaternion.Euler(48, -18, 0);
                 var cam = new GameObject("Cam").AddComponent<Camera>(); SceneManager.MoveGameObjectToScene(cam.gameObject, scene);

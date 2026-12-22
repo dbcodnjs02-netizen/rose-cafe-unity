@@ -19,5 +19,9 @@ MonoBehaviour:
   prefab: {fileID: 379351793193211118, guid: a0f18e86cac0bef48937eb6428e0064f, type: 3}
   icon: {fileID: 21300000, guid: 3fac461b0ab9ff04d8a1062d2ec538fa, type: 3}
   needsAccess: 1
-  startingStock: 1
+  startingStock: 0
   price: 120
+  unlockLevel: 2
+  baseLimit: 1
+  limitPerLevel: 1
+  maxOwned: 4

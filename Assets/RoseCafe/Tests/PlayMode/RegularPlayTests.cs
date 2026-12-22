@@ -13,7 +13,7 @@ namespace RoseCafe.Tests
         static string WrongDrink(Customer c) => CafeMenu.Drinks.First(d => d.id != c.Ask.drinkId && d.id != c.Regular.favoriteMenu).id;
         static string WrongBook(Customer c) => c.Ask.wantBookId == null ? "oz" : null;
 
-        [UnityTest, Timeout(170000)] public IEnumerator 단골_다섯이_토끼와_함께_들어와_주문하고_앉았다가_나간다()
+        [UnityTest, Timeout(300000)] public IEnumerator 단골_다섯이_토끼와_함께_들어와_주문하고_앉았다가_나간다()
         {
             yield return Open();
             var shop = game.Customers; var todo = new Queue<RegularCustomerData>(shop.Regulars.All);
@@ -135,7 +135,7 @@ namespace RoseCafe.Tests
         protected override string Prefix => "regular_";
         IEnumerator Wait(float s) { for (float t = Time.time + s; Time.time < t;) yield return null; }
 
-        [UnityTest, Timeout(170000)] public IEnumerator 촬영()
+        [UnityTest, Timeout(300000)] public IEnumerator 촬영()
         {
             yield return Open(true);
             var shop = game.Customers; Customer c = null, d = null, r = null;

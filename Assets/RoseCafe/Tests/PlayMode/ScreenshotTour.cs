@@ -97,7 +97,7 @@ namespace RoseCafe.Tests
             game.Room.Place(Def("coffee_machine"), new GridPose(new Vector2Int(4, 7), 0));
 
             // 겹치는 자리(빨강)
-            game.Hud.Cards.First(c => c.Definition.id == "table").Button.onClick.Invoke();
+            game.Hud.Cards.First(c => c.Definition.id == "chair").Button.onClick.Invoke();
             game.Decorate.MoveHeldTo(new Vector2Int(2, 7)); yield return null;
             Assert.AreEqual(PlacementResult.Occupied, game.Decorate.HeldResult);
             yield return Shot("03_decorate_invalid", 1920, 1080);
@@ -106,9 +106,9 @@ namespace RoseCafe.Tests
             yield return Shot("04_decorate_entrance", 1920, 1080);
             game.Hud.CancelButton.onClick.Invoke();
 
-            foreach (var (x, y) in new[] { (5, 3) }) // 처음 보유한 테이블 1, 의자 2
+            foreach (var (x, y) in new[] { (5, 3) }) // 의자 2에 테이블 하나를 더해 본다
             {
-                game.Room.Place(Def("table"), new GridPose(new Vector2Int(x, y + 1), 0));
+                game.Room.SetOwned("table", 1); game.Room.Place(Def("table"), new GridPose(new Vector2Int(x, y + 1), 0));
                 game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x - 1, y + 1), 3));
                 game.Room.Place(Def("chair"), new GridPose(new Vector2Int(x + 1, y + 1), 1));
             }
@@ -185,6 +185,8 @@ namespace RoseCafe.Tests
             Assert.NotNull(regular);
             for (float until = Time.time + 60; regular.State != CustomerState.Waiting && Time.time < until;) yield return null;
             yield return Shot("24_customers", 1920, 1080);
+            game.CameraRig.ZoomAt(100f, new Vector2(Screen.width, Screen.height) * .5f); game.CameraRig.MoveFocus(guest.transform.position);
+            shop.SayOrder(guest); yield return null; yield return Shot("24b_order_picture", 1920, 1080);
             shop.Tap(guest); shop.Tap(regular);
             var rec = game.Hud.Recommend;
             for (float until = Time.time + 60; !rec.Visible && Time.time < until;) yield return null;
@@ -201,6 +203,14 @@ namespace RoseCafe.Tests
             game.CameraRig.ZoomAt(100f, new Vector2(Screen.width, Screen.height) * .5f);
             game.CameraRig.MoveFocus(regular.transform.position);
             yield return Shot("30_regular_sitting", 1920, 1080);
+
+            // 레벨업 알림과 상점 (레벨 1의 상점은 새 게임 값으로)
+            game.Hud.StoreButton.onClick.Invoke(); yield return null; yield return Shot("31_store", 1920, 1080);
+            yield return Shot("32_store_phone_20x9", 2400, 1080); yield return Shot("33_store_tablet_4x3", 2048, 1536);
+            game.Hud.Store.Close();
+            game.Profile.AddExperience(game.Profile.ExperienceToNext - game.Profile.Experience);
+            for (float until = Time.time + 30; !game.Hud.LevelUp.Visible && Time.time < until;) yield return null;
+            Assert.IsTrue(game.Hud.LevelUp.Visible); yield return Shot("34_level_up", 1920, 1080);
         }
     }
 }

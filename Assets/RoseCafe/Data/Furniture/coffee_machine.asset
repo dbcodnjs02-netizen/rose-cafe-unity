@@ -21,3 +21,7 @@ MonoBehaviour:
   needsAccess: 1
   startingStock: 1
   price: 450
+  unlockLevel: 1
+  baseLimit: 1
+  limitPerLevel: 0
+  maxOwned: 1

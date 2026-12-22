@@ -20,7 +20,12 @@ namespace RoseCafe
         public bool needsAccess = true;
         [Tooltip("새 게임에서 보관함에 들어 있는 개수")]
         [Min(0)] public int startingStock = 1;
-        [Tooltip("상점 기능이 들어올 때 쓸 가격")]
+        [Tooltip("상점 가격 (코인)")]
         [Min(0)] public int price;
+        [Header("레벨 해금")]
+        [Min(1), Tooltip("이 레벨부터 상점에서 살 수 있다")] public int unlockLevel = 1;
+        [Min(0), Tooltip("처음 열렸을 때 가질 수 있는 개수")] public int baseLimit = 1;
+        [Min(0), Tooltip("레벨이 하나 오를 때마다 더 가질 수 있는 개수")] public int limitPerLevel;
+        [Min(0), Tooltip("아무리 레벨이 높아도 이만큼까지")] public int maxOwned = 1;
     }
 }

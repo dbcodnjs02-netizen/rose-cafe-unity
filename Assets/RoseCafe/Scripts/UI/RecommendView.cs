@@ -68,6 +68,12 @@ namespace RoseCafe
                 books.Add((id, btn));
             }
             honest.transform.SetAsLastSibling();
+            foreach (var (id, b) in drinks) // 아직 열리지 않은 음료는 레벨만 보인다
+            {
+                int need = game.Catalog.DrinkLevel(id); bool open = game.Profile.Level >= need;
+                b.interactable = open; b.transform.Find("Title").GetComponent<Text>().text = open ? CafeMenu.FindDrink(id).name : "Lv." + need;
+                b.transform.Find("Cup").GetComponent<Image>().color = open ? Color.white : new Color(.5f, .42f, .38f, .45f);
+            }
             pickedBook = null; bookPicked = false; pickedDrink = null;
             Last = null;
             choose.gameObject.SetActive(true); result.gameObject.SetActive(false);
@@ -185,8 +191,8 @@ namespace RoseCafe
             foreach (var d in CafeMenu.Drinks)
             {
                 var b = Pill("Drink " + d.id, drinkRow, d.name, Paper, new Vector2(230, 100));
-                var t = b.transform.Find("Title").GetComponent<Text>(); t.color = Brown; t.fontSize = 28; t.rectTransform.anchoredPosition = new Vector2(18, 0);
-                var cup = Rect("Cup", b.transform, new Vector2(34, 34), new Vector2(0, .5f), new Vector2(18, 0)); Img(cup, d.color).pixelsPerUnitMultiplier = 6;
+                var t = b.transform.Find("Title").GetComponent<Text>(); t.color = Brown; t.fontSize = 26; t.rectTransform.sizeDelta = new Vector2(140, 90); t.rectTransform.anchoredPosition = new Vector2(36, 0);
+                Icon("Cup", b.transform, game.Catalog.DrinkIcon(d.id), Color.white, new Vector2(76, 76), new Vector2(0, .5f), new Vector2(4, 0));
                 AddRing(b.transform, new Vector2(230, 100));
                 string k = d.id; b.onClick.AddListener(() => PickDrink(k));
                 drinks.Add((d.id, b));

@@ -38,4 +38,29 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e084d8722bfa9bf42893b6069a20e8f4, type: 2}
   - {fileID: 11400000, guid: 864729e522f26374583fb5134533bfed, type: 2}
   - {fileID: 11400000, guid: 57c9bc2d544cf494eafa1460cd0b2f6c, type: 2}
+  drinks:
+  - id: americano
+    unlockLevel: 1
+    icon: {fileID: 21300000, guid: 4d7f594e885b51f4781cba16f8160796, type: 3}
+    model: {fileID: 5587111285776682512, guid: 0143c918b99d4264483642ecac1b0718, type: 3}
+  - id: latte
+    unlockLevel: 1
+    icon: {fileID: 21300000, guid: 8c3ce4c8ec8af50478f7a2ae7f502980, type: 3}
+    model: {fileID: 4048193402033059747, guid: e6e4944476ccd1b44873a93a5dd5ad84, type: 3}
+  - id: yuja
+    unlockLevel: 3
+    icon: {fileID: 21300000, guid: ed4dc4a190c2e5d48a059ebac2603a6c, type: 3}
+    model: {fileID: 7849402229547056889, guid: 3565ff6f020828a4b96e68b7480beb5b, type: 3}
+  - id: cocoa
+    unlockLevel: 4
+    icon: {fileID: 21300000, guid: 3ec8ad3e9814b12489aa7ba181841ed5, type: 3}
+    model: {fileID: 2823323743841214456, guid: 5d31cf155fd825b45899e93b5d9dfac1, type: 3}
+  - id: chamomile
+    unlockLevel: 5
+    icon: {fileID: 21300000, guid: 238dfc5448000bb4a9c344b1e71a3b44, type: 3}
+    model: {fileID: 957926060664912215, guid: e4137e865f91d204ba4f2155503ff553, type: 3}
+  - id: barley
+    unlockLevel: 2
+    icon: {fileID: 21300000, guid: 6d6507d12704e3e4e87596f78708fc0b, type: 3}
+    model: {fileID: 5030322557795029253, guid: ef774c65f6d102f498f555afb019c45b, type: 3}
   characters: []

@@ -20,7 +20,14 @@ namespace RoseCafe
         [SerializeField] Button questButton;
         [SerializeField] Button booksButton;
         [SerializeField] Button albumButton;
+        [SerializeField] Button noteButton;
+        [SerializeField] Button staffButton;
+        [SerializeField] AgentNoteView note;
+        [SerializeField] StaffView staff;
+        [SerializeField] QuizView quiz;
         [SerializeField] RegularAlbumView album;
+        [SerializeField] StoreView store;
+        [SerializeField] LevelUpView levelUp;
         [SerializeField] BookPanelView bookPanel;
         [SerializeField] OnboardingView onboarding;
         [SerializeField] TutorialView tutorial;
@@ -56,6 +63,17 @@ namespace RoseCafe
         public Button BooksButton => booksButton;
         public Button AlbumButton => albumButton;
         public RegularAlbumView Album => album;
+        public Button NoteButton => noteButton;
+        public Button StaffButton => staffButton;
+        public AgentNoteView Note => note;
+        public StaffView Staff => staff;
+        public QuizView Quiz => quiz;
+        public StoreView Store => store;
+        public LevelUpView LevelUp => levelUp;
+        /// <summary>화면을 덮는 창이 열려 있거나 꾸미는 중</summary>
+        public bool Busy => game.Decorate.IsEditing || AnyPanel;
+        /// <summary>화면을 덮는 창이 열려 있다 (손님은 기다린다)</summary>
+        public bool AnyPanel => bookPanel.AnyOpen || recommend.Visible || album.Visible || store.Visible || onboarding.Visible || quiz.Visible || note.Visible || staff.Visible;
         public BookPanelView Books => bookPanel;
         public OnboardingView Onboarding => onboarding;
         public TutorialView Tutorial => tutorial;
@@ -85,12 +103,18 @@ namespace RoseCafe
             confirmButton.onClick.AddListener(() => game.Decorate.Confirm());
             stashButton.onClick.AddListener(game.Decorate.StoreHeld);
             cancelButton.onClick.AddListener(game.Decorate.Cancel);
-            storeButton.onClick.AddListener(() => ShowNotice("상점", "새 가구를 들여올 준비를 하고 있어요."));
+            store.Initialize(game);
+            storeButton.onClick.AddListener(store.Open);
+            levelUp.Initialize(game);
             questButton.onClick.AddListener(() => ShowNotice("퀘스트", "첫 손님이 오면 부탁이 생길 거예요."));
             bookPanel.Initialize(game);
             booksButton.onClick.AddListener(bookPanel.OpenShelf);
             album.Initialize(game);
             albumButton.onClick.AddListener(album.Open);
+            note.Initialize(game);
+            noteButton.onClick.AddListener(note.Open);
+            staff.Initialize(game);
+            staffButton.onClick.AddListener(staff.Open);
             noticeClose.onClick.AddListener(() => notice.SetActive(false));
             notice.SetActive(false);
 
