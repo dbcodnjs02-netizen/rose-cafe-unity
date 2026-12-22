@@ -1,6 +1,8 @@
-# Rose Cafe (Unity)
+# Rose Cafe 개발 메모
 
-강변 카페 경영 게임의 초기 프로젝트. Unity 6000.6.9f1, URP 17.6, 새 Input System.
+제출용 설명은 저장소 첫 화면의 README.md에 있다. 이 문서는 폴더 구조와 고치는 법을 적은 개발 메모다.
+
+강변 카페 경영 게임. Unity 6000.6.9f1, URP 17.6, 새 Input System.
 
 ## 폴더
 - `Assets/RoseCafe/Scripts` 게임 코드: `Data`(ScriptableObject) `Grid` `Placement` `Save` `CameraRig` `Controls` `World` `Characters` `Books` `UI` `Core`
@@ -24,8 +26,8 @@
 - 책 속 그림: `Tools/export_story_art.sh`가 북카페 타이쿤 그림을 PNG로 뽑는다(`UI/Story`).
 
 ## 손님과 단골
-- 새 게임의 가구는 의자 2, 테이블 1, 커피머신 1, 카운터 1 (`ProjectBuilder.BuildFurniture`의 startingStock). 이미 있는 세이브의 가구 수는 바뀌지 않는다.
-- 카운터, 커피머신, 테이블 옆 의자가 있어야 손님이 온다. 손님은 들어올 때 의자를 하나 맡고, 빈 의자가 없으면 더 오지 않는다. 단골도 같다.
+- 새 게임의 가구는 의자 2, 커피머신 1, 카운터 1 (`ProjectBuilder.BuildFurniture`의 startingStock). 이미 있는 세이브의 가구 수는 바뀌지 않는다.
+- 카운터, 커피머신, 의자가 있어야 손님이 온다. 테이블은 없어도 되고, 있으면 테이블 옆자리부터 앉는다. 손님은 들어올 때 의자를 하나 맡고, 빈 의자가 없으면 더 오지 않는다. 단골도 같다.
 - 점장(내 캐릭터)이 직접 움직인다. [주문 받기]를 누르면 손님에게 가서 주문을 받고, 커피머신 앞에서 만들어, 들고 가서 건넨다. 다 마신 손님의 [계산하기]를 누르면 자리로 가서 돈을 받는다. 돈을 낸 손님만 나간다. 여러 손님을 누르면 누른 순서대로 한다 (`CustomerManager`의 jobs).
 - 점장이 일할 때 걷는 속도는 Main 씬 `Player Avatar`의 `Work Speed`, 만드는 시간과 손님 앞에 머무는 시간은 `Customers`의 `Prepare Seconds`, `Talk Seconds`.
 - 다음 손님은 비율로 정한다: 토끼(일반 손님) 80%, 동물 단골 다섯이 4%씩. 단골에게만 책과 음료를 추천한다. 고민은 책 데이터의 `ask`, `emotionAsks` 중 직접 겪은 장면과 감정에서 나오고, 맞는 책이 서가에 없으면 "아직 맞는 책이 없어요"가 정답이다.
@@ -34,6 +36,24 @@
 - 일반 손님은 토끼 셋(Chestnut, Pebble, Vanilla)이다. 토끼끼리의 비율은 Main 씬 `Customers`의 `Guests` 목록에서 `Weight`로 바꾼다(처음 값은 모두 1). "처음부터 다시 만들기"를 하면 1로 돌아간다.
 - 토끼 모델: `Tools/rabbit_rig.py`(Blender)가 `rabbit-retopology/V2`의 원본을 읽어 뼈대와 동작 8개를 붙인 `Models/Characters/Rabbit/Rabbit.fbx` 하나를 만든다. `Editor/AnimalBuilder.cs`가 `Rabbit_Base` 프리팹과 털 재질만 다른 변형 셋을 만든다. 손님의 몸을 새로 만들 때는 `CustomerBody`를 이어받는다.
 - 손님과 내 캐릭터는 다음 칸을 먼저 맡고 들어선다. 누가 있으면 돌아가고, 길이 없으면 최대 5초 기다린다.
+
+- 일반 손님은 주문할 때 대사와 음료 그림을 함께 보여 준다. 단골은 추천하기 전까지 음료 그림을 보이지 않는다(답이 되기 때문).
+
+### 레벨이 올라야 열리는 것
+| 레벨 | 음료 | 가구 (살 수 있는 수) | 단골 |
+|---|---|---|---|
+| 1 | 아메리카노, 카페라떼 | 의자 2 | 치즈 |
+| 2 | 보리차 | 테이블 1, 의자 3 | 보리 |
+| 3 | 유자차 | 테이블 2, 의자 4 | 루비 |
+| 4 | 핫초코 | 테이블 3, 의자 5 | 모카 |
+| 5 | 캐모마일차 | 테이블 4, 의자 6 | 루카 |
+| 6 | | 의자 7 | |
+
+- 가구는 [상점]에서 코인으로 사고, 보관함에 들어온다. 규칙은 `Scripts/Core/Unlocks.cs`, 화면은 `StoreView`(상점)와 `LevelUpView`(레벨업 알림).
+- 고치는 곳: 음료는 `Data/GameCatalog.asset`의 Drinks > Unlock Level("처음부터 다시 만들기"를 해도 유지), 단골은 `Data/Regulars/*.asset`의 Unlock Condition(유지), 가구는 `ProjectBuilder.BuildFurniture`의 표(에셋에서 고친 값은 다시 만들면 표의 값으로 돌아간다).
+- 경험치: 책 완독, 단골 추천, 일반 손님 계산(한 명에 10, Main 씬 `Customers`의 `Guest Experience`).
+- 이미 만난 단골과 이미 가진 가구는 레벨이 모자라도 그대로 남는다.
+- 음료 모형과 그림은 `Editor/DrinkBuilder.cs`가 만든다.
 
 ### 동물 단골 다섯
 | 이름 | 프리팹 | 좋아하는 메뉴 | 고유 동작과 성격 |
@@ -52,6 +72,11 @@
 - 모델: `Tools/regular_rig.py`가 `business-agent_lab/regular-customers/models`의 원본을 읽어 원래 뼈대에 동작 9개를 붙인다(원본은 고치지 않는다). 동작 공식은 토끼와 함께 쓰는 `Tools/animal_motion.py`. Animator는 토끼의 것 하나에 클립만 바꿔 끼운다(`AnimatorOverrideController`).
 - 단골을 더하려면: FBX와 텍스처를 `Models/Characters/Regulars`에 넣고 `AnimalBuilder.Regulars`에 이름을 더한 뒤 다시 만들고, 생긴 에셋의 글을 채운다.
 
+## 단골 후보와 Bestseller 에이전트 (북카페 타이쿤에서 옮김)
+- `Scripts/Quiz`: `QuizData.cs`(책 49권·단서·후보 50명, `node Tools/export_quiz.cjs <북카페 타이쿤 index.html>`가 만든다), `BookAgent.cs`(에이전트), `QuizSim.cs`(가상 플레이어 시뮬레이터), `QuizDesk.cs`(기록과 보상). 모두 UnityEngine을 쓰지 않는다.
+- 웹 agent.js·simulate.cjs와 난수 쓰는 순서까지 같다. 메뉴 "Rose Cafe/에이전트 시뮬레이션 결과 쓰기"가 `Docs/sim-results.md`를 다시 만든다.
+- Lv.2부터(튜토리얼 뒤) 저절로 오는 손님의 30%가 단골 후보(`Customers`의 `Quiz Level`, `Candidate Chance`). 화면은 `QuizView`(문제), `AgentNoteView`(노트), `StaffView`(직원). 세이브 v5의 `agent`, `courtship`, `quizRegulars`, `staff`.
+
 ## 웹 버전 (Cloudflare Workers, 무료)
 1. Unity 메뉴 "Rose Cafe/웹(WebGL) 빌드" 또는 `Unity.exe -batchmode -quit -projectPath C:\Users\dbcod\RoseCafe -buildTarget WebGL -executeMethod RoseCafe.Editor.WebBuilder.Build` → `Builds/WebGL`
 2. `bash Tools/deploy_web.sh` → 빌드를 저장소 `Builds/WebGL`(깃 제외)로 가져와 `Tools/web/wrangler.jsonc`의 Worker `rose-cafe`로 올린다. 처음 한 번 `npx wrangler login`.
@@ -65,4 +90,4 @@ Unity는 WSL 경로(`\\wsl.localhost`)의 프로젝트를 안정적으로 열지
 - 상점 교체: `Lot_n`의 `BuildingLot.SetShop(정의)`. 모든 상점은 정면 -Z, 원점이 바닥 가운데로 같다
 - 맵: `MapBlock` 프리팹과 `MapBlockDefinition`을 만들고 `WorldMap.Unlock` 호출
 - 매장 확장: 새 `CafeLayoutDefinition`을 만들고 `CafeRoom.ApplyLayout` 호출. 칸 (0,0)이 고정이라 기존 가구 자리가 유지된다
-- 직원: 아직 없다. 길은 `CafeGrid.FindPath`
+- 직원: `Scripts/Cafe/Staff.cs`(자리·사람), 고용과 일은 `CustomerManager`(Worker). 직원은 점장 캐릭터를 본떠 만든다.
