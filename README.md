@@ -1,9 +1,10 @@
-# Rose Cafe: 북카페 경영 게임 + Bestseller 에이전트 (Unity)
+# Bookstair: 북카페 경영 게임 + Bestseller 에이전트 (Unity)
 
 강변 카페를 꾸리면서 손님이 들려주는 **줄거리나 느낀 점**만 듣고 맞는 책을 추천하는 경영 게임입니다.
 **Bestseller 에이전트**는 플레이어가 어떤 책을 알고 어떤 책을 헷갈리는지 지켜보다가, 다음 손님이 **어떤 책 이야기를 어떤 단서로 꺼낼지** 정합니다.
 
 - **제작:** 유채원 (디지털경영전공), Claude Code로 개발
+- **이름:** 작품 이름은 Bookstair입니다. 저장소·폴더·메뉴 이름(`RoseCafe`)과 게임 속 카페 이름 '로즈 카페'는 개발 때 이름을 그대로 둔 것입니다
 - **플레이 (웹):** https://rose-cafe.haru-forest.workers.dev
 - **이전 버전:** 웹 게임 [북카페 타이쿤](https://github.com/dbcodnjs02-netizen/bookcafe-tycoon) (Project 1 → 캡스톤 1차). 이 저장소는 그 게임을 Unity 3D로 옮기고 키운 것입니다
 - **개발 메모 (폴더 구조, 고치는 법):** [Docs/DEVELOPMENT.md](Docs/DEVELOPMENT.md)
@@ -12,16 +13,14 @@
 
 ### 채점 기준별로 보기
 
-| 채점 기준 | 이 README에서 |
-|---|---|
-| Proposal | 위 제안서 링크, 4절 첫 문단(바뀐 점과 이유) |
-| Purpose and scope | 1절 목적과 대상 사용자 |
-| Agent | 2절 관찰 → 판단 → 행동 → 기록, 11절 [BookAgent.cs](Assets/RoseCafe/Scripts/Quiz/BookAgent.cs) |
-| Working project | 3절 실행 방법, 웹 플레이 주소 |
-| Verification | 4절 인수 기준과 시뮬레이션, 6절 테스트와 이식 검증, 10절 한계 |
-| Work process and reflection | 5절 작업 과정, 7절 효과적이었던 방법, 8절 어려웠던 점 |
-| Beyond the average | 9절 평균을 넘어서려고 한 것 |
-| Documentation | 이 README, [Docs/DEVELOPMENT.md](Docs/DEVELOPMENT.md), [Docs/sim-results.md](Docs/sim-results.md) |
+- **Proposal:** 위 제안서 링크, 4절 첫 문단(바뀐 점과 이유)
+- **Purpose and scope:** 1절 목적과 대상 사용자
+- **Agent:** 2절 관찰 → 판단 → 행동 → 기록, 11절 [BookAgent.cs](Assets/RoseCafe/Scripts/Quiz/BookAgent.cs)
+- **Working project:** 3절 실행 방법, 웹 플레이 주소
+- **Verification:** 4절 인수 기준과 시뮬레이션, 6절 테스트와 이식 검증, 10절 한계
+- **Work process and reflection:** 5절 작업 과정, 7절 효과적이었던 방법, 8절 어려웠던 점
+- **Beyond the average:** 9절 평균을 넘어서려고 한 것
+- **Documentation:** 이 README, [Docs/DEVELOPMENT.md](Docs/DEVELOPMENT.md), [Docs/sim-results.md](Docs/sim-results.md)
 
 ## 1. 목적과 대상 사용자
 
@@ -32,6 +31,8 @@ Project 1의 책 추천 퀴즈는 문제가 **무작위**로 나왔습니다. �
 목표는 **플레이어가 직접 생각해서 추천하는 재미는 그대로 두고, 그 경험이 책 지식으로 남게 하는 것**입니다. 에이전트는 정답을 대신 고르지 않고, 문제를 고릅니다.
 
 ## 2. 에이전트가 하는 일
+
+**목표:** 플레이어가 **기억하는 책의 수를 늘리는 것**. 너무 어렵거나 쉬우면 그만두기 쉬우므로 정답률은 60~80%에 두려고 합니다.
 
 | 단계 | 내용 |
 |---|---|
@@ -48,7 +49,7 @@ Project 1의 책 추천 퀴즈는 문제가 **무작위**로 나왔습니다. �
 
 ![Bestseller 노트: 요약, 오답 노트, 결정 기록](Docs/screenshots/quiz_3_note.png)
 
-**게임 흐름:** Lv.2부터 손님 일부가 단골 후보로 옵니다. [책 이야기 듣기]를 누르면 점장(내 캐릭터)이 걸어가 이야기를 듣고, 책을 추천한 뒤 음료를 만들어 줍니다. 서로 다른 책으로 3번 맞히면 그 후보는 단골이 됩니다. Lv.3부터는 **직원**을 고용할 수 있습니다. 직원은 일반 손님의 주문·음료·계산을 맡지만, 책 이야기는 점장만 듣습니다.
+**게임 흐름:** Lv.2부터 손님 일부가 단골 후보로 옵니다. 점장(내 캐릭터)이 이야기를 듣고 책을 추천한 뒤 음료를 만들어 줍니다. 서로 다른 책 3권을 맞히면 단골이 됩니다. Lv.3부터 고용하는 **직원**은 일반 손님만 맡고, 책 이야기는 점장만 듣습니다.
 
 ## 3. 실행 방법
 
@@ -56,10 +57,10 @@ Project 1의 책 추천 퀴즈는 문제가 **무작위**로 나왔습니다. �
 |---|---|
 | 웹에서 | 위 주소를 PC 크롬으로 엽니다. 처음 로딩은 수십 초 걸릴 수 있고, 세이브는 브라우저에 남습니다 |
 | Unity에서 | Unity **6000.6.9f1**(URP)로 이 폴더를 열고, 메뉴 **Rose Cafe/처음부터 다시 만들기**를 실행한 뒤 `Assets/RoseCafe/Scenes/Main.unity`를 플레이합니다 |
-| 테스트 | Test Runner에서 EditMode·PlayMode 실행. 명령줄: `Unity -batchmode -projectPath <폴더> -runTests -testPlatform EditMode` |
+| 테스트 | Test Runner에서 EditMode·PlayMode 실행 |
 | 시뮬레이션 | 메뉴 **Rose Cafe/에이전트 시뮬레이션 결과 쓰기** → [Docs/sim-results.md](Docs/sim-results.md) |
 
-빠르게 에이전트를 보려면: 튜토리얼을 마치고 Lv.2가 될 때까지 손님을 받으면 보라색 [책 이야기 듣기] 말풍선이 뜹니다.
+에이전트는 Lv.2부터 보라색 [책 이야기 듣기] 말풍선으로 나타납니다.
 
 ## 4. 인수 기준과 결과
 
@@ -81,9 +82,11 @@ Project 1의 책 추천 퀴즈는 문제가 **무작위**로 나왔습니다. �
 | 무작위 + 비교 카드 | 7.5 | 45.1 | 43% |
 | **에이전트 + 비교 카드** | **8.6** | 31.1 | 55% |
 
-비교 카드만 넣어도 3.7권이 7.5권이 됩니다. 에이전트는 여기에 1.1권을 더했습니다. 효과의 큰 부분이 "틀리면 정답을 보여 주는 것"에서 나왔기 때문에 둘을 나눠 적었습니다. 에이전트는 만나는 책이 적은 대신(31권 vs 45권) 만난 책을 더 많이 기억합니다(28% vs 17%).
+비교 카드만 넣어도 3.7권이 7.5권이 되고, 에이전트는 1.1권을 더했습니다. 효과의 큰 부분이 비교 카드에서 나와 둘을 나눠 적었습니다. 에이전트는 만나는 책이 적은 대신(31권 vs 45권) 만난 책을 더 많이 기억합니다(28% vs 17%).
 
 ## 5. 작업 과정
+
+**Project 1 이후 새로 한 것 (채점 대상):** Bestseller 에이전트, 비교 카드, 노트 화면, 가상 플레이어 시뮬레이션과 기준선 비교, Unity 3D 버전 전체(카페·손님·동물 단골·책 읽기·레벨 해금·상점·직원), 에이전트의 C# 이식과 검증, 웹 배포. 커밋 이력은 웹 작업이 [북카페 타이쿤](https://github.com/dbcodnjs02-netizen/bookcafe-tycoon/commits/main) 저장소에, Unity 작업이 이 저장소에 있습니다.
 
 1. **12/4 제안서 → 12/18 방향 재검토:** 권유형 에이전트가 기획과 어긋난다는 것을 알고 출제자형으로 바꿨습니다.
 2. **12/18~20 웹에서 에이전트와 검증:** 가상 플레이어와 Project 1 기준선을 먼저 정하고, 에이전트를 만든 뒤 비교했습니다. 조정은 시드 101~130, 보고는 시드 1~30으로 나눴습니다. ([북카페 타이쿤](https://github.com/dbcodnjs02-netizen/bookcafe-tycoon) 저장소)
@@ -134,14 +137,11 @@ Project 1의 책 추천 퀴즈는 문제가 **무작위**로 나왔습니다. �
 - 단골 후보가 답하지 않고 떠나면, 낸 문제가 결과 없이 기록에 남습니다.
 - 동물 단골 다섯의 추천(서가의 책 2권)과 단골 후보의 퀴즈(49권)는 서로 다른 시스템입니다.
 - 보상 수치와 직원 비용은 실제 플레이로 맞추지 않았습니다.
-- 서버가 없어 기록은 이 기기(브라우저)에만 남습니다.
 
 ## 11. 평가용 핵심 파일
 
-| 파일 | 내용 |
-|---|---|
-| [BookAgent.cs](Assets/RoseCafe/Scripts/Quiz/BookAgent.cs) | Bestseller 에이전트 (관찰·판단·출제·기록) |
-| [QuizSim.cs](Assets/RoseCafe/Scripts/Quiz/QuizSim.cs) | 가상 플레이어, 무작위 기준선, 비교 표 |
-| [QuizDesk.cs](Assets/RoseCafe/Scripts/Quiz/QuizDesk.cs) · [CustomerManager.cs](Assets/RoseCafe/Scripts/Cafe/CustomerManager.cs) | 게임 연결: 후보 방문, 답 확인, 보상, 직원 |
-| [QuizView.cs](Assets/RoseCafe/Scripts/UI/QuizView.cs) · [AgentNoteView.cs](Assets/RoseCafe/Scripts/UI/AgentNoteView.cs) | 문제 창, 노트 화면 |
-| [QuizAgentTests.cs](Assets/RoseCafe/Tests/EditMode/QuizAgentTests.cs) · [QuizStaffPlayTests.cs](Assets/RoseCafe/Tests/PlayMode/QuizStaffPlayTests.cs) | 에이전트·세이브·실제 씬 테스트 |
+- [BookAgent.cs](Assets/RoseCafe/Scripts/Quiz/BookAgent.cs): Bestseller 에이전트 (관찰·판단·출제·기록)
+- [QuizSim.cs](Assets/RoseCafe/Scripts/Quiz/QuizSim.cs): 가상 플레이어, 무작위 기준선, 비교 표
+- [QuizDesk.cs](Assets/RoseCafe/Scripts/Quiz/QuizDesk.cs) · [CustomerManager.cs](Assets/RoseCafe/Scripts/Cafe/CustomerManager.cs): 게임 연결: 후보 방문, 답 확인, 보상, 직원
+- [QuizView.cs](Assets/RoseCafe/Scripts/UI/QuizView.cs) · [AgentNoteView.cs](Assets/RoseCafe/Scripts/UI/AgentNoteView.cs): 문제 창, 노트 화면
+- [QuizAgentTests.cs](Assets/RoseCafe/Tests/EditMode/QuizAgentTests.cs) · [QuizStaffPlayTests.cs](Assets/RoseCafe/Tests/PlayMode/QuizStaffPlayTests.cs): 에이전트·세이브·실제 씬 테스트
