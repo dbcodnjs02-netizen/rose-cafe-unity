@@ -227,5 +227,110 @@ namespace RoseCafe.Tests
             Time.captureFramerate = 0;
             File.WriteAllText(Path.Combine(outRoot, "agent_log.txt"), string.Join("\n", shop.Quiz.Agent.log.AsEnumerable().Reverse().Select(e => $"#{e.t} [{e.type}] {e.text}")));
         }
+            /// <summary>후보 한 명의 방문: 말풍선 → 이야기 → 답 → 결과 → 음료 주문</summary>
+        IEnumerator Visit(Customer c, bool right, float think, float result)
+        {
+            var quiz = game.Hud.Quiz;
+            yield return UntilR(() => c.State == CustomerState.Waiting, 30); yield return Hold(.8f);
+            yield return ClickBubble(c);
+            yield return UntilR(() => quiz.Visible, 30); yield return Hold(think);
+            string want = c.Question.want, pick = right ? want : quiz.Options.First(x => x != want);
+            yield return Click(quiz.OptionButton(pick), result);
+            yield return Click(quiz.DoneButton, .8f);
+        }
+
+        [UnityTest, Explicit, Timeout(3600000)] public IEnumerator 녹화_추가()
+        {
+            var join = QuizData.FindCandidate(2); // 이서윤(SF): 이미 두 권을 맞힌 후보
+            File.WriteAllText(save, JsonUtility.ToJson(new SaveData
+            {
+                layoutId = "cafe_13py", nickname = "채원", created = true, tutorialDone = true,
+                player = new PlayerSave { level = 3, gold = 2000, gems = 20, experience = 120 },
+                staff = new System.Collections.Generic.List<StaffSave> { new StaffSave { slot = 0, id = "s2" } },
+                courtship = new System.Collections.Generic.List<Court> { new Court { id = join.id, hits = 2, books = new System.Collections.Generic.List<string> { "코스모스", "타임머신" } } },
+            }));
+            yield return Open(true);
+            Setup();
+            var shop = game.Customers; var quiz = game.Hud.Quiz;
+
+            // 7. 여러 후보가 이어서 온다: 에이전트가 매번 누구를, 어떤 책을 고르는지
+            Begin("07_session");
+            yield return Hold(1.5f);
+            bool[] plan = { true, false, true, true, true };
+            foreach (var right in plan)
+            {
+                Customer c = null; yield return Candidate(x => c = x);
+                yield return Visit(c, right, 4.5f, right ? 3.5f : 6f);
+            }
+            yield return Hold(1);
+            yield return Click(game.Hud.NoteButton, 4);
+            var scroll = game.Hud.Note.GetComponentInChildren<ScrollRect>();
+            yield return MoveTo(OfUI((RectTransform)scroll.transform), .5f);
+            for (int i = 0; i <= 5 * Fps; i++) { scroll.verticalNormalizedPosition = 1 - Mathf.SmoothStep(0, 1, i / (5f * Fps)); yield return null; }
+            yield return Hold(2.5f);
+            yield return Click(game.Hud.Note.CloseButton, 1);
+            End();
+            yield return UntilR(() => shop.Customers.Count(x => x.IsCandidate) <= 1, 90);
+
+            Time.captureFramerate = 0;
+            File.WriteAllText(Path.Combine(outRoot, "agent_log2.txt"), string.Join("\n", shop.Quiz.Agent.log.AsEnumerable().Reverse().Select(e => $"#{e.t} [{e.type}] {e.text}")));
+        }
+
+        [UnityTest, Explicit, Timeout(3600000)] public IEnumerator 녹화_기능()
+        {
+            File.WriteAllText(save, JsonUtility.ToJson(new SaveData
+            {
+                layoutId = "cafe_13py", nickname = "채원", created = true, tutorialDone = true,
+                player = new PlayerSave { level = 3, gold = 2000, gems = 20, experience = 120 },
+                // 책 두 권을 이미 모았다 (동물 단골에게 권할 책)
+                books = { new BookRecord { bookId = "unsu", level = 1, runs = 1, scenes = { "s1" } }, new BookRecord { bookId = "oz", level = 1, runs = 1 } },
+            }));
+            yield return Open(true);
+            Setup();
+            var shop = game.Customers; shop.AutoSpawn = false; // 부른 손님만
+            yield return Hold(1);
+
+            // 9. 동물 단골: 이야기를 듣고 책과 음료를 골라 추천, 친밀도와 도감
+            Begin("09_animal");
+            var who = game.Catalog.regulars[2]; Customer a = null;
+            yield return UntilR(() => a ? a : a = shop.Spawn(who), 10);
+            yield return UntilR(() => a.State == CustomerState.Waiting, 40); yield return Hold(1);
+            yield return ClickBubble(a);
+            var rec = game.Hud.Recommend; yield return UntilR(() => rec.Visible, 30); yield return Hold(6);
+            yield return Click(rec.BookButton(a.Ask.wantBookId), 1.5f);
+            yield return Click(rec.DrinkButton(a.Ask.drinkId), 1.5f);
+            yield return Click(rec.SubmitButton, 6);
+            yield return Click(rec.CloseButton, 2);
+            yield return UntilR(() => a.State == CustomerState.Sitting, 40); yield return Hold(2);
+            yield return Click(game.Hud.AlbumButton, 6);
+            yield return Click(game.Hud.Album.CloseButton, 1);
+            End();
+
+            // 10. 책 읽기: 서가 → 이야기 속으로 → 고르기
+            Begin("10_book");
+            var books = game.Hud.Books; var shelf = game.Shelf;
+            yield return Click(game.Hud.BooksButton, 3);
+            yield return Click(books.EnterButton(shelf.Find("unsu")), 3);
+            if (books.NoticeOpen) yield return Click(books.NoticeEnter, 1.5f);
+            for (int i = 0; i < 12 && books.NextButton.gameObject.activeSelf; i++) yield return Click(books.NextButton, 2.2f);
+            var choice = books.VisibleChoices.FirstOrDefault(b => b.interactable);
+            if (choice) { yield return Hold(2); yield return Click(choice, 2.5f); }
+            for (int i = 0; i < 4 && books.NextButton.gameObject.activeSelf; i++) yield return Click(books.NextButton, 2.2f);
+            yield return Click(books.LeaveButton, 2);
+            if (books.AnyOpen) { books.CloseAll(); yield return Hold(1); }
+            End();
+
+            // 11. 상점과 레벨업
+            Begin("11_store_level");
+            yield return Click(game.Hud.StoreButton, 4);
+            var buy = game.Hud.Store.BuyButton("table");
+            if (buy && buy.interactable) yield return Click(buy, 3);
+            yield return Click(game.Hud.Store.CloseButton, 1.5f);
+            game.Profile.AddExperience(game.Profile.ExperienceToNext - game.Profile.Experience);
+            yield return UntilR(() => game.Hud.LevelUp.Visible, 30); yield return Hold(6);
+            End();
+
+            Time.captureFramerate = 0;
+        }
     }
 }
